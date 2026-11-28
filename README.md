@@ -109,3 +109,7 @@ If you are a business, nonprofit, public-sector organization, etc., please ask m
 The Apache 2.0 license is the legal license. The request above is a personal request from me, not an additional restriction on the rights Apache 2.0 grants you.
 
 If any of you wish to buy me a subscription, help me toward a new desktop PC with 32 GB or more VRAM to run LLMs locally, or help me toward a MacBook with a large amount of unified memory for running LLMs locally, you can support me through [GitHub Sponsors](https://github.com/sponsors/loud-whisper) or [Ko-fi](https://ko-fi.com/vm1700) :)
+
+## Credits
+
+Built by loud-whisper using mix of LLMs.
