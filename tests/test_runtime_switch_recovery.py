@@ -178,7 +178,7 @@ class RuntimeSwitchRecoveryRegressionTests(unittest.TestCase):
             self.assertEqual(target_run.returncode, 0, target_run.stdout + target_run.stderr)
 
             result = {
-                "format": "aham-brahmasmi-runtime-switch-recovery-result",
+                "format": "atman-runtime-switch-recovery-result",
                 "version": 1,
                 "switch_id": manifest["switch_id"],
                 "recovered_fact": manifest["durable_fact"],
@@ -218,7 +218,7 @@ class RuntimeSwitchRecoveryRegressionTests(unittest.TestCase):
             self.assertEqual(target_run.returncode, 0, target_run.stdout + target_run.stderr)
             source_state = json.loads((root / "source_verified.json").read_text(encoding="utf-8"))
             bad = {
-                "format": "aham-brahmasmi-runtime-switch-recovery-result",
+                "format": "atman-runtime-switch-recovery-result",
                 "version": 1,
                 "switch_id": manifest["switch_id"],
                 "recovered_fact": "wrong fact",
@@ -313,7 +313,7 @@ class RuntimeSwitchEvidenceRegisterRegressionTests(unittest.TestCase):
         path.write_text(
             json.dumps(
                 {
-                    "format": "aham-brahmasmi-runtime-evidence-register",
+                    "format": "atman-runtime-evidence-register",
                     "version": 1,
                     "entries": [entry],
                 },

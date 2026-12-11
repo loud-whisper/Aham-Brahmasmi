@@ -11,9 +11,9 @@ from pathlib import Path
 from typing import Any
 
 
-FORMAT = "aham-brahmasmi-live-runtime-rehearsal"
-CONTRACT_FORMAT = "aham-brahmasmi-agent-task-contract"
-EVIDENCE_FORMAT = "aham-brahmasmi-live-runtime-evidence"
+FORMAT = "atman-live-runtime-rehearsal"
+CONTRACT_FORMAT = "atman-agent-task-contract"
+EVIDENCE_FORMAT = "atman-live-runtime-evidence"
 VERSION = 1
 EVIDENCE_FILE = "LIVE_RUNTIME_EVIDENCE.json"
 REQUIRED_TASK_FILES = {"task.txt", EVIDENCE_FILE}

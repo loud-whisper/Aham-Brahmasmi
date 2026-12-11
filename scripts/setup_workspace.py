@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a new user-owned Aham Brahmasmi workspace from the public template."""
+"""Create a new user-owned Atman workspace from the public template."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "private-workspace"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Create a new private Aham Brahmasmi workspace outside the public framework repository."
+        description="Create a new private Atman workspace outside the public framework repository."
     )
     parser.add_argument("--workspace", required=True, help="Destination folder for the private workspace")
     parser.add_argument("--trust-runtime", action="append", default=[],
@@ -118,7 +118,7 @@ def setup_main() -> int:
     print("WORKSPACE CREATED")
     print(f"Workspace: {workspace}")
     print(f"Controller session: {controller['session_id']} (local owner controller; runtime trust is separate)")
-    print("Next: run aham.py check --workspace WORKSPACE before using it.")
+    print("Next: run atman.py check --workspace WORKSPACE before using it.")
     return 0
 
 
@@ -127,7 +127,7 @@ def main() -> int:
         return setup_main()
     except (StateError, OSError, ValueError) as exc:
         print(f"SETUP FAILED: {exc}", file=sys.stderr)
-        print("Next: inspect the chosen folder and use aham.py check. Keep the failing command and output; do not overwrite existing data.", file=sys.stderr)
+        print("Next: inspect the chosen folder and use atman.py check. Keep the failing command and output; do not overwrite existing data.", file=sys.stderr)
         return 5
 
 

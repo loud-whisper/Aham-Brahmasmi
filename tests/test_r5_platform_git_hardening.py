@@ -65,7 +65,7 @@ class R5PlatformGitHardeningTests(unittest.TestCase):
             "--workspace",
             str(workspace),
             "--author-name",
-            "Aham Test",
+            "Atman Test",
             "--author-email",
             "test@example.invalid",
         )
@@ -100,21 +100,21 @@ class R5PlatformGitHardeningTests(unittest.TestCase):
         return quarantine
 
     def set_crash_point(self, name: str) -> tuple[str | None, str | None]:
-        original_mode = os.environ.get("AHAM_BRAHMASMI_TEST_MODE")
-        original_point = os.environ.get("AHAM_BRAHMASMI_TEST_CRASH_POINT")
-        os.environ["AHAM_BRAHMASMI_TEST_MODE"] = "1"
-        os.environ["AHAM_BRAHMASMI_TEST_CRASH_POINT"] = name
+        original_mode = os.environ.get("ATMAN_TEST_MODE")
+        original_point = os.environ.get("ATMAN_TEST_CRASH_POINT")
+        os.environ["ATMAN_TEST_MODE"] = "1"
+        os.environ["ATMAN_TEST_CRASH_POINT"] = name
         return original_mode, original_point
 
     def restore_crash_environment(self, original_mode: str | None, original_point: str | None) -> None:
         if original_mode is None:
-            os.environ.pop("AHAM_BRAHMASMI_TEST_MODE", None)
+            os.environ.pop("ATMAN_TEST_MODE", None)
         else:
-            os.environ["AHAM_BRAHMASMI_TEST_MODE"] = original_mode
+            os.environ["ATMAN_TEST_MODE"] = original_mode
         if original_point is None:
-            os.environ.pop("AHAM_BRAHMASMI_TEST_CRASH_POINT", None)
+            os.environ.pop("ATMAN_TEST_CRASH_POINT", None)
         else:
-            os.environ["AHAM_BRAHMASMI_TEST_CRASH_POINT"] = original_point
+            os.environ["ATMAN_TEST_CRASH_POINT"] = original_point
 
     def test_platform_policy_and_ci_define_evidenced_support_scope(self) -> None:
         self.assertTrue(PLATFORM_DOC.is_file(), "R5 requires an explicit platform/Python support policy")

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 
-REGISTER_FORMAT = "aham-brahmasmi-runtime-evidence-register"
+REGISTER_FORMAT = "atman-runtime-evidence-register"
 REGISTER_VERSION = 1
 ENTRY_TYPES = {"live_runtime_rehearsal", "framework_profile_test", "runtime_switch_recovery"}
 RESULTS = {"pass", "fail", "incomplete", "blocked"}
@@ -98,7 +98,7 @@ class EvidenceError(ValueError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Validate Aham Brahmasmi runtime/harness evidence.")
+    parser = argparse.ArgumentParser(description="Validate Atman runtime/harness evidence.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     validate = sub.add_parser("validate", help="Validate one versioned runtime evidence register")

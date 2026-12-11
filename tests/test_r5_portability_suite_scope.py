@@ -11,7 +11,7 @@ PORTABILITY_RUNNER = TESTS / "run_portability_suite.py"
 
 
 def load_portability_runner():
-    spec = importlib.util.spec_from_file_location("aham_run_portability_suite", PORTABILITY_RUNNER)
+    spec = importlib.util.spec_from_file_location("atman_run_portability_suite", PORTABILITY_RUNNER)
     if spec is None or spec.loader is None:
         raise RuntimeError("unable to load portability runner")
     module = importlib.util.module_from_spec(spec)

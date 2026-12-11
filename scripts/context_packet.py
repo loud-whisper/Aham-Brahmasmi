@@ -20,7 +20,7 @@ from state_io import (
 )
 from state_store import list_operation_records
 
-FORMAT = "aham-brahmasmi-context-packet"
+FORMAT = "atman-context-packet"
 VERSION = 1
 
 
@@ -225,7 +225,7 @@ def build_packet(workspace: Path, project_id: str, max_bytes: int) -> dict[str, 
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build a bounded project-scoped Aham context packet.")
+    parser = argparse.ArgumentParser(description="Build a bounded project-scoped Atman context packet.")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--project-id", required=True)
     parser.add_argument("--max-bytes", required=True, type=int)

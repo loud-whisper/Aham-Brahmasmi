@@ -311,7 +311,7 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         )
 
     report = {
-        "format": "aham-brahmasmi-ready-report",
+        "format": "atman-ready-report",
         "version": 1,
         "ready": not blockers,
         "startup_context": drift["startup_context"],

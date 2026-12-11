@@ -18,8 +18,8 @@ def run(script: str, *args: str, env: dict | None = None) -> subprocess.Complete
                           capture_output=True, check=False, env=env)
 
 
-def aham(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, str(ROOT / "aham.py"), *args], cwd=ROOT, text=True,
+def atman(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([sys.executable, str(ROOT / "atman.py"), *args], cwd=ROOT, text=True,
                           capture_output=True, check=False)
 
 
@@ -109,7 +109,7 @@ class WrapUpLifecycleTests(unittest.TestCase):
     def test_wrap_up_closes_task(self) -> None:
         result = self.wrap(self.closing("close-alpha"))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        listing = aham("tasks", "list", "--workspace", str(self.workspace), "--json")
+        listing = atman("tasks", "list", "--workspace", str(self.workspace), "--json")
         self.assertEqual(listing.returncode, 0, listing.stdout + listing.stderr)
         tasks = {task["task_id"]: task["status"] for task in json.loads(listing.stdout)["tasks"]}
         self.assertEqual(tasks[self.tasks[0]], "completed")
@@ -123,7 +123,7 @@ class WrapUpLifecycleTests(unittest.TestCase):
         self.assertFalse(self.pending.exists())
 
     def test_crash_between_commit_and_closure_replays_once(self) -> None:
-        env = dict(os.environ, AHAM_BRAHMASMI_TEST_MODE="1", AHAM_BRAHMASMI_TEST_CRASH_POINT="wrap_up_after_receipt")
+        env = dict(os.environ, ATMAN_TEST_MODE="1", ATMAN_TEST_CRASH_POINT="wrap_up_after_receipt")
         crashed = self.wrap(self.closing("crash-close"), env=env)
         self.assertEqual(crashed.returncode, 86, crashed.stdout + crashed.stderr)
         self.assertTrue(self.pending.exists())
@@ -145,8 +145,8 @@ class WrapUpLifecycleTests(unittest.TestCase):
             {"action": "task_complete", "id": self.tasks[0], "reason": "Verified.", "item": "alpha-migration"},
             {"action": "task_cancel", "id": self.tasks[1], "reason": "No longer needed.", "item": "release-note"}])
         base = self.revision()
-        env = dict(os.environ, AHAM_BRAHMASMI_TEST_MODE="1",
-                   AHAM_BRAHMASMI_TEST_CRASH_POINT="wrap_up_after_lifecycle_operation")
+        env = dict(os.environ, ATMAN_TEST_MODE="1",
+                   ATMAN_TEST_CRASH_POINT="wrap_up_after_lifecycle_operation")
         crashed = self.wrap(bundle, env=env)
         self.assertEqual(crashed.returncode, 86, crashed.stdout + crashed.stderr)
         self.assertEqual(self.status_of(self.tasks[0]), "completed")
@@ -173,7 +173,7 @@ class WrapUpLifecycleTests(unittest.TestCase):
         self.assertEqual(new["supersedes"], self.fact)
         self.assertEqual(new["statement"], "Alpha runs on port 9090.")
         self.assertEqual(new["status"], "active")
-        listing = aham("facts", "list", "--workspace", str(self.workspace), "--json")
+        listing = atman("facts", "list", "--workspace", str(self.workspace), "--json")
         self.assertEqual(listing.returncode, 0, listing.stdout + listing.stderr)
         self.assertNotIn("tasks", json.loads(listing.stdout))
 

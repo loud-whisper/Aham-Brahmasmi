@@ -29,7 +29,7 @@ from state_store import list_operation_records, writer_lock
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Verify and report the latest committed Aham Brahmasmi checkpoint.")
+    parser = argparse.ArgumentParser(description="Verify and report the latest committed Atman checkpoint.")
     parser.add_argument("--workspace", required=True, help="Path to the private workspace")
     parser.add_argument("--repo", help="Git repository to verify when the checkpoint recorded repository state")
     parser.add_argument("--project-id", help="Recover the latest committed checkpoint for one stable project ID")

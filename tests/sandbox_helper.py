@@ -15,7 +15,7 @@ import shutil
 import subprocess
 from collections.abc import Callable, Mapping
 
-MODE_VARIABLE = "AHAM_TEST_BWRAP_SUDO_HELPER"
+MODE_VARIABLE = "ATMAN_TEST_BWRAP_SUDO_HELPER"
 HELPER_FLAG = "--sudo-namespace-helper"
 
 

@@ -16,7 +16,7 @@ The assistant should do the technical work for you and explain any choice before
 ## Words you may see
 
 - **Brain**: your private collection of memory, tasks, lessons, projects and recovery points.
-- **framework**: this reusable Aham Brahmasmi project. It contains the machinery, not your personal information.
+- **framework**: this reusable Atman project. It contains the machinery, not your personal information.
 - **private workspace**: the separate folder that holds your own Brain.
 - **runtime**: the model or tool you are using right now, such as Claude, Gemini, Codex or a local model.
 - **checkpoint**: a saved recovery point so interrupted work can continue later.
@@ -40,7 +40,7 @@ Identify the operating system and an available Python interpreter, then run its
 actual command execution and file tools; never simulate a check or infer tools from
 the assistant name. On Windows, confirm an installed Python runtime first; a
 launcher can install a missing runtime, which requires the owner’s approval. WSL
-has no separate verification claim. Run `PYTHON aham.py check` for prerequisites and a local folder suggestion;
+has no separate verification claim. Run `PYTHON atman.py check` for prerequisites and a local folder suggestion;
 without `--workspace`, it deliberately does not report a ready Brain.
 
 Use the hand-offs in `docs/BEFORE_YOU_START.md` for permission windows, restarting
@@ -58,7 +58,7 @@ chat paste workflow in `docs/ASSISTANT_ACCESS.md`; do not simulate local setup.
 Explain that this framework folder contains reusable machinery. Memory, tasks,
 lessons and personal paths belong in a separate private workspace selected by the
 owner. Never copy another existing Brain. Ask for the destination and explain
-where information will accumulate. Use the local suggestion from `aham.py check`
+where information will accumulate. Use the local suggestion from `atman.py check`
 if they want one, after checking it is outside sync. Do not require Git, MemPalace or skills.
 
 ### 2. Create and check
@@ -68,8 +68,8 @@ this session. Replace placeholders with the user's choices and quote paths as
 needed for their terminal. Run from the framework folder:
 
 ```text
-PYTHON aham.py setup --workspace WORKSPACE
-PYTHON aham.py check --workspace WORKSPACE
+PYTHON atman.py setup --workspace WORKSPACE
+PYTHON atman.py check --workspace WORKSPACE
 ```
 
 Setup refuses a workspace inside this public framework or an existing non-empty
@@ -83,7 +83,7 @@ it read-only. Never invoke owner trust controls without explicit authorization.
 If the owner authorizes writes, record their chosen runtime name:
 
 ```text
-PYTHON aham.py trust-runtime RUNTIME --workspace WORKSPACE --confirm RUNTIME
+PYTHON atman.py trust-runtime RUNTIME --workspace WORKSPACE --confirm RUNTIME
 ```
 
 Use the same normalized name for confirmation. Listed and unlisted tools follow
@@ -111,19 +111,19 @@ Record only the owner's answer, replacing a routine's phrases only when they cho
 new ones:
 
 ```text
-PYTHON aham.py phrases set --workspace WORKSPACE --wrap-up "wrap up" --wrap-up "end of day" --confirm set-phrases
+PYTHON atman.py phrases set --workspace WORKSPACE --wrap-up "wrap up" --wrap-up "end of day" --confirm set-phrases
 ```
 
 `--regular-start` and `--quick-start` work the same way. Phrases are stored in the
 private Brain, so every assistant sees the same words. They name existing routines
-and grant no permissions. `aham.py phrases list --workspace WORKSPACE` shows them.
+and grant no permissions. `atman.py phrases list --workspace WORKSPACE` shows them.
 Changing phrases replaces the current session ID, so run `start` again after any
 later change.
 
 Start with only capabilities actually verified:
 
 ```text
-PYTHON aham.py start --workspace WORKSPACE --runtime RUNTIME --mode regular --compact
+PYTHON atman.py start --workspace WORKSPACE --runtime RUNTIME --mode regular --compact
 ```
 
 Append `--capability read_files`, `--capability write_files`, and
@@ -135,7 +135,7 @@ alone grants write authority. Degraded mode is read-only. Quick mode requires
 already-loaded verified context and `--context-loaded`.
 
 Recover pending work before starting a new task. Use `start --json` for full
-diagnostics and `aham.py resume` to verify a checkpoint. See
+diagnostics and `atman.py resume` to verify a checkpoint. See
 `docs/ASSISTANT_ACCESS.md` for existing-workspace migration and trust revocation.
 
 ### 4. Offer optional connections
@@ -144,27 +144,27 @@ After core setup succeeds, explain optional components separately:
 
 - Git history: `docs/GIT_TRANSPORT.md`. Do not configure a remote or push private
   state without a separate request; ask for author identity only when needed.
-- Recall: `aham.py memory setup --workspace WORKSPACE` shows available choices.
+- Recall: `atman.py memory setup --workspace WORKSPACE` shows available choices.
   Offline keyword recall requires no installation; MemPalace stays optional and
   user-installed. See `docs/MEMORY_CONNECTION.md` for project scope and indexing.
-- Skills: `aham.py skills --help` and `docs/SKILL_SCANNER.md`. Sources remain in
+- Skills: `atman.py skills --help` and `docs/SKILL_SCANNER.md`. Sources remain in
   quarantine until required review passes. Never waive FAIL or incomplete scans.
   Superpowers still has unaccepted REVIEW findings; it is not a ready default.
 - Project bridge: ask which project folder to connect, then run:
 
 ```text
-PYTHON aham.py connect --runtime RUNTIME --workspace WORKSPACE --project PROJECT
+PYTHON atman.py connect --runtime RUNTIME --workspace WORKSPACE --project PROJECT
 ```
 
 Known profiles use their verified instruction mechanism while preserving other
-instructions. Unlisted runtimes use manual reading of `.aham/runtime.md`. Private
-local paths are kept in ignored `.aham/runtime.json`. A bridge grants no tools,
+instructions. Unlisted runtimes use manual reading of `.atman/runtime.md`. Private
+local paths are kept in ignored `.atman/runtime.json`. A bridge grants no tools,
 hooks or permissions. Read the full listed `SKILL.md` before using a skill.
 
 ### 5. Save and report evidence
 
 Read `docs/LIFECYCLE.md`. After a meaningful milestone passes relevant checks,
-use `aham.py save`; when the owner says one of their wrap-up phrases, use `aham.py wrap-up`. Pass the
+use `atman.py save`; when the owner says one of their wrap-up phrases, use `atman.py wrap-up`. Pass the
 workspace and current session ID. Commands retain their existing options; run
 `--help` for details. Require actual `CHECKPOINT VERIFIED` or `WRAP UP VERIFIED`
 output before claiming completion. Preserve pending recovery after failure.
@@ -179,7 +179,7 @@ project bridge, pending recovery and next step. Report only observed facts.
 If Python command execution is available, the assistant should run:
 
 ```text
-PYTHON aham.py check --workspace WORKSPACE
+PYTHON atman.py check --workspace WORKSPACE
 ```
 
 Add `--project PROJECT_PATH_CHOSEN_BY_USER` when a connected project is also involved. Explain the result in ordinary language. Do not guess around a safety warning.

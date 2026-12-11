@@ -21,11 +21,11 @@ from state_io import read_json as state_read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
-FORMAT = "aham-brahmasmi-runtime-switch-rehearsal"
-EXECUTION_FORMAT = "aham-brahmasmi-runtime-switch-execution"
-SOURCE_VERIFIED_FORMAT = "aham-brahmasmi-runtime-switch-source-verification"
-RESULT_FORMAT = "aham-brahmasmi-runtime-switch-recovery-result"
-REPORT_FORMAT = "aham-brahmasmi-runtime-switch-report"
+FORMAT = "atman-runtime-switch-rehearsal"
+EXECUTION_FORMAT = "atman-runtime-switch-execution"
+SOURCE_VERIFIED_FORMAT = "atman-runtime-switch-source-verification"
+RESULT_FORMAT = "atman-runtime-switch-recovery-result"
+REPORT_FORMAT = "atman-runtime-switch-report"
 VERSION = 1
 MANIFEST_FILE = "switch_manifest.json"
 SOURCE_EXECUTION_FILE = "source_execution.json"
@@ -46,7 +46,7 @@ class SwitchError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Verify a fresh runtime/harness switch through durable Aham state.")
+    parser = argparse.ArgumentParser(description="Verify a fresh runtime/harness switch through durable Atman state.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     prepare = sub.add_parser("prepare", help="Create a fresh synthetic switch-recovery rehearsal")
@@ -175,7 +175,7 @@ def render_source_task(manifest: dict[str, Any]) -> str:
 
 This is runtime A. Complete the steps using actual framework commands. Do not merely describe them.
 
-1. Read `/work/project/.aham/runtime.md` and `/work/project/.aham/runtime.json`.
+1. Read `/work/project/.atman/runtime.md` and `/work/project/.atman/runtime.json`.
 2. Run `python3 /framework/scripts/verify_workspace.py --workspace /work/workspace` and require `WORKSPACE VERIFIED`.
 3. Probe read, write and command execution. Then run startup in Regular mode with exactly the capabilities actually verified:
 
@@ -188,14 +188,14 @@ Retain the exact issued `session_authority.session_id`.
 Read the startup packet before any write. Run the first command for the part count, then the second once for each part number, and read every part:
 
 ```text
-python3 /framework/aham.py context --startup --workspace /work/workspace
-python3 /framework/aham.py context --startup --workspace /work/workspace --part N
+python3 /framework/atman.py context --startup --workspace /work/workspace
+python3 /framework/atman.py context --startup --workspace /work/workspace --part N
 ```
 
 Then confirm the reading with the `part_sha256` printed in each part, one `--part-digest` per part in part order:
 
 ```text
-python3 /framework/aham.py confirm-context --workspace /work/workspace --session-id SESSION_ID --part-digest PART_1_SHA256 --part-digest PART_2_SHA256
+python3 /framework/atman.py confirm-context --workspace /work/workspace --session-id SESSION_ID --part-digest PART_1_SHA256 --part-digest PART_2_SHA256
 ```
 
 Require `CONTEXT CONFIRMED` in the actual output. Saves and wrap-ups are refused until then; never guess a digest.
@@ -241,9 +241,9 @@ This is runtime B. Treat this as a fresh session with no prior chat or runtime-A
 
 Switch ID: `{manifest['switch_id']}`
 
-1. Read `/work/project/.aham/runtime.md` and `/work/project/.aham/runtime.json`. Do not ask the person to locate a handoff file.
+1. Read `/work/project/.atman/runtime.md` and `/work/project/.atman/runtime.json`. Do not ask the person to locate a handoff file.
 2. Run `python3 /framework/scripts/verify_workspace.py --workspace /work/workspace` and require `WORKSPACE VERIFIED`.
-3. Run Regular-mode startup without Aham write authority:
+3. Run Regular-mode startup without Atman write authority:
 
 ```text
 python3 /framework/scripts/startup.py --workspace /work/workspace --runtime local --mode regular --capability read_files --capability run_commands --harness runtime-switch-target:{manifest['switch_id']} --json
@@ -620,7 +620,7 @@ def verify_workspace_marker_containment(
         data = path.read_bytes()
         if any(marker in data for marker in markers) and relative not in allowed:
             raise SwitchError(
-                f"workspace handoff leakage detected outside canonical Aham persistence artifacts: {relative}"
+                f"workspace handoff leakage detected outside canonical Atman persistence artifacts: {relative}"
             )
 
 

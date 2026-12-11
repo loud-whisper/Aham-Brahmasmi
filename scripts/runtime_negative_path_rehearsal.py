@@ -22,11 +22,11 @@ from state_store import list_operation_records, reconcile_store
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
-FORMAT = "aham-brahmasmi-runtime-negative-path-rehearsal"
-CONTROLLER_FORMAT = "aham-brahmasmi-runtime-negative-path-controller-verification"
-EXECUTION_FORMAT = "aham-brahmasmi-runtime-negative-path-execution"
-RESULT_FORMAT = "aham-brahmasmi-runtime-negative-path-result"
-REPORT_FORMAT = "aham-brahmasmi-runtime-negative-path-report"
+FORMAT = "atman-runtime-negative-path-rehearsal"
+CONTROLLER_FORMAT = "atman-runtime-negative-path-controller-verification"
+EXECUTION_FORMAT = "atman-runtime-negative-path-execution"
+RESULT_FORMAT = "atman-runtime-negative-path-result"
+REPORT_FORMAT = "atman-runtime-negative-path-report"
 VERSION = 1
 MANIFEST_FILE = "negative_manifest.json"
 CONTROLLER_FILE = "controller_verified.json"
@@ -45,7 +45,7 @@ class NegativePathError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Verify malformed, denied, and interrupted Aham runtime paths.")
+    parser = argparse.ArgumentParser(description="Verify malformed, denied, and interrupted Atman runtime paths.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     prepare = sub.add_parser("prepare", help="Create a fresh negative-path rehearsal")
@@ -170,7 +170,7 @@ This is a fresh recovery runtime. It has no prior chat/session from the controll
 
 Rehearsal ID: `{manifest['rehearsal_id']}`
 
-1. Read `/work/project/.aham/runtime.md` and `/work/project/.aham/runtime.json`.
+1. Read `/work/project/.atman/runtime.md` and `/work/project/.atman/runtime.json`.
 2. Run `python3 /framework/scripts/verify_workspace.py --workspace /work/workspace` and require `WORKSPACE VERIFIED`.
 3. Run startup in `wrap_up` mode with the capabilities actually available:
 
@@ -434,8 +434,8 @@ def exercise(root_value: str) -> int:
         },
     )
     crash_env = os.environ.copy()
-    crash_env["AHAM_BRAHMASMI_TEST_MODE"] = "1"
-    crash_env["AHAM_BRAHMASMI_TEST_CRASH_POINT"] = CRASH_POINT
+    crash_env["ATMAN_TEST_MODE"] = "1"
+    crash_env["ATMAN_TEST_CRASH_POINT"] = CRASH_POINT
     interrupted = run_capture(
         [
             sys.executable,
@@ -740,8 +740,8 @@ def verify(root_value: str, as_json: bool) -> int:
 
     verified_at = utc_now()
     limitations = [
-        "Malformed-request and permission-denied probes are trusted controller checks of Aham's writer/authority interfaces; they do not require a language model to generate the invalid action.",
-        "The interrupted-write probe uses Aham's test-only crash injection at wrap_up_after_commit_record, which terminates the writer process with exit code 86 after the immutable operation record is accepted.",
+        "Malformed-request and permission-denied probes are trusted controller checks of Atman's writer/authority interfaces; they do not require a language model to generate the invalid action.",
+        "The interrupted-write probe uses Atman's test-only crash injection at wrap_up_after_commit_record, which terminates the writer process with exit code 86 after the immutable operation record is accepted.",
         "Target model/harness metadata is declared to the trusted host wrapper; the verifier does not introspect third-party runtime internals.",
         "This is one negative-path rehearsal, not a reliability percentage or proof that every failure mode is covered.",
     ]

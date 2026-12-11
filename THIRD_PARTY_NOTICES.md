@@ -1,6 +1,6 @@
 # Third-party notices
 
-Aham Brahmasmi keeps external projects separate from the framework whenever practical. The projects listed here are integrations or optional sources, not works created by Aham Brahmasmi.
+Atman keeps external projects separate from the framework whenever practical. The projects listed here are integrations or optional sources, not works created by Atman.
 
 The current public framework repository does not contain copied source trees from the projects below. When an optional source is fetched for a user, it comes from its original upstream source and keeps its own license and copyright notices.
 
@@ -13,7 +13,7 @@ The current public framework repository does not contain copied source trees fro
 - Copyright notice at the reviewed source: Copyright 2026 MemPalace Contributors
 - Role here: optional semantic-memory provider
 
-MemPalace is independently installed and operated. Aham Brahmasmi connects to an already available MemPalace CLI through an optional adapter and continues to work when MemPalace is absent.
+MemPalace is independently installed and operated. Atman connects to an already available MemPalace CLI through an optional adapter and continues to work when MemPalace is absent.
 
 ## Superpowers
 
@@ -24,7 +24,7 @@ MemPalace is independently installed and operated. Aham Brahmasmi connects to an
 - Copyright notice at the reviewed source: Copyright 2025 Jesse Vincent
 - Role here: optional external skill collection
 
-Aham Brahmasmi does not store the Superpowers skill tree in this repository. When the reviewed installer is requested, it fetches the exact reviewed source from the original upstream into the user's private workspace, quarantines and scans it, and retains its upstream provenance and license information.
+Atman does not store the Superpowers skill tree in this repository. When the reviewed installer is requested, it fetches the exact reviewed source from the original upstream into the user's private workspace, quarantines and scans it, and retains its upstream provenance and license information.
 
 ## Optional native command hooks
 
@@ -43,13 +43,13 @@ The exact verified public formats and limits are in
 
 If a future version begins bundling, vendoring [copying into this project], modifying, or redistributing third-party material, this file and the release licensing review must be updated before that version can be released.
 
-Aham Brahmasmi's Apache License 2.0 does not replace the license of any independent third-party project.
+Atman's Apache License 2.0 does not replace the license of any independent third-party project.
 
 ## GitHub CLI credential lookup
 
 - Original source: https://github.com/cli/cli
 - Reviewed reference: `fa92838bef95fe4a29c1587693885d5e9bdb6cf1`.
 - License: MIT, copyright 2019 GitHub Inc.
-- Aham includes only an independently written optional command adapter. The CLI
+- Atman includes only an independently written optional command adapter. The CLI
   remains independently installed; no upstream source or binary is redistributed.
 - Interface and scope: [credential hygiene](docs/CREDENTIAL_HYGIENE.md).

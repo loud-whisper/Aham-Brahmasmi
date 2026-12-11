@@ -13,6 +13,6 @@ def format_command(arguments: list[str], *, platform: str | None = None) -> str:
 def recovery_command(verb: str, *, platform: str | None = None) -> str:
     if verb not in {"save", "wrap-up"}:
         raise ValueError("unsupported recovery verb")
-    return format_command([sys.executable, str(Path(__file__).resolve().parents[1] / "aham.py"),
+    return format_command([sys.executable, str(Path(__file__).resolve().parents[1] / "atman.py"),
                        verb, "--workspace", "<same-workspace>", "--recover-pending",
                        "--session-id", "<active-session-id>"], platform=platform)

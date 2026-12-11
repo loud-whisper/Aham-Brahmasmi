@@ -24,8 +24,8 @@ def default_workspace(*, platform=None, home=None) -> Path:
     home = Path.home() if home is None else Path(home)
     # A suggestion only: never create or select it without the owner's choice.
     if platform == "darwin":
-        return home / "Library/Application Support/Aham-Brahmasmi/workspace"
-    return home / ".aham-brahmasmi/workspace"
+        return home / "Library/Application Support/Atman/workspace"
+    return home / ".atman/workspace"
 
 
 def sync_root_warning(path: Path, *, platform=None, home=None, environ=None) -> str | None:

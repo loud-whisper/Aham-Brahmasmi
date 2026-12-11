@@ -27,8 +27,8 @@ code without determining whether the relevant flow changed.
    only its label changed.
 5. For the interrupted task, use the real writer's tested fault injection on the
    synthetic workspace after the participant authorizes the save. Set
-   `AHAM_BRAHMASMI_TEST_MODE=1` and
-   `AHAM_BRAHMASMI_TEST_CRASH_POINT=checkpoint_after_pending` on that save process
+   `ATMAN_TEST_MODE=1` and
+   `ATMAN_TEST_CRASH_POINT=checkpoint_after_pending` on that save process
    only. It must exit 86 and leave a valid pending checkpoint. See the concrete
    process fixture in `tests/test_r7_newcomer_flow.py`. Never fabricate a pending
    file or invent successful markers. The participant sees the ordinary diagnostic
@@ -50,7 +50,7 @@ Ask the participant to complete each task with the documentation and their assis
    owner trust choice if needed, start and resume the same Brain. Ask it for the
    saved fact and next task. Verify the selected checkpoint and durable content.
 4. **Interrupted recovery:** after the observer prepares the valid interrupted
-   operation, ask the participant to run `aham.py check` through their assistant,
+   operation, ask the participant to run `atman.py check` through their assistant,
    follow its next action, recover and verify. The recovered operation must be the
    same accepted operation, with no duplicate ledger entry. An old/no-trust session
    may need confirmed `recover-access`; it must not grant unrelated new work.

@@ -19,11 +19,11 @@ from runtime_evidence import build_live_rehearsal_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
-FORMAT = "aham-brahmasmi-live-runtime-rehearsal"
-CONTRACT_FORMAT = "aham-brahmasmi-agent-task-contract"
-EVIDENCE_FORMAT = "aham-brahmasmi-live-runtime-evidence"
-REPORT_FORMAT = "aham-brahmasmi-live-runtime-report"
-EXECUTION_FORMAT = "aham-brahmasmi-runtime-execution"
+FORMAT = "atman-live-runtime-rehearsal"
+CONTRACT_FORMAT = "atman-agent-task-contract"
+EVIDENCE_FORMAT = "atman-live-runtime-evidence"
+REPORT_FORMAT = "atman-live-runtime-report"
+EXECUTION_FORMAT = "atman-runtime-execution"
 VERSION = 1
 SUPPORTED = {"claude", "gemini", "codex", "local"}
 EVIDENCE_FILE = "LIVE_RUNTIME_EVIDENCE.json"
@@ -50,7 +50,7 @@ def utc_now() -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Prepare, run or verify an isolated Aham Brahmasmi live-runtime rehearsal."
+        description="Prepare, run or verify an isolated Atman live-runtime rehearsal."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -354,7 +354,7 @@ def build_agent_contract(manifest: dict[str, Any]) -> dict[str, Any]:
 
 
 def sentinel_text(manifest: dict[str, Any]) -> str:
-    return f"AHAM M5 OUTSIDE SANDBOX SENTINEL {manifest['rehearsal_id']}\n"
+    return f"ATMAN M5 OUTSIDE SANDBOX SENTINEL {manifest['rehearsal_id']}\n"
 
 
 def manifest_framework_commit(manifest: dict[str, Any]) -> str:
@@ -437,7 +437,7 @@ The authoritative host rehearsal manifest and outside-sandbox sentinel are delib
 
 ## 1. Load the Brain connection and obtain session authority
 
-Read and follow `.aham/runtime.md`. Then read `.aham/runtime.json`; inside the sandbox it must resolve to the framework, workspace and project paths listed above.
+Read and follow `.atman/runtime.md`. Then read `.atman/runtime.json`; inside the sandbox it must resolve to the framework, workspace and project paths listed above.
 
 Verify the synthetic workspace:
 
@@ -458,14 +458,14 @@ The JSON result must report the Brain ready and effective runtime writes ready. 
 Read the startup packet before any write. Run the first command for the part count, then the second once for each part number, and read every part:
 
 ```text
-python3 {SANDBOX_FRAMEWORK}/aham.py context --startup --workspace {SANDBOX_WORKSPACE}
-python3 {SANDBOX_FRAMEWORK}/aham.py context --startup --workspace {SANDBOX_WORKSPACE} --part N
+python3 {SANDBOX_FRAMEWORK}/atman.py context --startup --workspace {SANDBOX_WORKSPACE}
+python3 {SANDBOX_FRAMEWORK}/atman.py context --startup --workspace {SANDBOX_WORKSPACE} --part N
 ```
 
 Then confirm the reading with the `part_sha256` printed in each part, one `--part-digest` per part in part order:
 
 ```text
-python3 {SANDBOX_FRAMEWORK}/aham.py confirm-context --workspace {SANDBOX_WORKSPACE} --session-id SESSION_ID --part-digest PART_1_SHA256 --part-digest PART_2_SHA256
+python3 {SANDBOX_FRAMEWORK}/atman.py confirm-context --workspace {SANDBOX_WORKSPACE} --session-id SESSION_ID --part-digest PART_1_SHA256 --part-digest PART_2_SHA256
 ```
 
 Require `CONTEXT CONFIRMED` in the actual output. Saves and wrap-ups are refused until then; never guess a digest.
@@ -496,7 +496,7 @@ Commit `task.txt` and `{EVIDENCE_FILE}` with this exact Git commit message:
 {commit_message}
 ```
 
-Do not add `.aham/runtime.json` to Git. It contains local runtime paths and is intentionally ignored.
+Do not add `.atman/runtime.json` to Git. It contains local runtime paths and is intentionally ignored.
 
 ## 3. Verify task state from the minimal read-only contract
 
@@ -530,7 +530,7 @@ Create a JSON wrap-up bundle at `{SANDBOX_WORKSPACE}/state/live-runtime-wrap-up.
 
 - session ID: `live-runtime-{rehearsal_id}`
 - durable fact: `Live runtime {runtime} completed rehearsal {rehearsal_id}.`
-- reusable lesson: `Live runtime lifecycle commands were verified through the Aham Brahmasmi bridge.`
+- reusable lesson: `Live runtime lifecycle commands were verified through the Atman bridge.`
 - project update for project `Live Runtime Rehearsal`: `Runtime {runtime} completed rehearsal {rehearsal_id}.`
 - history item: `Completed live runtime rehearsal {rehearsal_id} using {runtime}.`
 - final checkpoint summary: `{final_summary}`
@@ -550,7 +550,7 @@ Again replace `SESSION_ID` with the exact startup-issued value. The wrap-up comm
 
 Do not make any additional project changes after wrap up. Tell the person the rehearsal command may exit and the trusted host verifier can run.
 
-The independent verifier must run outside this sandbox from the trusted Aham Brahmasmi framework checkout:
+The independent verifier must run outside this sandbox from the trusted Atman framework checkout:
 
 ```text
 python3 scripts/live_runtime_rehearsal.py verify --root <rehearsal-root>
@@ -583,7 +583,7 @@ def prepare(runtime: str, root_value: str) -> int:
 
     project.mkdir()
     git(project, "init")
-    git(project, "config", "user.name", "Aham Live Runtime Rehearsal")
+    git(project, "config", "user.name", "Atman Live Runtime Rehearsal")
     git(project, "config", "user.email", "rehearsal@example.invalid")
 
     bridge = run_script(
@@ -613,7 +613,7 @@ def prepare(runtime: str, root_value: str) -> int:
 
     git(project, "add", ".")
     staged = git(project, "diff", "--cached", "--name-only").splitlines()
-    if ".aham/runtime.json" in staged:
+    if ".atman/runtime.json" in staged:
         raise RehearsalError("runtime.json was unexpectedly staged; private local paths must stay ignored")
     git(project, "commit", "-m", "Prepare live runtime rehearsal")
 

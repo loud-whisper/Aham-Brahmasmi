@@ -119,7 +119,7 @@ class ClassifierTests(unittest.TestCase):
             self.assertEqual(self.classify("rm small.txt").tier, "user_runs")
 
     def test_guard_and_repository_control_paths_require_user(self):
-        for directory in (".aham", ".codex", ".claude", ".gemini", ".git"):
+        for directory in (".atman", ".codex", ".claude", ".gemini", ".git"):
             folder = self.project / directory
             folder.mkdir()
             (folder / "data").write_text("x")
@@ -238,7 +238,7 @@ class HookTests(unittest.TestCase):
     def test_growth_to_user_tier_cannot_consume_existing_approval(self):
         command = "rm small.txt"
         self.guard.approve(self.project, "gemini", "synthetic-session", command, self.project, "yes", "backup")
-        config = self.project / ".aham/command-guard/config.json"
+        config = self.project / ".atman/command-guard/config.json"
         config.write_text(json.dumps({"version": 1, "max_bytes": 3, "max_files": 10}))
         result = self.guard.evaluate("gemini", self.payload("gemini", command), self.project)
         self.assertEqual(result["decision"], "deny")
@@ -376,19 +376,19 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaises((ValueError, RuntimeError)):
             self.installer.install(self.project, "codex")
         self.assertEqual(path.read_text(), "{}")
-        self.assertFalse((self.project / ".aham").exists())
+        self.assertFalse((self.project / ".atman").exists())
 
     def test_git_ignore_is_effective_for_all_private_paths(self):
         subprocess.run(["git", "init", "-q", str(self.project)], check=True, capture_output=True)
         self.assertTrue(self.installer.install(self.project, "codex")["configured"])
-        for relative in (".codex/hooks.json", ".aham/command-guard/config.json", ".aham/command-guard/audit.sqlite3"):
+        for relative in (".codex/hooks.json", ".atman/command-guard/config.json", ".atman/command-guard/audit.sqlite3"):
             result = subprocess.run(["git", "-C", str(self.project), "check-ignore", "-q", relative], capture_output=True)
             self.assertEqual(result.returncode, 0, relative)
 
     def test_symlinked_state_and_settings_are_refused(self):
         outside = self.project.parent / "outside"
         outside.mkdir()
-        (self.project / ".aham").symlink_to(outside, target_is_directory=True)
+        (self.project / ".atman").symlink_to(outside, target_is_directory=True)
         with self.assertRaises((ValueError, RuntimeError)):
             self.installer.install(self.project, "codex")
         self.assertEqual(list(outside.iterdir()), [])

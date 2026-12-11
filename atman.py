@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plain commands for the existing Aham lifecycle and optional integrations."""
+"""Plain commands for the existing Atman lifecycle and optional integrations."""
 from __future__ import annotations
 
 import argparse
@@ -32,13 +32,13 @@ def delegate(script, arguments, *, compact=False) -> int:
     if not compact:
         result = subprocess.run(command, check=False)
         if result.returncode:
-            print("Next: keep the failing command and output. Use aham.py check --workspace WORKSPACE and docs/TROUBLESHOOTING.md; do not repair framework code during setup.", file=sys.stderr)
+            print("Next: keep the failing command and output. Use atman.py check --workspace WORKSPACE and docs/TROUBLESHOOTING.md; do not repair framework code during setup.", file=sys.stderr)
         return result.returncode
     result = subprocess.run([*command, "--json"], check=False, text=True, capture_output=True)
     if result.stderr:
         sys.stderr.write(result.stderr)
     if result.returncode:
-        print("Next: read the reported blockers and use aham.py check --workspace WORKSPACE before new work.", file=sys.stderr)
+        print("Next: read the reported blockers and use atman.py check --workspace WORKSPACE before new work.", file=sys.stderr)
     if not result.stdout:
         return result.returncode
     try:
@@ -60,7 +60,7 @@ def delegate(script, arguments, *, compact=False) -> int:
 
 def chat_command(command, arguments) -> int:
     import chat_access
-    parser = argparse.ArgumentParser(prog="aham " + command)
+    parser = argparse.ArgumentParser(prog="atman " + command)
     parser.add_argument("--workspace", required=True)
     if command == "context":
         parser.add_argument("--project-id", required=True)
@@ -86,7 +86,7 @@ def chat_command(command, arguments) -> int:
 
 def main(argv=None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-    parser = argparse.ArgumentParser(description="Aham Brahmasmi: user-owned durable context for any assistant.",
+    parser = argparse.ArgumentParser(description="Atman: user-owned durable context for any assistant.",
                                      epilog="Run a command with --help for its options. Owner trust commands require --confirm NAME.")
     parser.add_argument("command", choices=sorted([*COMMANDS, "skills", "context", "import-wrapup", "tasks", "facts"]), nargs="?")
     if not arguments or arguments[0] in {"-h", "--help"}:
@@ -102,7 +102,7 @@ def main(argv=None) -> int:
         if command == "skills":
             if not rest or rest[0] in {"-h", "--help"}:
                 print("Skills: list, refresh, enable, disable, check-updates, check-upstream, update, remove, rollback, add-local, activate-reviewed.\n"
-                      "Use aham.py skills COMMAND --help for options. Source review: scripts/skills_review.py.")
+                      "Use atman.py skills COMMAND --help for options. Source review: scripts/skills_review.py.")
                 return 0
             if rest[0] in {"list", "refresh", "enable", "disable"}:
                 return delegate("skills_index.py", rest)
@@ -110,7 +110,7 @@ def main(argv=None) -> int:
         if command in {"tasks", "facts"}:
             # Fact and task records by stable ID: list them, apply a change, or check one.
             if not rest or rest[0] in {"-h", "--help"}:
-                print(f"{command.capitalize()}: list, apply, status. Use aham.py {command} COMMAND --help for options.\n"
+                print(f"{command.capitalize()}: list, apply, status. Use atman.py {command} COMMAND --help for options.\n"
                       "Changes go through a request file; a wrap-up bundle can also carry them in 'lifecycle'.")
                 return 0
             extra = ["--only", command] if rest[0] == "list" else []
@@ -123,8 +123,8 @@ def main(argv=None) -> int:
             rest.remove("--compact")
         return delegate(script, [*prefix, *rest], compact=compact)
     except (StateError, OSError, ValueError) as exc:
-        print("AHAM FAILED: " + json.dumps(str(exc), ensure_ascii=True), file=sys.stderr)
-        print("Next: preserve the input and error, run aham.py check for the chosen workspace, and follow docs/TROUBLESHOOTING.md.", file=sys.stderr)
+        print("ATMAN FAILED: " + json.dumps(str(exc), ensure_ascii=True), file=sys.stderr)
+        print("Next: preserve the input and error, run atman.py check for the chosen workspace, and follow docs/TROUBLESHOOTING.md.", file=sys.stderr)
         return 1
 
 

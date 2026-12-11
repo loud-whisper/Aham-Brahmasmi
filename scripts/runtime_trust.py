@@ -55,7 +55,7 @@ def trusted_runtimes(workspace: Path) -> set[str]:
 
 
 def _materialize(workspace: Path, revision: int) -> None:
-    value = {"format": "aham-runtime-trust-view", "version": 1, "revision": revision,
+    value = {"format": "atman-runtime-trust-view", "version": 1, "revision": revision,
              "trusted": sorted(trusted_runtimes(workspace))}
     durable_write_json(require_managed_path(workspace, "state/runtime_trust.json", label="runtime trust view"), value)
 
@@ -134,7 +134,7 @@ def probe_writer(workspace: Path, *, head=None) -> dict:
     if head is None:
         with writer_lock(workspace) as locked_head:
             return probe_writer(workspace, head=locked_head)
-    payload = {"format": "aham-writer-probe", "workspace_id": require_workspace(workspace)["workspace_id"],
+    payload = {"format": "atman-writer-probe", "workspace_id": require_workspace(workspace)["workspace_id"],
                "nonce": uuid.uuid4().hex, "revision": head["revision"]}
     directory = require_managed_path(workspace, "state/runtime_probes", label="writer probe directory")
     path = require_managed_path(workspace, directory / (payload["nonce"] + ".json"), label="writer probe")

@@ -19,15 +19,15 @@ import doctor
 
 
 class NewcomerFlowTests(unittest.TestCase):
-    def run_aham(self, *arguments):
-        return subprocess.run([sys.executable, str(ROOT / "aham.py"), *arguments],
+    def run_atman(self, *arguments):
+        return subprocess.run([sys.executable, str(ROOT / "atman.py"), *arguments],
                               text=True, capture_output=True, cwd=ROOT, check=False)
 
     def workspace(self, root):
         destination = root / "workspace"
-        result = self.run_aham("setup", "--workspace", str(destination))
+        result = self.run_atman("setup", "--workspace", str(destination))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Next: run aham.py check --workspace", result.stdout)
+        self.assertIn("Next: run atman.py check --workspace", result.stdout)
         return destination
 
     def snapshot(self, workspace):
@@ -50,7 +50,7 @@ class NewcomerFlowTests(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(root.stat().st_mode), parent_mode)
 
     def test_no_selected_workspace_is_not_ready(self):
-        result = self.run_aham("check", "--json")
+        result = self.run_atman("check", "--json")
         self.assertNotEqual(result.returncode, 0)
         report = json.loads(result.stdout)
         self.assertFalse(report["ready_for_new_work"])
@@ -81,18 +81,18 @@ class NewcomerFlowTests(unittest.TestCase):
         from state_io import StateError
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary))
-            interrupted = subprocess.run([sys.executable, str(ROOT / "aham.py"), "save", "--workspace", str(workspace),
+            interrupted = subprocess.run([sys.executable, str(ROOT / "atman.py"), "save", "--workspace", str(workspace),
                 "--summary", "Synthetic pre-trust interrupted checkpoint"], text=True, capture_output=True,
-                env={**os.environ, "AHAM_BRAHMASMI_TEST_MODE": "1", "AHAM_BRAHMASMI_TEST_CRASH_POINT": "checkpoint_after_pending"})
+                env={**os.environ, "ATMAN_TEST_MODE": "1", "ATMAN_TEST_CRASH_POINT": "checkpoint_after_pending"})
             self.assertEqual(interrupted.returncode, 86, interrupted.stderr)
             issue_session(workspace, source="startup_controller", requested_runtime="local", runtime="local", mode="regular",
                           capabilities=["write_files"], allowed_operations=["checkpoint", "recover_checkpoint", "wrap_up", "recover_wrap_up"])
             identity = json.loads((workspace / "BRAIN.json").read_text())["workspace_id"]
             before = self.snapshot(workspace)
-            bad = self.run_aham("recover-access", "--workspace", str(workspace), "--confirm", "wrong")
+            bad = self.run_atman("recover-access", "--workspace", str(workspace), "--confirm", "wrong")
             self.assertNotEqual(bad.returncode, 0)
             self.assertEqual(self.snapshot(workspace), before)
-            granted = self.run_aham("recover-access", "--workspace", str(workspace), "--confirm", identity)
+            granted = self.run_atman("recover-access", "--workspace", str(workspace), "--confirm", identity)
             self.assertEqual(granted.returncode, 0, granted.stdout + granted.stderr)
             session = json.loads(granted.stdout)
             self.assertEqual(session["allowed_operations"], ["recover_checkpoint", "recover_wrap_up"])
@@ -100,7 +100,7 @@ class NewcomerFlowTests(unittest.TestCase):
                 require_operation_authority(workspace, "recover_checkpoint")
             with self.assertRaises(StateError):
                 require_operation_authority(workspace, "checkpoint", session_id=session["session_id"])
-            recovered = self.run_aham("save", "--workspace", str(workspace), "--recover-pending", "--session-id", session["session_id"])
+            recovered = self.run_atman("save", "--workspace", str(workspace), "--recover-pending", "--session-id", session["session_id"])
             self.assertEqual(recovered.returncode, 0, recovered.stdout + recovered.stderr)
             self.assertIn("CHECKPOINT VERIFIED", recovered.stdout)
             self.assertFalse((workspace / "state/pending_checkpoint.json").exists())
@@ -110,12 +110,12 @@ class NewcomerFlowTests(unittest.TestCase):
             workspace = self.workspace(Path(temporary))
             (workspace / "state/pending_checkpoint.json").write_text("{}")
             before = self.snapshot(workspace)
-            result = self.run_aham("check", "--workspace", str(workspace), "--json")
+            result = self.run_atman("check", "--workspace", str(workspace), "--json")
             self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
             report = json.loads(result.stdout)
             self.assertFalse(report["ready_for_new_work"])
             finding = next(item for item in report["findings"] if item["name"] == "Interrupted checkpoint")
-            self.assertIn("aham.py", finding["action"])
+            self.assertIn("atman.py", finding["action"])
             self.assertIn("--recover-pending", finding["action"])
             self.assertIn("--session-id", finding["action"])
             self.assertEqual(self.snapshot(workspace), before)
@@ -125,7 +125,7 @@ class NewcomerFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary)); workspace.chmod(0o755)
             before = self.snapshot(workspace)
-            result = self.run_aham("check", "--workspace", str(workspace), "--json")
+            result = self.run_atman("check", "--workspace", str(workspace), "--json")
             self.assertNotEqual(result.returncode, 0)
             report = json.loads(result.stdout)
             permission = next(item for item in report["findings"] if item["name"] == "Workspace permissions")
@@ -138,7 +138,7 @@ class NewcomerFlowTests(unittest.TestCase):
             workspace = self.workspace(Path(temporary))
             (workspace / "state/store.json").write_text("not JSON")
             before = self.snapshot(workspace)
-            result = self.run_aham("check", "--workspace", str(workspace), "--json")
+            result = self.run_atman("check", "--workspace", str(workspace), "--json")
             self.assertNotEqual(result.returncode, 0)
             self.assertNotIn("Traceback", result.stderr)
             report = json.loads(result.stdout)
@@ -152,7 +152,7 @@ class NewcomerFlowTests(unittest.TestCase):
             (workspace / "state/store.json").write_text(json.dumps({"format": STORE_FORMAT, "version": STORE_VERSION,
                 "revision": 1, "last_operation_id": "missing", "last_record": "state/operations/missing.json"}))
             before = self.snapshot(workspace)
-            result = self.run_aham("check", "--workspace", str(workspace), "--json")
+            result = self.run_atman("check", "--workspace", str(workspace), "--json")
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(json.loads(result.stdout)["ready_for_new_work"])
             self.assertEqual(self.snapshot(workspace), before)
@@ -161,11 +161,11 @@ class NewcomerFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary))
             project = Path(temporary) / "project"; project.mkdir()
-            result = self.run_aham("connect", "--workspace", str(workspace), "--project", str(project), "--runtime", "local")
+            result = self.run_atman("connect", "--workspace", str(workspace), "--project", str(project), "--runtime", "local")
             self.assertEqual(result.returncode, 0, result.stderr)
-            (project / ".aham/runtime.json").write_text("{}")
+            (project / ".atman/runtime.json").write_text("{}")
             before = self.snapshot(workspace)
-            result = self.run_aham("check", "--workspace", str(workspace), "--project", str(project), "--json")
+            result = self.run_atman("check", "--workspace", str(workspace), "--project", str(project), "--json")
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(json.loads(result.stdout)["ready_for_new_work"])
             self.assertEqual(self.snapshot(workspace), before)
@@ -176,10 +176,10 @@ class NewcomerFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary))
             project = Path(temporary) / "project"; project.mkdir()
-            result = self.run_aham("connect", "--workspace", str(workspace), "--project", str(project), "--runtime", "local")
+            result = self.run_atman("connect", "--workspace", str(workspace), "--project", str(project), "--runtime", "local")
             self.assertEqual(result.returncode, 0, result.stderr)
             outside = Path(temporary) / "outside.md"; outside.write_text("Synthetic outside instruction data")
-            path = project / ".aham/runtime.json"; config = json.loads(path.read_text())
+            path = project / ".atman/runtime.json"; config = json.loads(path.read_text())
             config["instruction_file"] = "../outside.md"; path.write_text(json.dumps(config))
             with self.assertRaises(StateError):
                 load_status(project)
@@ -190,7 +190,7 @@ class NewcomerFlowTests(unittest.TestCase):
             workspace = self.workspace(Path(temporary))
             identity = json.loads((workspace / "BRAIN.json").read_text())["workspace_id"]
             before = self.snapshot(workspace)
-            result = self.run_aham("recover-access", "--workspace", str(workspace), "--confirm", identity)
+            result = self.run_atman("recover-access", "--workspace", str(workspace), "--confirm", identity)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(self.snapshot(workspace), before)
 
@@ -199,7 +199,7 @@ class NewcomerFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary) / "blocked"; parent.mkdir(); parent.chmod(0)
             try:
-                result = self.run_aham("setup", "--workspace", str(parent / "workspace"))
+                result = self.run_atman("setup", "--workspace", str(parent / "workspace"))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertNotIn("Traceback", result.stderr)
                 self.assertEqual(stat.S_IMODE(parent.stat().st_mode), 0)
@@ -212,7 +212,7 @@ class NewcomerFlowTests(unittest.TestCase):
             target = Path(temporary) / "target"; target.mkdir()
             alias = Path(temporary) / "alias"; alias.symlink_to(target, target_is_directory=True)
             before = self.snapshot(target)
-            result = self.run_aham("setup", "--workspace", str(alias))
+            result = self.run_atman("setup", "--workspace", str(alias))
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(self.snapshot(target), before)
 
@@ -247,7 +247,7 @@ class NewcomerFlowTests(unittest.TestCase):
         self.assertTrue(status.is_file())
         self.assertNotIn("<!-- runtime-evidence-status:start -->", readme)
         self.assertIn("<!-- runtime-evidence-status:start -->", status.read_text())
-        self.assertIn("https://github.com/loud-whisper/Aham-Brahmasmi", readme)
+        self.assertIn("https://github.com/loud-whisper/Atman", readme)
         self.assertIn("docs/GET_AN_ASSISTANT.md", readme)
         self.assertLessEqual(len(readme.encode()), 9000)
 

@@ -13,9 +13,9 @@ from pathlib import Path
 from typing import Any
 
 
-IDENTITY_FORMAT = "aham-brahmasmi-workspace"
+IDENTITY_FORMAT = "atman-workspace"
 IDENTITY_VERSION = 1
-SCHEMA_FORMAT = "aham-brahmasmi-workspace-schema"
+SCHEMA_FORMAT = "atman-workspace-schema"
 CURRENT_SCHEMA_VERSION = 1
 LEGACY_SCHEMA_VERSION = 0
 SCHEMA_RELATIVE_PATH = Path("state/schema.json")
@@ -97,6 +97,6 @@ def compatibility_error(version: int) -> str | None:
     if version > CURRENT_SCHEMA_VERSION:
         return (
             f"workspace schema version {version} is newer than supported version "
-            f"{CURRENT_SCHEMA_VERSION}; use a newer compatible Aham framework"
+            f"{CURRENT_SCHEMA_VERSION}; use a newer compatible Atman framework"
         )
     return f"workspace schema version {version} is unsupported"

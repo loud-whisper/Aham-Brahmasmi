@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the minimum structure of a user-owned Aham Brahmasmi workspace."""
+"""Verify the minimum structure of a user-owned Atman workspace."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ WORKSPACE_ID = re.compile(r"^[0-9a-f]{32}$")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Verify a private Aham Brahmasmi workspace.")
+    parser = argparse.ArgumentParser(description="Verify a private Atman workspace.")
     parser.add_argument("--workspace", required=True, help="Path to the private workspace")
     parser.add_argument("--runtime", default="unknown", help="Runtime whose startup source budget is checked")
     return parser.parse_args()
@@ -68,7 +68,7 @@ def main() -> int:
             except (json.JSONDecodeError, OSError) as exc:
                 errors.append(f"BRAIN.json could not be read as valid JSON: {exc}")
             else:
-                if brain.get("format") != "aham-brahmasmi-workspace":
+                if brain.get("format") != "atman-workspace":
                     errors.append("BRAIN.json has an unrecognized workspace format")
                 if brain.get("version") != 1:
                     errors.append("BRAIN.json has an unsupported workspace identity envelope version")
@@ -94,7 +94,7 @@ def main() -> int:
             except (json.JSONDecodeError, OSError) as exc:
                 errors.append(f"installed_sources.json could not be read as valid JSON: {exc}")
             else:
-                if manifest.get("format") != "aham-brahmasmi-installed-sources":
+                if manifest.get("format") != "atman-installed-sources":
                     errors.append("installed_sources.json has an unrecognized format")
                 if manifest.get("version") != 1 or not isinstance(manifest.get("sources"), dict):
                     errors.append("installed_sources.json has an unsupported structure")

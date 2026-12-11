@@ -37,12 +37,12 @@ from state_store import (
 )
 
 
-PENDING_FORMAT = "aham-brahmasmi-checkpoint-operation"
+PENDING_FORMAT = "atman-checkpoint-operation"
 PENDING_VERSION = 1
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Create an Aham Brahmasmi recovery checkpoint.")
+    parser = argparse.ArgumentParser(description="Create an Atman recovery checkpoint.")
     parser.add_argument("--workspace", required=True, help="Path to the private workspace")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--summary", help="Short verified summary of the completed milestone")

@@ -1,6 +1,6 @@
 # Platform and Python support
 
-Aham Brahmasmi separates **portable durable data** from **platform-specific execution guarantees**. A file format being portable does not mean every runtime feature is supported on every operating system.
+Atman separates **portable durable data** from **platform-specific execution guarantees**. A file format being portable does not mean every runtime feature is supported on every operating system.
 
 ## Python range
 

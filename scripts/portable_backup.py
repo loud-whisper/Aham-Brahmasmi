@@ -19,7 +19,7 @@ from windows_access import private_temporary_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "core" / "portable_backup.json"
-FORMAT = "aham-brahmasmi-portable-export"
+FORMAT = "atman-portable-export"
 VERSION = 1
 PENDING = (
     "state/pending_checkpoint.json",
@@ -99,7 +99,7 @@ def load_contract() -> dict[str, Any]:
 def ensure_no_pending(workspace: Path) -> None:
     found = [relative for relative in PENDING if (workspace / relative).exists() or (workspace / relative).is_symlink()]
     if found:
-        raise PortableError("pending Aham state must be resolved before portable export: " + ", ".join(found))
+        raise PortableError("pending Atman state must be resolved before portable export: " + ", ".join(found))
 
 
 def source_revision(workspace: Path) -> int:

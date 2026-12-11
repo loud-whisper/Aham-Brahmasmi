@@ -12,7 +12,7 @@ from state_io import StateError, require_managed_path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_LIMIT = 2 * 1024 * 1024
 PROJECT_CONFIG_PATHS = (
-    ".aham/runtime.json", ".aham/runtime.md", ".aham/command-guard/config.json",
+    ".atman/runtime.json", ".atman/runtime.md", ".atman/command-guard/config.json",
     ".claude/settings.json", ".claude/settings.local.json", ".codex/hooks.json",
     ".codex/config.toml", ".gemini/settings.json", ".mcp.json",
 )

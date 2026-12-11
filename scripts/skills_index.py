@@ -16,7 +16,7 @@ from state_io import StateError, require_managed_path, require_workspace
 from state_store import (advance_store_head, commit_operation, digest_json, durable_write_json,
                          list_operation_records, writer_lock)
 
-FORMAT = "aham-skills-index"
+FORMAT = "atman-skills-index"
 VERSION = 1
 KIND = "skills_control"
 

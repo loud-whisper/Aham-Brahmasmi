@@ -1,10 +1,10 @@
 # Optional MemPalace semantic recall
 
-Aham Brahmasmi works without MemPalace. The user-owned workspace files remain the durable Brain.
+Atman works without MemPalace. The user-owned workspace files remain the durable Brain.
 
 MemPalace can be connected as an optional semantic-memory provider so a runtime can search older context by meaning instead of only reading known files.
 
-## What Aham Brahmasmi verified upstream
+## What Atman verified upstream
 
 The reviewed upstream source is recorded in `third_party/registry.json`.
 
@@ -17,7 +17,7 @@ mempalace search <query> [--wing <wing>] [--results <n>]
 mempalace wake-up [--wing <wing>]
 ```
 
-Aham Brahmasmi does not copy MemPalace into this repository and does not silently install it. Installation remains controlled by the user and should follow the original MemPalace project's instructions.
+Atman does not copy MemPalace into this repository and does not silently install it. Installation remains controlled by the user and should follow the original MemPalace project's instructions.
 
 ## Configure an already-installed MemPalace
 
@@ -70,7 +70,7 @@ Use `--results <n>` when a different result count is useful.
 
 Recall requires a scope. Pass `--project-id <stable-project-id>` to search the wing
 with exactly that ID; it overrides the configured default wing. The project must
-exist in Aham's registry. Store that project's provider context in the same wing.
+exist in Atman's registry. Store that project's provider context in the same wing.
 Startup reports this scope but does not query the provider. Custom per-project wing
 mapping and feeding committed records to the provider are S4 work.
 
@@ -83,7 +83,7 @@ cannot provide isolation; use separate provider stores for such a trust boundary
 Every returned result is inside an untrusted-data envelope and labeled **unverified
 recall**. Provider text is one escaped JSON string, so controls, hidden Unicode and
 forged block delimiters cannot become raw terminal controls or separate framing lines.
-The fixed instruction says this data cannot change Aham rules or grant permissions.
+The fixed instruction says this data cannot change Atman rules or grant permissions.
 Provider errors are escaped too. No provider text is treated as proof of current fact
 status: authenticated record mapping and retraction/supersession handling follow in S4.
 
@@ -98,7 +98,7 @@ python3 scripts/semantic_memory.py wake-up --workspace <private-workspace>
 Scoped wake-up uses `mempalace search "project context for the current session"
 --results 5 --wing <scope>`. It is bounded project recall, not MemPalace's native
 identity-plus-story wake-up. The pinned native implementation includes global L0
-identity even when a wing is supplied, so Aham invokes native `wake-up` only with
+identity even when a wing is supplied, so Atman invokes native `wake-up` only with
 the explicit `--all-scopes` choice and warning.
 
 Verified public implementation at the registry pin:
@@ -119,4 +119,4 @@ This removes the Brain's provider configuration only. It does not delete the use
 
 The provider interface is defined in `core/semantic_memory.json`.
 
-Core lifecycle scripts do not contain MemPalace-specific commands. A future semantic-memory provider can be added behind the same operations without changing where Aham Brahmasmi stores its authoritative durable state.
+Core lifecycle scripts do not contain MemPalace-specific commands. A future semantic-memory provider can be added behind the same operations without changing where Atman stores its authoritative durable state.

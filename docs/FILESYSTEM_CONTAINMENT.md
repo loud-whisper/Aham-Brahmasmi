@@ -1,6 +1,6 @@
 # Filesystem and Git containment
 
-Aham Brahmasmi treats the selected private Brain, the selected project, and the public framework as separate trust boundaries. M4 containment prevents supported lifecycle commands from silently adopting an unrelated Git repository, following pre-existing managed-path symlinks, or writing private runtime paths into a file Git already tracks.
+Atman treats the selected private Brain, the selected project, and the public framework as separate trust boundaries. M4 containment prevents supported lifecycle commands from silently adopting an unrelated Git repository, following pre-existing managed-path symlinks, or writing private runtime paths into a file Git already tracks.
 
 ## Brain managed paths
 
@@ -34,11 +34,11 @@ Transport commits continue to use the durable-path allowlist and do not run conf
 
 ## Private runtime configuration
 
-`.aham/runtime.json` contains machine-local paths such as the framework root, Brain path, and project path. Before runtime-bridge installation mutates `.aham`, the bridge asks Git whether that exact file is already tracked. A tracked private configuration is refused before private paths are written.
+`.atman/runtime.json` contains machine-local paths such as the framework root, Brain path, and project path. Before runtime-bridge installation mutates `.atman`, the bridge asks Git whether that exact file is already tracked. A tracked private configuration is refused before private paths are written.
 
-Adding an ignore line is not considered proof. When the project is inside a Git repository, installation verifies the effective rule with Git's ignore engine. A later negation or other rule that makes `.aham/runtime.json` effectively unignored causes installation to fail before the private configuration is written.
+Adding an ignore line is not considered proof. When the project is inside a Git repository, installation verifies the effective rule with Git's ignore engine. A later negation or other rule that makes `.atman/runtime.json` effectively unignored causes installation to fail before the private configuration is written.
 
-The M4 audit found `.aham/runtime.json` to be the bridge file containing machine-local/private path values. `.aham/runtime.md` is portable bridge guidance and does not embed those local paths.
+The M4 audit found `.atman/runtime.json` to be the bridge file containing machine-local/private path values. `.atman/runtime.md` is portable bridge guidance and does not embed those local paths.
 
 ## Platform scope
 

@@ -28,7 +28,7 @@ class WorkspaceDriftTests(unittest.TestCase):
         brain["workspace_id"] = "a" * 32
         (self.workspace / "BRAIN.json").write_text(json.dumps(brain), encoding="utf-8")
         self.index = {
-            "format": "aham-brahmasmi-workspace-index", "version": 1,
+            "format": "atman-workspace-index", "version": 1,
             "files": ["BRAIN.json", "INDEX.json", "README.md", "MEMORY.md", "TODO.md", "LESSONS.md"],
             "projects": [], "startup_budget_bytes": 65536,
         }
@@ -207,7 +207,7 @@ class GeneratedTemplateTests(unittest.TestCase):
                 result = self.check_bridge(runtime)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(before, self.snapshot())
-                bridge = self.project / ".aham/runtime.md"
+                bridge = self.project / ".atman/runtime.md"
                 bridge.write_text(bridge.read_text() + "\nchanged\n", encoding="utf-8")
                 self.assertNotEqual(self.check_bridge(runtime).returncode, 0)
                 self.install_bridge(runtime)
@@ -215,7 +215,7 @@ class GeneratedTemplateTests(unittest.TestCase):
                     path = self.project / instruction
                     path.write_text("Unrelated owner rules\n" + path.read_text(), encoding="utf-8")
                     self.assertEqual(self.check_bridge(runtime).returncode, 0)
-                    path.write_text(path.read_text().replace(".aham/runtime.md", ".aham/wrong.md"), encoding="utf-8")
+                    path.write_text(path.read_text().replace(".atman/runtime.md", ".atman/wrong.md"), encoding="utf-8")
                     self.assertNotEqual(self.check_bridge(runtime).returncode, 0)
 
     def test_bridge_check_uses_current_template(self):
@@ -238,7 +238,7 @@ class GeneratedTemplateTests(unittest.TestCase):
 
     def test_bridge_check_accepts_platform_line_endings(self):
         self.install_bridge("codex")
-        path = self.project / ".aham/runtime.md"
+        path = self.project / ".atman/runtime.md"
         path.write_bytes(runtime_bridge.render_bridge("codex").replace("\n", "\r\n").encode("utf-8"))
         before = self.snapshot()
         result = self.check_bridge("codex")

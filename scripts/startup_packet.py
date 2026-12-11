@@ -28,7 +28,7 @@ from state_io import (
 from state_store import list_operation_records
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMAT = "aham-brahmasmi-startup-packet"
+FORMAT = "atman-startup-packet"
 VERSION = 1
 DEFAULT_PART_BYTES = 6000
 MIN_PART_BYTES = 1024

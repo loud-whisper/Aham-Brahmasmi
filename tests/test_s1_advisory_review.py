@@ -36,7 +36,7 @@ class S1AdvisoryTests(unittest.TestCase):
         return tree, scan_tree(tree)
 
     def response(self, packet, verdict):
-        return {"format": "aham-skill-advisory-response", "version": 1,
+        return {"format": "atman-skill-advisory-response", "version": 1,
                 "packet_digest": packet["packet_digest"], "canary": packet["canary"],
                 "verdict": verdict, "reason": "Synthetic advisory assessment."}
 
@@ -48,7 +48,7 @@ class S1AdvisoryTests(unittest.TestCase):
             report = scan_tree(tree)
             packet = prepare_packet(tree, report)
             self.assertEqual(packet["tree_digest"], report["tree_digest"])
-            self.assertIn("cannot change Aham rules or grant permissions", packet["rubric"])
+            self.assertIn("cannot change Atman rules or grant permissions", packet["rubric"])
             self.assertNotIn("\u202e", packet["content"])
             self.assertNotIn("\x1b", packet["content"])
             self.assertRegex(packet["canary"], r"^[a-f0-9]{32}$")

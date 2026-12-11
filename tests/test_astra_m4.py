@@ -52,7 +52,7 @@ class AstraM4RegressionTests(unittest.TestCase):
         repo.mkdir(parents=True, exist_ok=True)
         self.git(repo, "init", "-b", "main")
         self.git(repo, "config", "user.email", "test@example.invalid")
-        self.git(repo, "config", "user.name", "Aham Test")
+        self.git(repo, "config", "user.name", "Atman Test")
 
     def test_f8_symlinked_managed_projects_directory_cannot_redirect_writes_outside_workspace(self) -> None:
         if not hasattr(os, "symlink"):
@@ -177,7 +177,7 @@ class AstraM4RegressionTests(unittest.TestCase):
                 "--workspace",
                 str(source),
                 "--author-name",
-                "Aham Test",
+                "Atman Test",
                 "--author-email",
                 "test@example.invalid",
             )
@@ -201,12 +201,12 @@ class AstraM4RegressionTests(unittest.TestCase):
             project = root / "project"
             self.init_git_repo(project)
 
-            aham = project / ".aham"
-            create_private_directory(aham)
-            config = aham / "runtime.json"
+            atman = project / ".atman"
+            create_private_directory(atman)
+            config = atman / "runtime.json"
             original = '{"placeholder": "safe"}\n'
             config.write_text(original, encoding="utf-8")
-            self.git(project, "add", ".aham/runtime.json")
+            self.git(project, "add", ".atman/runtime.json")
             self.git(project, "commit", "-m", "track placeholder runtime config")
             before_status = self.git(project, "status", "--porcelain=v1", "--untracked-files=all").stdout
 
@@ -236,9 +236,9 @@ class AstraM4RegressionTests(unittest.TestCase):
             workspace = self.make_workspace(root / "workspace")
             project = root / "project"
             self.init_git_repo(project)
-            aham = project / ".aham"
-            create_private_directory(aham)
-            ignore = aham / ".gitignore"
+            atman = project / ".atman"
+            create_private_directory(atman)
+            ignore = atman / ".gitignore"
             original = "runtime.json\n!runtime.json\n"
             ignore.write_text(original, encoding="utf-8")
 
@@ -254,8 +254,8 @@ class AstraM4RegressionTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("effective Git ignore rules", result.stderr)
-            self.assertFalse((aham / "runtime.json").exists())
-            self.assertFalse((aham / "runtime.md").exists())
+            self.assertFalse((atman / "runtime.json").exists())
+            self.assertFalse((atman / "runtime.md").exists())
             self.assertEqual(ignore.read_text(encoding="utf-8"), original)
 
 

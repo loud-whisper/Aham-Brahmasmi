@@ -12,9 +12,9 @@ from typing import Any
 from state_io import StateError, read_json, require_managed_path, require_workspace, run_git, safe_slug
 from state_store import durable_write_json, list_operation_records, sync_directory
 
-REGISTRY_FORMAT = "aham-brahmasmi-project-registry"
+REGISTRY_FORMAT = "atman-project-registry"
 REGISTRY_VERSION = 1
-HEAD_FORMAT = "aham-brahmasmi-project-head"
+HEAD_FORMAT = "atman-project-head"
 HEAD_VERSION = 1
 PROJECT_ID = re.compile(r"^prj_[0-9a-f]{32}$")
 CHECKPOINT_FILE = re.compile(r"^[A-Za-z0-9._-]+\.json$")
@@ -347,7 +347,7 @@ def reconcile_latest_checkpoint(workspace: Path) -> dict[str, Any] | None:
         raise StateError("latest committed checkpoint record cannot produce a canonical pointer")
     require_managed_path(workspace, checkpoint_file, label="latest committed checkpoint")
     pointer = {
-        "format": "aham-brahmasmi-checkpoint",
+        "format": "atman-checkpoint",
         "version": 1,
         "id": checkpoint_id,
         "file": checkpoint_file,

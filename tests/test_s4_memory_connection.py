@@ -148,7 +148,7 @@ class MemoryConnectionTests(unittest.TestCase):
             self.assertEqual(set(runner.exports[0]), set(runner.exports[1]))
             self.assertTrue(runner.exports[0])
             for text in runner.exports[0].values():
-                self.assertIn("AHAM_RECORD_JSON:", text)
+                self.assertIn("ATMAN_RECORD_JSON:", text)
                 self.assertIn(project, text)
                 self.assertIn('"record_id"', text)
                 self.assertIn('"revision"', text)

@@ -16,7 +16,7 @@ from state_io import StateError
 from scanner_rules import finding, rule_pack_version, scan_rule_findings, verdict as rules_verdict
 
 
-SCANNER_NAME = "aham-static-skill-scanner"
+SCANNER_NAME = "atman-static-skill-scanner"
 SCANNER_VERSION = 3
 MAX_SINGLE_FILE = 25 * 1024 * 1024
 MAX_FILES = 10000

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Migrate an Aham Brahmasmi workspace to the current workspace-state schema."""
+"""Migrate an Atman workspace to the current workspace-state schema."""
 
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ from state_io import (
 )
 
 
-PENDING_FORMAT = "aham-brahmasmi-workspace-migration-pending"
-RECEIPT_FORMAT = "aham-brahmasmi-workspace-migration-receipt"
+PENDING_FORMAT = "atman-workspace-migration-pending"
+RECEIPT_FORMAT = "atman-workspace-migration-receipt"
 MIGRATION_RECORD_VERSION = 1
 MIGRATION_ID = "workspace-schema-0-to-1"
 PENDING_RELATIVE = "state/pending_migration.json"
@@ -42,7 +42,7 @@ class MigrationError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Migrate an Aham Brahmasmi workspace schema safely.")
+    parser = argparse.ArgumentParser(description="Migrate an Atman workspace schema safely.")
     parser.add_argument("--workspace", required=True, help="Path to the private workspace")
     return parser.parse_args()
 
@@ -77,8 +77,8 @@ def durable_unlink(path: Path) -> None:
 
 def test_crash_point(name: str) -> None:
     if (
-        os.environ.get("AHAM_BRAHMASMI_TEST_MODE") == "1"
-        and os.environ.get("AHAM_BRAHMASMI_TEST_CRASH_POINT") == name
+        os.environ.get("ATMAN_TEST_MODE") == "1"
+        and os.environ.get("ATMAN_TEST_CRASH_POINT") == name
     ):
         raise SystemExit(86)
 
@@ -266,7 +266,7 @@ def migrate(workspace: Path) -> int:
     if current_version > CURRENT_SCHEMA_VERSION:
         raise MigrationError(
             f"workspace schema version {current_version} is newer than supported version {CURRENT_SCHEMA_VERSION}; "
-            "use a newer compatible Aham framework"
+            "use a newer compatible Atman framework"
         )
     if current_version != LEGACY_SCHEMA_VERSION:
         raise MigrationError(f"workspace schema version {current_version} is unsupported")

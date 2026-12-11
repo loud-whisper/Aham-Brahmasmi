@@ -1,12 +1,12 @@
 # Runtime adapters
 
-Aham Brahmasmi keeps one model-neutral lifecycle and uses small bridges to make that lifecycle visible to different runtimes.
+Atman keeps one model-neutral lifecycle and uses small bridges to make that lifecycle visible to different runtimes.
 
 The bridge does not grant tools, permissions, network access, semantic memory or a skill loader. Those capabilities still have to be verified in the current session.
 
 ## What gets installed
 
-For a project outside the public Aham Brahmasmi repository, run:
+For a project outside the public Atman repository, run:
 
 ```text
 python3 scripts/runtime_bridge.py install \
@@ -18,14 +18,14 @@ python3 scripts/runtime_bridge.py install \
 Every runtime gets:
 
 ```text
-.aham/runtime.md
-.aham/runtime.json
-.aham/.gitignore
+.atman/runtime.md
+.atman/runtime.json
+.atman/.gitignore
 ```
 
 `runtime.md` contains the portable lifecycle instructions. It deliberately contains no local framework path, private workspace path or project path.
 
-`runtime.json` contains the local paths needed to execute the lifecycle commands on that machine. The installer adds `runtime.json` to `.aham/.gitignore` so those local paths do not need to enter project history.
+`runtime.json` contains the local paths needed to execute the lifecycle commands on that machine. The installer adds `runtime.json` to `.atman/.gitignore` so those local paths do not need to enter project history.
 
 The runtime reads the local configuration before invoking the framework's startup, recovery, checkpoint, semantic-memory or wrap-up scripts.
 
@@ -36,10 +36,10 @@ Claude Code supports project instructions in `CLAUDE.md` and supports importing 
 The bridge installer therefore adds one managed block to the project's `CLAUDE.md`:
 
 ```text
-@.aham/runtime.md
+@.atman/runtime.md
 ```
 
-Existing instructions are preserved. Re-running the installer refreshes only the Aham Brahmasmi managed block.
+Existing instructions are preserved. Re-running the installer refreshes only the Atman managed block.
 
 ## Gemini
 
@@ -49,21 +49,21 @@ The bridge installer adds the same managed import to the project's `GEMINI.md` w
 
 ## Codex
 
-Codex uses `AGENTS.md` for repository guidance. Aham Brahmasmi does not assume an unverified import syntax for that file.
+Codex uses `AGENTS.md` for repository guidance. Atman does not assume an unverified import syntax for that file.
 
-The bridge installer adds a small managed directive to the project's `AGENTS.md` telling Codex to read and follow `.aham/runtime.md` before substantial work. Existing project instructions remain intact.
+The bridge installer adds a small managed directive to the project's `AGENTS.md` telling Codex to read and follow `.atman/runtime.md` before substantial work. Existing project instructions remain intact.
 
 ## Local and unknown runtimes
 
 There is no universal project-instruction filename or automatic loading convention for local and future runtimes.
 
-For `local` and `unknown`, the installer creates the `.aham` bridge files but does not create Claude, Gemini or Codex instruction files. It prints the manual instruction that should be given to the runtime:
+For `local` and `unknown`, the installer creates the `.atman` bridge files but does not create Claude, Gemini or Codex instruction files. It prints the manual instruction that should be given to the runtime:
 
 ```text
-Read and follow .aham/runtime.md before substantial work in this repository.
+Read and follow .atman/runtime.md before substantial work in this repository.
 ```
 
-This is deliberate. Aham Brahmasmi should not pretend a runtime automatically loads a file when that behavior has not been verified.
+This is deliberate. Atman should not pretend a runtime automatically loads a file when that behavior has not been verified.
 
 ## Lifecycle behavior
 
@@ -87,7 +87,7 @@ This is the portable checkpoint-invocation mechanism. It is instruction-driven r
 python3 scripts/runtime_bridge.py status --project <project-root>
 ```
 
-Use `--json` for machine-readable status. Status also verifies that the local runtime configuration is covered by the `.aham/.gitignore` rule.
+Use `--json` for machine-readable status. Status also verifies that the local runtime configuration is covered by the `.atman/.gitignore` rule.
 
 Bridge bodies and per-tool managed instructions are installed from
 `templates/runtime-bridge/`. To check their content without writing:
@@ -106,18 +106,18 @@ Unrelated owner instructions remain outside the comparison. See
 python3 scripts/runtime_bridge.py remove --project <project-root>
 ```
 
-Removal deletes the generated `.aham/runtime.md` and `.aham/runtime.json` and removes only the marked Aham Brahmasmi block from a runtime instruction file. It does not delete unrelated `CLAUDE.md`, `GEMINI.md` or `AGENTS.md` content.
+Removal deletes the generated `.atman/runtime.md` and `.atman/runtime.json` and removes only the marked Atman block from a runtime instruction file. It does not delete unrelated `CLAUDE.md`, `GEMINI.md` or `AGENTS.md` content.
 
-The `.aham/.gitignore` file is left in place because it may contain unrelated user entries. Aham Brahmasmi does not rewrite arbitrary ignore content during removal.
+The `.atman/.gitignore` file is left in place because it may contain unrelated user entries. Atman does not rewrite arbitrary ignore content during removal.
 
 ## Safety rules
 
 The installer refuses to:
 
 - install a project bridge inside the public framework repository;
-- write through a symlinked `.aham` directory or runtime instruction file;
-- overwrite an existing unmanaged `.aham/runtime.md`;
-- edit malformed or duplicated Aham managed markers.
+- write through a symlinked `.atman` directory or runtime instruction file;
+- overwrite an existing unmanaged `.atman/runtime.md`;
+- edit malformed or duplicated Atman managed markers.
 
 An explicit [optional command guard](COMMAND_GUARD.md) provides verified native
 shell hooks and a fallback wrapper. It is installed separately and is never

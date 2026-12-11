@@ -21,7 +21,7 @@ PYTHON --version
 
 `PYTHON` is a placeholder, not a command to paste literally. An assistant can
 identify the actual interpreter and explain how to open your terminal. On supported
-systems, it then runs `PYTHON aham.py check` from the framework folder. Without a
+systems, it then runs `PYTHON atman.py check` from the framework folder. Without a
 chosen workspace, this reports prerequisites and a folder suggestion; it does not
 claim that your Brain is ready. `check --workspace WORKSPACE` checks your selection.
 
@@ -32,7 +32,7 @@ On Windows, `py list` lists runtimes managed by the current Python Install Manag
 `py -V:3.14` selects an installed 3.14 runtime. Older launcher behavior differs.
 If no runtime is installed, a launch command can trigger installation: confirm an
 installed runtime or obtain owner approval before proceeding. Prefer its exact
-interpreter path for subsequent Aham commands. PowerShell uses `&` before a quoted
+interpreter path for subsequent Atman commands. PowerShell uses `&` before a quoted
 executable path; the recovery command printer supplies PowerShell quoting.
 macOS's Apple-controlled Python must not be replaced or deleted. Use a separately
 installed supported interpreter. The official installer documents its certificate
@@ -59,10 +59,10 @@ If a prerequisite check fails, stop and keep the exact command and output. Follo
 ## Choose a local private folder
 
 Keep the active Brain outside this framework and outside cloud-synced folders.
-`aham.py check` suggests a local folder under your user directory; it creates
+`atman.py check` suggests a local folder under your user directory; it creates
 nothing until you choose a location and run setup. Avoid Desktop and Documents
 when they are redirected to sync. The default macOS suggestion uses Application
-Support; the Linux suggestion uses a hidden Aham folder under your user directory.
+Support; the Linux suggestion uses a hidden Atman folder under your user directory.
 
 Doctor checks common path roots: Dropbox's usual user folder, macOS CloudStorage
 and Mobile Documents, and Desktop/Documents. Windows checks also treat

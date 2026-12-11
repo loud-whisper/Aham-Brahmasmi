@@ -80,7 +80,7 @@ def check_updates(workspace: Path, *, registry: dict | None = None) -> dict:
             status = "current" if entry.get("source_ref") == source["source_ref"] else "reviewed_update_available"
         rows.append({"source_id": source_id, "installed_ref": entry.get("source_ref"),
                      "reviewed_ref": source["source_ref"] if source else None, "status": status})
-    return {"format": "aham-skill-updates", "version": 1, "network": False, "sources": rows,
+    return {"format": "atman-skill-updates", "version": 1, "network": False, "sources": rows,
             "reviewed_updates": sum(row["status"] == "reviewed_update_available" for row in rows)}
 
 
@@ -109,7 +109,7 @@ def check_upstream(workspace: Path, *, registry: dict | None = None, announce=pr
                          "status": "reviewed_ref_matches" if ref == source["source_ref"] else "unreviewed_ref_differs"})
         except StateError as exc:
             rows.append({"source_id": source["id"], "status": "unavailable", "reason": str(exc)})
-    return {"format": "aham-skill-upstream", "version": 1, "network": True, "sources": rows}
+    return {"format": "atman-skill-upstream", "version": 1, "network": True, "sources": rows}
 
 
 def _check_expected_scan(report: dict, source: dict, *, deterministic: dict | None = None) -> dict:
@@ -170,7 +170,7 @@ def _write_archive(workspace: Path, source_id: str, entry: dict, archive: str, r
     tree = require_managed_path(workspace, archive, label="archived source")
     if tree.parent != (workspace / "state/replaced_sources").resolve() or not tree.is_dir():
         raise StateError("archived source is missing or outside the archive directory")
-    value = {"format": "aham-source-archive", "version": 1, "source_id": source_id,
+    value = {"format": "atman-source-archive", "version": 1, "source_id": source_id,
              "entry": entry, "archive": archive, "replaced_by": replaced_by}
     path = require_managed_path(workspace, tree.with_name(tree.name + ".json"), label="archive metadata")
     if path.exists() and read_bounded_json(path, 8 * 1024 * 1024) != value:
@@ -188,7 +188,7 @@ def _archives(workspace: Path, source_id: str) -> list[dict]:
         value = read_bounded_json(path, 8 * 1024 * 1024)
         if not isinstance(value, dict) or value.get("source_id") != source_id:
             continue
-        if set(value) != {"format", "version", "source_id", "entry", "archive", "replaced_by"} or value["format"] != "aham-source-archive" or value["version"] != 1:
+        if set(value) != {"format", "version", "source_id", "entry", "archive", "replaced_by"} or value["format"] != "atman-source-archive" or value["version"] != 1:
             raise StateError("invalid source archive metadata")
         tree = require_managed_path(workspace, value["archive"], label="archived source")
         if tree.parent != root or path != tree.with_name(tree.name + ".json"):
@@ -231,7 +231,7 @@ def rollback_source(workspace: Path, source_id: str, *, session_id: str | None =
     shutil.copytree(tree, candidate / "source", symlinks=True)
     source = {key: entry[key] for key in ("name", "upstream_url", "source_ref", "license", "attribution")}
     source.update(id=source_id, source_type=entry.get("source_type", "git_commit"))
-    atomic_write_json(candidate / "provenance.json", {"format": "aham-skill-candidate", "version": 1,
+    atomic_write_json(candidate / "provenance.json", {"format": "atman-skill-candidate", "version": 1,
                       "mode": "rollback", "source": source, "historical_entry": entry,
                       "expected_activation_id": current["activation_id"]})
     report = _scan_candidate(workspace, source, candidate, current.get("scan_report"))
@@ -261,7 +261,7 @@ def add_local(workspace: Path, path: Path, *, source_id: str | None = None,
               "upstream_url": None, "license": "User-provided; license not asserted",
               "attribution": "User-provided local skill; no public upstream asserted."}
     expected = existing["activation_id"] if existing else None
-    atomic_write_json(candidate / "provenance.json", {"format": "aham-skill-candidate", "version": 1,
+    atomic_write_json(candidate / "provenance.json", {"format": "atman-skill-candidate", "version": 1,
                       "mode": "local", "source": source, "historical_entry": None,
                       "expected_activation_id": expected})
     report = _scan_candidate(workspace, source, candidate, (existing or {}).get("scan_report"))
@@ -282,7 +282,7 @@ def activate_reviewed(workspace: Path, source_id: str, quarantine: Path, *, repl
                                                        label="candidate provenance"), 8 * 1024 * 1024)
     if not isinstance(provenance, dict):
         raise StateError("invalid reviewed skill provenance")
-    if provenance.get("format") == "aham-brahmasmi-quarantine":
+    if provenance.get("format") == "atman-quarantine":
         source = get_source(source_id, load_registry() if registry is None else registry)
         if source["integration"] != "installer" or source["review_status"] != "approved":
             raise StateError("reviewed activation requires an approved installer source")
@@ -291,7 +291,7 @@ def activate_reviewed(workspace: Path, source_id: str, quarantine: Path, *, repl
         expected = read_installed_manifest(workspace)["sources"].get(source_id, {}).get("activation_id")
     else:
         if (not isinstance(provenance, dict) or set(provenance) != {"format", "version", "mode", "source", "historical_entry", "expected_activation_id"}
-                or provenance["format"] != "aham-skill-candidate" or provenance["version"] != 1
+                or provenance["format"] != "atman-skill-candidate" or provenance["version"] != 1
                 or provenance["mode"] not in {"local", "rollback"} or not isinstance(provenance["source"], dict)):
             raise StateError("invalid reviewed skill provenance")
         source = provenance["source"]

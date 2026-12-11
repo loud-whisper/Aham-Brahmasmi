@@ -200,7 +200,7 @@ def _run() -> int:
         # argparse exits inside the capture for --help; surface its text and the wrapper-only options.
         sys.stdout.write(captured.getvalue())
         if captured.getvalue():
-            print("\nwrapper options:\n  --session-id ID   session from aham.py start; required for writes\n"
+            print("\nwrapper options:\n  --session-id ID   session from atman.py start; required for writes\n"
                   "  --status OPERATION_ID  report a persisted checkpoint without mutating state\n"
                   "  --json            print the receipt as JSON")
         raise

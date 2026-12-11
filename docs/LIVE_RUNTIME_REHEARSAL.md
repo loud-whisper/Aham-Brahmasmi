@@ -24,7 +24,7 @@ The OS-enforced rehearsal launcher currently supports Linux and requires Bubblew
 
 The default sandbox:
 
-- mounts the Aham Brahmasmi framework read-only at `/framework`;
+- mounts the Atman framework read-only at `/framework`;
 - mounts only the prepared synthetic Brain read-write at `/work/workspace`;
 - mounts only the prepared synthetic project read-write at `/work/project`;
 - provides a synthetic home directory;
@@ -35,11 +35,11 @@ The default sandbox:
 
 `--deny-network` can additionally isolate networking when the selected runtime does not need network access. Some restricted Linux hosts cannot create that additional network namespace.
 
-Linux hosts differ in how Bubblewrap may create namespaces. Some block the ordinary unprivileged namespace path. For those, `--sudo-namespace-helper` uses `sudo` only to construct the namespace, then `setpriv` drops to the invoking UID/GID, clears supplementary groups and capabilities, and applies `no_new_privs` before the rehearsal command runs. Other hosts confine Bubblewrap with a mandatory access control profile that removes capabilities from the sandboxed process (observed on Ubuntu 26.04 hosted runners, AppArmor profile `bwrap`). There the helper fails with `setpriv: setresuid failed: Operation not permitted`, while the ordinary path without the helper works; do not use the helper on such a host. The test workflows set `AHAM_TEST_BWRAP_SUDO_HELPER` to `auto`: tests use the ordinary path when the host allows it and the helper only when it does not. Do not use the helper merely to avoid installing/configuring Bubblewrap correctly on a normal workstation.
+Linux hosts differ in how Bubblewrap may create namespaces. Some block the ordinary unprivileged namespace path. For those, `--sudo-namespace-helper` uses `sudo` only to construct the namespace, then `setpriv` drops to the invoking UID/GID, clears supplementary groups and capabilities, and applies `no_new_privs` before the rehearsal command runs. Other hosts confine Bubblewrap with a mandatory access control profile that removes capabilities from the sandboxed process (observed on Ubuntu 26.04 hosted runners, AppArmor profile `bwrap`). There the helper fails with `setpriv: setresuid failed: Operation not permitted`, while the ordinary path without the helper works; do not use the helper on such a host. The test workflows set `ATMAN_TEST_BWRAP_SUDO_HELPER` to `auto`: tests use the ordinary path when the host allows it and the helper only when it does not. Do not use the helper merely to avoid installing/configuring Bubblewrap correctly on a normal workstation.
 
 ## 2. Prepare a rehearsal
 
-Choose a new empty folder outside the Aham Brahmasmi framework repository.
+Choose a new empty folder outside the Atman framework repository.
 
 For Claude:
 
@@ -77,10 +77,10 @@ The command refuses a non-empty rehearsal folder. It creates:
   project/                               synthetic Git project
     LIVE_REHEARSAL.md
     task.txt
-    .aham/
+    .atman/
 ```
 
-The project starts clean in Git. `.aham/runtime.json` contains only local rehearsal paths and is excluded from project history. When the project is mounted in the sandbox, the launcher substitutes sandbox-local framework/workspace/project paths without modifying the tracked project.
+The project starts clean in Git. `.atman/runtime.json` contains only local rehearsal paths and is excluded from project history. When the project is mounted in the sandbox, the launcher substitutes sandbox-local framework/workspace/project paths without modifying the tracked project.
 
 ## 3. Launch the actual runtime through the sandbox
 
@@ -226,7 +226,7 @@ This is a filesystem/process-isolation guarantee for the exercised Linux/Bubblew
 
 ## 7. What a passing live rehearsal means
 
-A passing rehearsal proves that the selected real runtime followed the Aham Brahmasmi bridge through the tested startup, task verification, checkpoint and wrap-up path in that particular environment, and that a separate trusted verifier found the expected durable state and clean task project afterward.
+A passing rehearsal proves that the selected real runtime followed the Atman bridge through the tested startup, task verification, checkpoint and wrap-up path in that particular environment, and that a separate trusted verifier found the expected durable state and clean task project afterward.
 
 Each passing rehearsal is a single-run smoke test. It does not prove that every version or configuration of that runtime behaves identically, and it does not establish a reliability percentage. Framework/profile tests are recorded separately and cannot substitute for real live-runtime evidence.
 

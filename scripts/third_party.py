@@ -31,7 +31,7 @@ ALLOWED_INTEGRATIONS = {"link", "installer", "adapter"}
 ALLOWED_REVIEW_STATUSES = {"approved", "review-required", "disabled"}
 ALLOWED_ACTIVATION = {"manual", "workspace_external", "runtime_adapter"}
 GIT_TIMEOUT_SECONDS = 120
-PENDING_ACTIVATION_FORMAT = "aham-brahmasmi-pending-external-activation"
+PENDING_ACTIVATION_FORMAT = "atman-pending-external-activation"
 PENDING_ACTIVATION_VERSION = 4
 REQUIRED_FIELDS = {
     "id",
@@ -241,7 +241,7 @@ def fetch_exact_source(
         atomic_write_json(
             quarantine / "provenance.json",
             {
-                "format": "aham-brahmasmi-quarantine",
+                "format": "atman-quarantine",
                 "version": 1,
                 "source_id": source["id"],
                 "upstream_url": source["upstream_url"],
@@ -255,7 +255,7 @@ def fetch_exact_source(
         atomic_write_json(
             quarantine / "fetch_failure.json",
             {
-                "format": "aham-brahmasmi-fetch-failure",
+                "format": "atman-fetch-failure",
                 "version": 1,
                 "source_id": source["id"],
                 "failed_at": utc_now(),
@@ -268,12 +268,12 @@ def fetch_exact_source(
 def read_installed_manifest(workspace: Path) -> dict[str, Any]:
     path = workspace / "state" / "installed_sources.json"
     if not path.exists():
-        return {"format": "aham-brahmasmi-installed-sources", "version": 1, "sources": {}}
+        return {"format": "atman-installed-sources", "version": 1, "sources": {}}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ThirdPartyError(f"installed source manifest is unreadable: {exc}") from exc
-    if not isinstance(data, dict) or data.get("format") != "aham-brahmasmi-installed-sources":
+    if not isinstance(data, dict) or data.get("format") != "atman-installed-sources":
         raise ThirdPartyError("installed source manifest has an unrecognized format")
     if data.get("version") != 1 or not isinstance(data.get("sources"), dict):
         raise ThirdPartyError("installed source manifest has an unsupported structure")
@@ -353,8 +353,8 @@ def _validate_pending_activation(value: Any) -> dict[str, Any]:
 
 def test_crash_point(name: str) -> None:
     if (
-        os.environ.get("AHAM_BRAHMASMI_TEST_MODE") == "1"
-        and os.environ.get("AHAM_BRAHMASMI_TEST_CRASH_POINT") == name
+        os.environ.get("ATMAN_TEST_MODE") == "1"
+        and os.environ.get("ATMAN_TEST_CRASH_POINT") == name
     ):
         raise SystemExit(86)
 

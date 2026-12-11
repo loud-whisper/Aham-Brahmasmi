@@ -43,7 +43,7 @@ class ThirdPartyTests(unittest.TestCase):
         repo.mkdir()
         self.assertEqual(self.run_command("git", "init", "--quiet", cwd=repo).returncode, 0)
         self.assertEqual(self.run_command("git", "config", "user.email", "test@example.invalid", cwd=repo).returncode, 0)
-        self.assertEqual(self.run_command("git", "config", "user.name", "Aham Test", cwd=repo).returncode, 0)
+        self.assertEqual(self.run_command("git", "config", "user.name", "Atman Test", cwd=repo).returncode, 0)
         for relative, content in files.items():
             path = repo / relative
             path.parent.mkdir(parents=True, exist_ok=True)

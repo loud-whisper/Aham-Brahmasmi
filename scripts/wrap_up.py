@@ -345,7 +345,7 @@ def _run() -> int:
         # argparse exits inside the capture for --help; surface its text and the wrapper-only options.
         sys.stdout.write(captured.getvalue())
         if captured.getvalue():
-            print("\nwrapper options:\n  --session-id ID   session from aham.py start; required for writes\n"
+            print("\nwrapper options:\n  --session-id ID   session from atman.py start; required for writes\n"
                   "  --project-id ID   project scope checked against the session's authority\n"
                   "  --json            print the receipt as JSON\n"
                   "  --snapshot        also commit a local Git snapshot when Git history is set up; never pushes")

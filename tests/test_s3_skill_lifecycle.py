@@ -360,7 +360,7 @@ class SkillLifecycleTests(unittest.TestCase):
                 crashed = subprocess.run(
                     [sys.executable, str(ROOT / "scripts/skills_lifecycle.py"), "rollback", old["id"],
                      "--workspace", str(workspace)], text=True, capture_output=True, timeout=30,
-                    env={**os.environ, "AHAM_BRAHMASMI_TEST_MODE": "1", "AHAM_BRAHMASMI_TEST_CRASH_POINT": point})
+                    env={**os.environ, "ATMAN_TEST_MODE": "1", "ATMAN_TEST_CRASH_POINT": point})
                 self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)
                 recovered = helper.run_command(sys.executable, str(ROOT / "scripts/external_sources.py"),
                                                "recover", "--workspace", str(workspace))
@@ -381,7 +381,7 @@ class SkillLifecycleTests(unittest.TestCase):
                 crashed = subprocess.run(
                     [sys.executable, str(ROOT / "scripts/skills_lifecycle.py"), "remove", source["id"],
                      "--workspace", str(workspace)], text=True, capture_output=True, timeout=30,
-                    env={**os.environ, "AHAM_BRAHMASMI_TEST_MODE": "1", "AHAM_BRAHMASMI_TEST_CRASH_POINT": point})
+                    env={**os.environ, "ATMAN_TEST_MODE": "1", "ATMAN_TEST_CRASH_POINT": point})
                 self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)
                 recovered = helper.run_command(sys.executable, str(ROOT / "scripts/external_sources.py"),
                                                "recover", "--workspace", str(workspace))

@@ -1,6 +1,6 @@
 # Runtime profiles
 
-Runtime profiles name the environment using Aham Brahmasmi without granting it capabilities.
+Runtime profiles name the environment using Atman without granting it capabilities.
 
 A profile does not mean that the runtime can read files, write files, run commands, use Git, access the network, load skills, or connect to semantic memory. Those capabilities must be verified in the active session and reported explicitly to the startup executable.
 

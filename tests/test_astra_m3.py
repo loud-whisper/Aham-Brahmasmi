@@ -45,7 +45,7 @@ class AstraM3RegressionTests(unittest.TestCase):
         repo.mkdir()
         self.git(repo, "init", "-b", "main")
         self.git(repo, "config", "user.email", "test@example.invalid")
-        self.git(repo, "config", "user.name", "Aham Test")
+        self.git(repo, "config", "user.name", "Atman Test")
         (repo / "work.txt").write_text("one\n", encoding="utf-8")
         self.git(repo, "add", "work.txt")
         self.git(repo, "commit", "-m", "first")

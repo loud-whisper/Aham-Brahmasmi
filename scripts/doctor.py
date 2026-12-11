@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explain the current Aham Brahmasmi state in plain language."""
+"""Explain the current Atman state in plain language."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ REQUIRED_FRAMEWORK = (
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Check Aham Brahmasmi setup and explain what needs attention.")
+    parser = argparse.ArgumentParser(description="Check Atman setup and explain what needs attention.")
     parser.add_argument("--workspace", help="Private Brain workspace to check")
     parser.add_argument("--project", help="Project folder whose runtime bridge should be checked")
     parser.add_argument("--json", action="store_true", help="Print a machine-readable report")
@@ -61,7 +61,7 @@ def check_framework() -> dict[str, Any]:
             "Public framework",
             "action_needed",
             "Some required framework files are missing: " + ", ".join(missing),
-            "Use a complete Aham Brahmasmi checkout before continuing.",
+            "Use a complete Atman checkout before continuing.",
         )
     return item("required", "Public framework", "ok", "Required framework files are present.")
 
@@ -104,14 +104,14 @@ def check_workspace(path_value: str) -> tuple[list[dict[str, Any]], bool]:
                              "Have the workspace owner verify this folder's access permissions. Native access validation is unavailable on this platform; see docs/PLATFORM_SUPPORT.md."))
     elif issue:
         findings.append(item("required", "Workspace permissions", "action_needed", issue,
-                             "Ask the owner to repair this selected folder's Windows access permissions and run aham.py check again. Do not change unrelated parent folders." if os.name == "nt" else
-                             "Set this workspace directory to owner-only mode 0700 (chmod 700 on POSIX), then run aham.py check again. Do not change unrelated parent folders."))
+                             "Ask the owner to repair this selected folder's Windows access permissions and run atman.py check again. Do not change unrelated parent folders." if os.name == "nt" else
+                             "Set this workspace directory to owner-only mode 0700 (chmod 700 on POSIX), then run atman.py check again. Do not change unrelated parent folders."))
     else:
         findings.append(item("required", "Workspace permissions", "ok", "Private workspace directory access check passed."))
     warning = sync_root_warning(workspace)
     if warning:
         findings.append(item("optional", "Workspace location", "check_recommended", warning,
-                             "Ask the owner to choose a local folder, such as the suggested location from aham.py check without --workspace. See docs/BEFORE_YOU_START.md."))
+                             "Ask the owner to choose a local folder, such as the suggested location from atman.py check without --workspace. See docs/BEFORE_YOU_START.md."))
     try:
         store = require_managed_path(workspace, "state/store.json", label="state store")
         cached = validate_store(read_json(store)) if store.exists() else None
@@ -127,10 +127,10 @@ def check_workspace(path_value: str) -> tuple[list[dict[str, Any]], bool]:
         trusted_runtimes(workspace)
         if revision and (cached is None or cached["revision"] < revision):
             findings.append(item("recovery", "Committed head", "action_needed", "A committed operation is newer than the cached head.",
-                                 "Recover any pending operation first. Otherwise run aham.py start to reconcile the committed head before new work; do not edit state/store.json."))
+                                 "Recover any pending operation first. Otherwise run atman.py start to reconcile the committed head before new work; do not edit state/store.json."))
     except (StateError, OSError, ValueError) as exc:
         findings.append(item("required", "Committed state", "action_needed", str(exc),
-                             "Preserve this workspace and restore a verified backup into a separate empty folder with aham.py restore. Do not edit operation records to make checks pass."))
+                             "Preserve this workspace and restore a verified backup into a separate empty folder with atman.py restore. Do not edit operation records to make checks pass."))
         return findings, False
 
     from third_party import installed_source_status
@@ -162,7 +162,7 @@ def check_workspace(path_value: str) -> tuple[list[dict[str, Any]], bool]:
                 can_recover = False
             action = "Use the current writer session to recover before unrelated work: " + recovery_command(verb)
             if not can_recover:
-                action = ("Ask the workspace owner to run aham.py recover-access --workspace WORKSPACE --confirm WORKSPACE_ID "
+                action = ("Ask the workspace owner to run atman.py recover-access --workspace WORKSPACE --confirm WORKSPACE_ID "
                           "using the workspace_id from BRAIN.json. It permits recovery only. Then run: " + recovery_command(verb))
             findings.append(item("recovery", label, "action_needed", "A replay-safe operation is still pending.", action))
         else:
@@ -258,11 +258,11 @@ def check_project(path_value: str) -> dict[str, Any]:
         status = load_status(project)
     except (StateError, OSError, ValueError) as exc:
         return item("required", "Project bridge", "action_needed", str(exc),
-                    "Choose the intended project and use aham.py connect to reinstall its managed bridge. Preserve unrelated instructions.")
+                    "Choose the intended project and use atman.py connect to reinstall its managed bridge. Preserve unrelated instructions.")
     if not status["installed"]:
         return item("required", "Project bridge", "action_needed",
                     "The selected project's bridge is absent or its private configuration is not safely ignored by Git.",
-                    "Use aham.py connect for this project. If runtime.json is tracked, remove it from the Git index while keeping your local file, then commit that change before reinstalling.")
+                    "Use atman.py connect for this project. If runtime.json is tracked, remove it from the Git index while keeping your local file, then commit that change before reinstalling.")
     config = status["configuration"]
     return item("required", "Project bridge", "ok", "Project bridge is installed for runtime profile: " + config["runtime"])
 
@@ -332,16 +332,16 @@ def build_report(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exit_code = 0
 
     return {
-        "format": "aham-brahmasmi-doctor-report",
+        "format": "atman-doctor-report",
         "version": 1,
         "ready_for_new_work": ready,
-        "readiness_scope": "Selected durable workspace checks; runtime write authority is issued separately by aham.py start.",
+        "readiness_scope": "Selected durable workspace checks; runtime write authority is issued separately by atman.py start.",
         "findings": findings,
     }, exit_code
 
 
 def print_human(report: dict[str, Any]) -> None:
-    print("AHAM BRAHMASMI CHECK")
+    print("ATMAN CHECK")
     print("Ready for new work: " + ("yes" if report["ready_for_new_work"] else "no"))
     print()
     for finding in report["findings"]:
@@ -357,7 +357,7 @@ def main() -> int:
     try:
         report, exit_code = build_report(args)
     except (StateError, OSError, ValueError) as exc:
-        report = {"format": "aham-brahmasmi-doctor-report", "version": 1, "ready_for_new_work": False,
+        report = {"format": "atman-doctor-report", "version": 1, "ready_for_new_work": False,
                   "findings": [item("required", "Workspace inspection", "action_needed", str(exc),
                                     "Preserve the failing command and output. Select the intended workspace and use docs/TROUBLESHOOTING.md; do not repair framework code during setup.")]}
         exit_code = 1

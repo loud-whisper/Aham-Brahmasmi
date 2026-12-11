@@ -38,7 +38,7 @@ jobs:
 
       - name: Run unit tests
         env:
-          AHAM_TEST_BWRAP_SUDO_HELPER: "auto"
+          ATMAN_TEST_BWRAP_SUDO_HELPER: "auto"
         run: python3 -m unittest discover -s tests -p 'test_*.py'
 
   portability-matrix:

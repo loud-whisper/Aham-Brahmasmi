@@ -2,7 +2,7 @@
 
 Repository credentials belong to the platform's login tool. An integration must
 look them up when it runs rather than save a key in a script, hook, settings file,
-Brain configuration or command argument. Core Aham operation needs no repository
+Brain configuration or command argument. Core Atman operation needs no repository
 token and does not require GitHub CLI.
 
 ## GitHub
@@ -17,13 +17,13 @@ gh auth status --hostname github.com
 Launch a trusted client through the optional credential adapter:
 
 ```text
-PYTHON aham.py integration run --platform github -- gh api user
+PYTHON atman.py integration run --platform github -- gh api user
 ```
 
 For a client that expects a different credential environment variable:
 
 ```text
-PYTHON aham.py integration run --platform github --token-env GITHUB_TOKEN -- CLIENT ARGUMENTS
+PYTHON atman.py integration run --platform github --token-env GITHUB_TOKEN -- CLIENT ARGUMENTS
 ```
 
 Replace `PYTHON` with the installed supported interpreter, and `CLIENT ARGUMENTS`
@@ -47,10 +47,10 @@ The default is `GH_TOKEN` for github.com and ghe.com subdomains, otherwise
 configure its repository and explicit host arguments for that same destination. Use `--hostname HOSTNAME` for another GitHub host; supply
 only a hostname, without a URL, port or path.
 
-Aham does not parse the CLI's credential files. GitHub CLI owns its login storage;
+Atman does not parse the CLI's credential files. GitHub CLI owns its login storage;
 its documented fallback can be a plaintext file when the system credential store
 is unavailable. Check `gh auth status` and fix credential-store access before
-assuming the login is stored securely. Do not copy that file into Aham. The adapter
+assuming the login is stored securely. Do not copy that file into Atman. The adapter
 does not accept a token value, token file or static-key fallback. Another platform
 needs its own reviewed login-tool adapter; unsupported platforms fail explicitly.
 
@@ -62,7 +62,7 @@ platform's own login tool directly), with no persisted token fields.
 ## Check managed configuration
 
 ```text
-PYTHON aham.py check --workspace WORKSPACE --project PROJECT --json
+PYTHON atman.py check --workspace WORKSPACE --project PROJECT --json
 ```
 
 The check reports `Credential hygiene` warnings with a relative file location and,
@@ -73,7 +73,7 @@ changes no files, logins or credentials.
 
 Selected workspace coverage is `BRAIN.json`. Selected project coverage is:
 
-- `.aham/runtime.json`, `.aham/runtime.md`, `.aham/command-guard/config.json`;
+- `.atman/runtime.json`, `.atman/runtime.md`, `.atman/command-guard/config.json`;
 - `.claude/settings.json`, `.claude/settings.local.json`;
 - `.codex/hooks.json`, `.codex/config.toml`;
 - `.gemini/settings.json`, `.mcp.json`.
@@ -108,7 +108,7 @@ not credential safety. A warning requires review before sharing configuration.
    Do not proceed while an inventoried consumer still depends on the exposed key.
 4. **Revoke the exposed key.** After every consumer has switched and passed its
    test, have the credential owner revoke the old key through the platform. Check
-   each consumer again to catch a missed dependency. Aham never revokes keys.
+   each consumer again to catch a missed dependency. Atman never revokes keys.
 5. **Review remaining exposure.** Check account activity and any logs, backups or
    Git history that may retain the old value. Coordinate history cleanup with the
    repository owner; removing a current settings value does not erase old copies.
@@ -120,7 +120,7 @@ accept the resulting interruptions. Do not delay urgent containment for a rollou
 ## Verified public sources
 
 The optional GitHub CLI interface is registered in `third_party/registry.json`.
-Protocol/license review is limited to the independently installed CLI; Aham does
+Protocol/license review is limited to the independently installed CLI; Atman does
 not install, copy or activate its source tree.
 
 - [Token command and host/account selection](https://cli.github.com/manual/gh_auth_token).

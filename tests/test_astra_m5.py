@@ -329,8 +329,8 @@ class AstraM5RegressionTests(unittest.TestCase):
             report = self.start_write_session(workspace)
             session_id = str(report["session_authority"]["session_id"])
             crash_env = dict(os.environ)
-            crash_env["AHAM_BRAHMASMI_TEST_MODE"] = "1"
-            crash_env["AHAM_BRAHMASMI_TEST_CRASH_POINT"] = "checkpoint_after_pending"
+            crash_env["ATMAN_TEST_MODE"] = "1"
+            crash_env["ATMAN_TEST_CRASH_POINT"] = "checkpoint_after_pending"
             interrupted = self.run_script(
                 CHECKPOINT,
                 "--workspace",
@@ -367,8 +367,8 @@ class AstraM5RegressionTests(unittest.TestCase):
             report = self.start_write_session(workspace)
             session_id = str(report["session_authority"]["session_id"])
             crash_env = dict(os.environ)
-            crash_env["AHAM_BRAHMASMI_TEST_MODE"] = "1"
-            crash_env["AHAM_BRAHMASMI_TEST_CRASH_POINT"] = "wrap_up_after_pending"
+            crash_env["ATMAN_TEST_MODE"] = "1"
+            crash_env["ATMAN_TEST_CRASH_POINT"] = "wrap_up_after_pending"
             interrupted = self.run_script(
                 WRAP_UP,
                 "--workspace",

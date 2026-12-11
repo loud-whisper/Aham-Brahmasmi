@@ -13,8 +13,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from windows_access import create_private_directory
 SETUP = ROOT / "scripts" / "setup_workspace.py"
 BRIDGE = ROOT / "scripts" / "runtime_bridge.py"
-START = "<!-- aham-brahmasmi:runtime-instructions:start -->"
-END = "<!-- aham-brahmasmi:runtime-instructions:end -->"
+START = "<!-- atman:runtime-instructions:start -->"
+END = "<!-- atman:runtime-instructions:end -->"
 
 
 class RuntimeBridgeTests(unittest.TestCase):
@@ -60,13 +60,13 @@ class RuntimeBridgeTests(unittest.TestCase):
             result = self.install("claude", workspace, project)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             claude = (project / "CLAUDE.md").read_text(encoding="utf-8")
-            self.assertIn("@.aham/runtime.md", claude)
+            self.assertIn("@.atman/runtime.md", claude)
             self.assertEqual(claude.count(START), 1)
-            bridge = (project / ".aham" / "runtime.md").read_text(encoding="utf-8")
-            self.assertIn("aham.py start", bridge)
-            self.assertIn("aham.py save", bridge)
-            self.assertIn("aham.py resume", bridge)
-            self.assertIn("aham.py wrap-up", bridge)
+            bridge = (project / ".atman" / "runtime.md").read_text(encoding="utf-8")
+            self.assertIn("atman.py start", bridge)
+            self.assertIn("atman.py save", bridge)
+            self.assertIn("atman.py resume", bridge)
+            self.assertIn("atman.py wrap-up", bridge)
             self.assertIn("capabilities actually verified", bridge)
             self.assertIn("Never record intended work as completed work", bridge)
             self.assertIn("CHECKPOINT VERIFIED", bridge)
@@ -82,13 +82,13 @@ class RuntimeBridgeTests(unittest.TestCase):
             result = self.install("claude", workspace, project)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-            bridge = (project / ".aham" / "runtime.md").read_text(encoding="utf-8")
+            bridge = (project / ".atman" / "runtime.md").read_text(encoding="utf-8")
             self.assertNotIn(str(workspace), bridge)
             self.assertNotIn(str(ROOT), bridge)
-            config = json.loads((project / ".aham" / "runtime.json").read_text(encoding="utf-8"))
+            config = json.loads((project / ".atman" / "runtime.json").read_text(encoding="utf-8"))
             self.assertEqual(config["workspace"], str(workspace.resolve()))
             self.assertEqual(config["framework_root"], str(ROOT.resolve()))
-            ignore = (project / ".aham" / ".gitignore").read_text(encoding="utf-8")
+            ignore = (project / ".atman" / ".gitignore").read_text(encoding="utf-8")
             self.assertIn("runtime.json", ignore.splitlines())
 
     def test_gemini_bridge_preserves_existing_instructions_and_is_idempotent(self) -> None:
@@ -106,7 +106,7 @@ class RuntimeBridgeTests(unittest.TestCase):
             self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
             text = gemini_path.read_text(encoding="utf-8")
             self.assertIn("Keep this text.", text)
-            self.assertIn("@.aham/runtime.md", text)
+            self.assertIn("@.atman/runtime.md", text)
             self.assertEqual(text.count(START), 1)
             self.assertEqual(text.count(END), 1)
 
@@ -123,7 +123,7 @@ class RuntimeBridgeTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             text = agents.read_text(encoding="utf-8")
             self.assertIn("Never edit generated files.", text)
-            self.assertIn("Read and follow .aham/runtime.md", text)
+            self.assertIn("Read and follow .atman/runtime.md", text)
             self.assertEqual(text.count(START), 1)
 
     def test_local_bridge_requires_manual_read_and_modifies_no_native_instruction_file(self) -> None:
@@ -136,8 +136,8 @@ class RuntimeBridgeTests(unittest.TestCase):
             result = self.install("local", workspace, project)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("Automatic instruction-file activation: unavailable", result.stdout)
-            self.assertIn("Read and follow .aham/runtime.md", result.stdout)
-            self.assertTrue((project / ".aham" / "runtime.md").is_file())
+            self.assertIn("Read and follow .atman/runtime.md", result.stdout)
+            self.assertTrue((project / ".atman" / "runtime.md").is_file())
             self.assertFalse((project / "CLAUDE.md").exists())
             self.assertFalse((project / "GEMINI.md").exists())
             self.assertFalse((project / "AGENTS.md").exists())
@@ -175,9 +175,9 @@ class RuntimeBridgeTests(unittest.TestCase):
             text = agents.read_text(encoding="utf-8")
             self.assertIn("Keep me.", text)
             self.assertNotIn(START, text)
-            self.assertNotIn("Read and follow .aham/runtime.md", text)
-            self.assertFalse((project / ".aham" / "runtime.md").exists())
-            self.assertFalse((project / ".aham" / "runtime.json").exists())
+            self.assertNotIn("Read and follow .atman/runtime.md", text)
+            self.assertFalse((project / ".atman" / "runtime.md").exists())
+            self.assertFalse((project / ".atman" / "runtime.json").exists())
 
     def test_refuses_unmanaged_runtime_bridge_file(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -185,8 +185,8 @@ class RuntimeBridgeTests(unittest.TestCase):
             workspace = self.make_workspace(root)
             project = root / "project"
             project.mkdir()
-            create_private_directory(project / ".aham")
-            unmanaged = project / ".aham" / "runtime.md"
+            create_private_directory(project / ".atman")
+            unmanaged = project / ".atman" / "runtime.md"
             unmanaged.write_text("someone else's file\n", encoding="utf-8")
 
             result = self.install("claude", workspace, project)
@@ -203,7 +203,7 @@ class RuntimeBridgeTests(unittest.TestCase):
             elsewhere = root / "elsewhere"
             elsewhere.mkdir()
             try:
-                (project / ".aham").symlink_to(elsewhere, target_is_directory=True)
+                (project / ".atman").symlink_to(elsewhere, target_is_directory=True)
             except (OSError, NotImplementedError):
                 self.skipTest("symlinks unavailable")
 
@@ -231,7 +231,7 @@ class RuntimeBridgeTests(unittest.TestCase):
         self.assertEqual(contract["runtimes"]["local"]["mode"], "manual")
         self.assertEqual(contract["runtimes"]["unknown"]["mode"], "manual")
         self.assertIn("never record intended work as completed work", [s.lower() for s in contract["required_behaviors"]])
-        self.assertIn(".aham/runtime.json", contract["local_configuration"])
+        self.assertIn(".atman/runtime.json", contract["local_configuration"])
 
 
 if __name__ == "__main__":

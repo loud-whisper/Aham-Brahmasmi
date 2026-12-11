@@ -58,7 +58,7 @@ class AstraM6EvidenceRegisterRegressionTests(unittest.TestCase):
         path.write_text(
             json.dumps(
                 {
-                    "format": "aham-brahmasmi-runtime-evidence-register",
+                    "format": "atman-runtime-evidence-register",
                     "version": 1,
                     "entries": entries,
                 },

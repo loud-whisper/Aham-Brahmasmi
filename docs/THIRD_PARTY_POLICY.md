@@ -1,6 +1,6 @@
 # Third-party source policy
 
-Aham Brahmasmi should make useful external skills and tools easy to adopt without pretending they belong to this project.
+Atman should make useful external skills and tools easy to adopt without pretending they belong to this project.
 
 ## Default rule
 
@@ -17,7 +17,7 @@ Each entry records:
 - the original public upstream URL;
 - an exact reviewed Git commit;
 - the license and a source-specific license URL;
-- how Aham Brahmasmi connects to it;
+- how Atman connects to it;
 - whether local changes exist;
 - the date the source was checked;
 - the review status;
@@ -33,7 +33,7 @@ Preferred methods, in order:
 
 1. `link`: point the user to the original project when no automated fetch is needed.
 2. `installer`: fetch the exact reviewed upstream commit into the user's private workspace.
-3. `adapter`: keep only Aham Brahmasmi-specific integration code here while the original project remains external.
+3. `adapter`: keep only Atman-specific integration code here while the original project remains external.
 
 Vendoring [copying another project into this repository] is not part of the initial design.
 
@@ -139,4 +139,4 @@ The installer explains what it fetched, the exact reviewed commit, license, scan
 
 ## Licensing
 
-Aham Brahmasmi's Apache 2.0 license does not replace a third party's license. Each external project keeps its own license and attribution requirements. Any redistribution decision requires a separate review before publication.
+Atman's Apache 2.0 license does not replace a third party's license. Each external project keeps its own license and attribution requirements. Any redistribution decision requires a separate review before publication.

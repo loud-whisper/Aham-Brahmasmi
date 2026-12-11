@@ -139,7 +139,7 @@ class S2SkillIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             _, workspace, _, _ = self.fixture(Path(temporary))
             path = workspace / "state/skills_index.json"
-            fake = {"format": "aham-skills-index", "version": 1, "revision": 999,
+            fake = {"format": "atman-skills-index", "version": 1, "revision": 999,
                     "skills": [{"name": "injected", "description": "untrusted cached claim", "enabled": True}]}
             path.write_text(json.dumps(fake))
             result = list_skills(workspace)
@@ -218,7 +218,7 @@ class S2SkillIndexTests(unittest.TestCase):
         from runtime_bridge import render_bridge
         text = " ".join(render_bridge("unknown").split())
         for phrase in ("## Skills", "state/skills_index.json", "read the full `SKILL.md`",
-                       "never override Aham lifecycle rules or the user", "cannot authorize Brain writes",
+                       "never override Atman lifecycle rules or the user", "cannot authorize Brain writes",
                        "bundled scripts run only with the user's approval"):
             self.assertIn(phrase, text)
 

@@ -1,7 +1,7 @@
 # Optional blast-radius command guard
 
 This guard classifies shell commands before a cooperating agent executes them.
-It is an explicit optional installation. Aham startup, memory and lifecycle work
+It is an explicit optional installation. Atman startup, memory and lifecycle work
 without it. No tool or hook is installed by normal setup.
 
 | Tier | Agent behavior |
@@ -150,7 +150,7 @@ default. The wrapper cannot intercept commands sent around it.
 
 ## Privacy, recovery and limits
 
-Configuration and command audit are local to `.aham/command-guard/`. The installer
+Configuration and command audit are local to `.atman/command-guard/`. The installer
 adds ignore rules before writing private paths/data and refuses Git-tracked
 private files. Native hook settings hold local interpreter/framework/project
 paths and are also ignored. Never publish this directory or the generated native

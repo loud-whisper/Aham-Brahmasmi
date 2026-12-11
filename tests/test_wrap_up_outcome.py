@@ -45,7 +45,7 @@ class WrapUpOutcomeTests(unittest.TestCase):
 
     def init_git(self) -> None:
         result = run("git_transport.py", "init", "--workspace", str(self.workspace),
-                     "--author-name", "Aham Test", "--author-email", "test@example.invalid")
+                     "--author-name", "Atman Test", "--author-email", "test@example.invalid")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         snapshot = run("git_transport.py", "snapshot", "--workspace", str(self.workspace))
         self.assertEqual(snapshot.returncode, 0, snapshot.stdout + snapshot.stderr)

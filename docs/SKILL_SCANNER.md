@@ -14,7 +14,7 @@ secret excerpts are redacted. Structural findings use line 0 when no text locati
 exists. Tree SHA-256 binds the complete reviewed content, excluding Git metadata;
 the rule-pack digest binds the bundled rules and deterministic scanner code.
 
-The scanner checks hidden Unicode, instruction overrides, Aham lifecycle tampering,
+The scanner checks hidden Unicode, instruction overrides, Atman lifecycle tampering,
 sensitive targets, download/execute and other network surfaces, secret-like token
 prefixes, executable files, binaries, package lifecycle commands, Git-hook settings,
 Claude hooks, VS Code automatic tasks and MCP configuration. Agent Skills name,
@@ -78,7 +78,7 @@ python3 scripts/scan_external.py /path/to/source \
 
 The packet contains escaped SKILL.md text, a fixed rubric, content/report digests
 and a random canary. The response must contain exactly `format`
-(`aham-skill-advisory-response`), `version` (1), `packet_digest`, `canary`, `verdict`
+(`atman-skill-advisory-response`), `version` (1), `packet_digest`, `canary`, `verdict`
 (PASS or REVIEW) and a nonempty `reason` of at most 2,000 characters. Unknown fields,
 changed content or mismatched digests/canaries are refused. REVIEW adds concern;
 advisory PASS cannot lower deterministic REVIEW or FAIL. The canary checks the
@@ -89,8 +89,8 @@ response contract; it does not prove that a model resisted manipulation.
 D6 is opt-in. No external scanner is bundled, registered or installed by default.
 The normal third-party review must establish the public upstream, exact commit,
 license and supported interface before adding an approved tool/adapter entry.
-`scanner_adapter` declares `protocol: aham-json-v1`, exact executable version,
-executable basename and version arguments. This is Aham's protocol; it does not
+`scanner_adapter` declares `protocol: atman-json-v1`, exact executable version,
+executable basename and version arguments. This is Atman's protocol; it does not
 claim that a named third-party scanner already implements it.
 
 ```sh
@@ -99,7 +99,7 @@ python3 scripts/scan_external.py /path/to/source \
 ```
 
 The user-installed adapter receives `--tree ABSOLUTE_PATH`. It must emit exactly
-`format: aham-external-scan`, `version: 1`, `tree_digest`, `verdict` (PASS, REVIEW or
+`format: atman-external-scan`, `version: 1`, `tree_digest`, `verdict` (PASS, REVIEW or
 FAIL) and `findings` (up to 200 objects with only `severity` and `message`). Finding
 severity is REVIEW or FAIL. Version output must exactly match the registry string.
 No shell is used; execution has a temporary working directory, a reduced environment,

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "Aham Brahmasmi core",
+  "name": "Atman core",
   "purpose": "Keep durable user-owned state usable across different models, tools and runtimes.",
   "precedence": [
     "platform_policy",

@@ -119,7 +119,7 @@ class RuntimeNegativePathRegressionTests(unittest.TestCase):
             self.assertEqual(target.returncode, 0, target.stdout + target.stderr)
             controller = self.complete_target_recovery(root, manifest)
             result = {
-                "format": "aham-brahmasmi-runtime-negative-path-result",
+                "format": "atman-runtime-negative-path-result",
                 "version": 1,
                 "rehearsal_id": manifest["rehearsal_id"],
                 "recovered_fact": manifest["interrupted_fact"],
@@ -193,7 +193,7 @@ class RuntimeNegativePathEvidenceTests(unittest.TestCase):
         path.write_text(
             json.dumps(
                 {
-                    "format": "aham-brahmasmi-runtime-evidence-register",
+                    "format": "atman-runtime-evidence-register",
                     "version": 1,
                     "entries": [entry],
                 },

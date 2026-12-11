@@ -1,8 +1,8 @@
 # Authorship and provenance
 
-A license tells people what they may do with Aham Brahmasmi. Provenance [proof of where something came from] helps show which project state existed first and who controlled it at that time.
+A license tells people what they may do with Atman. Provenance [proof of where something came from] helps show which project state existed first and who controlled it at that time.
 
-No watermark can be guaranteed to survive deliberate rewriting, file renaming, model-assisted refactoring, or an attacker who is actively searching for hidden markers. Aham Brahmasmi therefore treats cryptographic evidence and ordinary public history as the primary proof rather than relying on a secret phrase hidden in source code.
+No watermark can be guaranteed to survive deliberate rewriting, file renaming, model-assisted refactoring, or an attacker who is actively searching for hidden markers. Atman therefore treats cryptographic evidence and ordinary public history as the primary proof rather than relying on a secret phrase hidden in source code.
 
 ## Evidence layers
 
@@ -23,16 +23,16 @@ Before the first public release, create a random secret of at least 32 bytes and
 One example on a system with OpenSSL is:
 
 ```text
-openssl rand -out /safe/offline/location/aham-provenance-secret.bin 64
+openssl rand -out /safe/offline/location/atman-provenance-secret.bin 64
 ```
 
 The command above is only an example. The essential requirement is a private random file kept outside the repository.
 
-From the reviewed Aham Brahmasmi checkout, create the public commitment:
+From the reviewed Atman checkout, create the public commitment:
 
 ```text
 python3 scripts/provenance.py create \
-  --secret-file /safe/offline/location/aham-provenance-secret.bin \
+  --secret-file /safe/offline/location/atman-provenance-secret.bin \
   --output PROVENANCE_COMMITMENT.json
 ```
 
@@ -48,10 +48,10 @@ If proof is ever needed, make a copy of the offline secret available for that pr
 python3 scripts/provenance.py verify \
   --secret-file /path/to/revealed-secret.bin \
   --commitment-file PROVENANCE_COMMITMENT.json \
-  --repo /path/to/Aham-Brahmasmi
+  --repo /path/to/Atman
 ```
 
-A successful verification shows that the revealed secret matches the commitment tied to the recorded Git tree.
+A successful verification shows that the revealed secret matches the commitment tied to the recorded Git tree. `scripts/provenance.py verify` also retains compatibility with the legacy `v0.1.0-preview.1` commitment format created under the original project name (`Aham Brahmasmi`).
 
 Revealing the secret should be treated as a one-way event. After public disclosure, use a new secret for later release commitments.
 

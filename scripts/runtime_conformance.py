@@ -157,7 +157,7 @@ def selected_matrix(register: dict[str, Any], context_budget_bytes: int) -> dict
         )
 
     return {
-        "format": "aham-brahmasmi-conformance-matrix",
+        "format": "atman-conformance-matrix",
         "version": 1,
         "context_budget_bytes": context_budget_bytes,
         "token_equivalence_claimed": False,

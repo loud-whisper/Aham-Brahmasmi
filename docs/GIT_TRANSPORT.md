@@ -1,6 +1,6 @@
 # Optional Git durable transport
 
-Aham Brahmasmi works without Git. The private workspace files remain the required durable Brain state.
+Atman works without Git. The private workspace files remain the required durable Brain state.
 
 Git is an optional way to keep local version history of selected durable state. It does not require GitHub, GitLab, Bitbucket, another remote host, or even an internet connection.
 
@@ -32,7 +32,7 @@ Those exclusions keep transient [temporary] and reproducible third-party materia
 
 ## Initialize local version history
 
-From the Aham Brahmasmi framework repository, run:
+From the Atman framework repository, run:
 
 ```text
 python3 scripts/git_transport.py init --workspace <private-workspace>
@@ -83,7 +83,7 @@ Before initialization, status remains nonblocking and reports that Git transport
 
 This transport intentionally stops at safe local versioning.
 
-You may later connect the private workspace repository to any Git-compatible remote service you choose, but Aham Brahmasmi does not automatically create an account, choose a provider, add a remote, or push private state.
+You may later connect the private workspace repository to any Git-compatible remote service you choose, but Atman does not automatically create an account, choose a provider, add a remote, or push private state.
 
 Provider-specific remote setup should be documented only after the relevant public upstream behavior has been verified. The core contract must continue to work without any particular hosting provider.
 
@@ -96,7 +96,7 @@ If you connected a remote yourself and the branch tracks an upstream, two read-o
 - the receipt's `summary.replication` says whether the snapshot is `contained_in_upstream_ref` or `ahead_of_upstream_ref`;
 - startup's `state_freshness` says whether the workspace `matches_upstream_ref`, or is `ahead_of`, `behind` or `diverged_from` it. When the workspace is missing commits the upstream ref has, a Regular start allows reading but no save or wrap-up until you bring it up to date.
 
-Both read only the upstream ref already stored on this machine. Aham does not fetch, so a match is not proof of the remote's current state: run `git fetch` yourself first when that matters. Aham does not push; `ahead_of_upstream_ref` means the push is yours to make.
+Both read only the upstream ref already stored on this machine. Atman does not fetch, so a match is not proof of the remote's current state: run `git fetch` yourself first when that matters. Atman does not push; `ahead_of_upstream_ref` means the push is yours to make.
 
 ## Failure behavior
 

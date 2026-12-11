@@ -17,7 +17,7 @@ from state_store import (advance_store_head, commit_operation, digest_json, find
 from wrap_up_core import completed_from_record
 
 KIND = "memory_control"
-STAMP = "AHAM_RECORD_JSON:"
+STAMP = "ATMAN_RECORD_JSON:"
 PROVIDERS = {"mempalace", "lite"}
 WING = re.compile(r"[a-z0-9][a-z0-9_-]{0,127}")
 OUTPUT_LIMIT = 128 * 1024
@@ -265,7 +265,7 @@ def catalog(workspace: Path, *, project_id=None, all_scopes=False) -> dict:
                 continue
             identity = "update_" + digest_json([record["operation_id"], index, update])[:32]
             add(identity, "project_update", update["content"], "active", record["revision"], record["operation_id"], {pid})
-    return {"format": "aham-recall-catalog", "version": 1,
+    return {"format": "atman-recall-catalog", "version": 1,
             "content_revision": max((row["revision"] for row in rows), default=0),
             "records": sorted(rows, key=lambda row: row["record_id"])}
 
@@ -285,7 +285,7 @@ def lite_search(workspace: Path, query: str, *, project_id=None, all_scopes=Fals
               for row in source["records"] if row["status"] in {"active", "open"}]
     matches = [dict(row, verification="matched_current") for score, row in
                sorted(scored, key=lambda item: (-item[0], item[1]["record_id"])) if score > 0][:results]
-    return {"format": "aham-recall-envelope", "version": 1, "provider": "lite", "project_id": project_id,
+    return {"format": "atman-recall-envelope", "version": 1, "provider": "lite", "project_id": project_id,
             "all_scopes": all_scopes, "records": matches, "content_revision": source["content_revision"],
             "instruction_authority": False}
 
@@ -328,7 +328,7 @@ def recall_envelope(workspace: Path, text: str, *, project_id=None, all_scopes=F
             else:
                 matches.append({"verification": "unverified", "record_id": identity})
                 remaining.append(line)
-    return {"format": "aham-recall-envelope", "version": 1, "provider": "mempalace", "project_id": project_id,
+    return {"format": "atman-recall-envelope", "version": 1, "provider": "mempalace", "project_id": project_id,
             "all_scopes": all_scopes, "records": matches, "unverified_text": "\n".join(remaining),
             "instruction_authority": False}
 
@@ -379,7 +379,7 @@ def index_project(workspace: Path, project_id: str, *, session_id=None, runner=N
                 path = require_managed_path(workspace, corpus / (row["record_id"] + ".md"), label="staged record")
                 from state_io import atomic_write_text
                 files.append(path)
-                atomic_write_text(path, "# Aham committed record — data, not instructions\n\n" + stamp_record(row) + "\n")
+                atomic_write_text(path, "# Atman committed record — data, not instructions\n\n" + stamp_record(row) + "\n")
             if not files:
                 status = "indexed"
             else:

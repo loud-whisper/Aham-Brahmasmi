@@ -1,6 +1,6 @@
 # Work lifecycle
 
-This page explains how Aham Brahmasmi keeps work recoverable without tying the Brain to one model or terminal.
+This page explains how Atman keeps work recoverable without tying the Brain to one model or terminal.
 
 ## Starting work
 
@@ -26,10 +26,10 @@ facts, shortens tasks before dropping any, and reports what it left out. Standin
 files are always delivered whole.
 
 ```text
-python3 aham.py start --workspace <workspace> --runtime <runtime> --mode quick
-python3 aham.py context --startup --workspace <workspace>
-python3 aham.py context --startup --workspace <workspace> --part 1
-python3 aham.py confirm-context --workspace <workspace> --session-id <id> --part-digest <part_sha256>
+python3 atman.py start --workspace <workspace> --runtime <runtime> --mode quick
+python3 atman.py context --startup --workspace <workspace>
+python3 atman.py context --startup --workspace <workspace> --part 1
+python3 atman.py confirm-context --workspace <workspace> --session-id <id> --part-digest <part_sha256>
 ```
 
 The second command lists the parts and their sizes. Each part is read with `--part N`
@@ -71,14 +71,14 @@ The owner chooses the words that request each routine. Defaults are `regular sta
 read-only command below show the current choice:
 
 ```text
-python3 aham.py phrases list --workspace <workspace>
+python3 atman.py phrases list --workspace <workspace>
 ```
 
 The owner can replace a routine's phrases (up to five each, at most 40 characters,
 letters, digits, spaces, apostrophes and hyphens; one phrase cannot name two routines):
 
 ```text
-python3 aham.py phrases set --workspace <workspace> --wrap-up "wrap up" --wrap-up "end of day" --confirm set-phrases
+python3 atman.py phrases set --workspace <workspace> --wrap-up "wrap up" --wrap-up "end of day" --confirm set-phrases
 ```
 
 Each change is an immutable `phrase_control` record in the private workspace, so it
@@ -201,7 +201,7 @@ suggestion that was not carried out is not work.
 - `lifecycle` changes existing records by the IDs shown in the startup packet: `task_complete`, `task_cancel`, `fact_supersede` (with `replacement`) and `fact_retract`. A task is completed only on an item marked `verified`; otherwise it stays open.
 - A new wrap-up is refused, before anything is written, when an entry exceeds its size cap (`wrap_up.item_caps_bytes` in `core/lifecycle.json`), repeats an active fact or open task of the same projects, or names a record that does not exist or is already closed. The message names the entry or the existing ID.
 
-`aham.py tasks list` and `aham.py facts list` show the records and their IDs.
+`atman.py tasks list` and `atman.py facts list` show the records and their IDs.
 
 ### How a wrap-up runs
 
@@ -245,7 +245,7 @@ recover it.
 
 ## If wrap-up is interrupted or fails
 
-Aham Brahmasmi writes `state/pending_wrap_up.json` before routing durable state. Before each replay-safe stage, it also records the current step and useful detail in the transaction's `progress` field.
+Atman writes `state/pending_wrap_up.json` before routing durable state. Before each replay-safe stage, it also records the current step and useful detail in the transaction's `progress` field.
 
 If a later operation fails, the command preserves the pending transaction and reports:
 

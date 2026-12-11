@@ -13,7 +13,7 @@ SETUP = ROOT / "scripts" / "setup_workspace.py"
 WRAP_UP = ROOT / "scripts" / "wrap_up.py"
 STARTUP = ROOT / "scripts" / "startup.py"
 LIFECYCLE = ROOT / "scripts" / "record_lifecycle.py"
-AHAM = ROOT / "aham.py"
+ATMAN = ROOT / "atman.py"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -75,7 +75,7 @@ class StartupPacketTests(unittest.TestCase):
         packet = self.build()
         self.assertEqual(self.items(packet, "open_tasks"), [])
         self.assertIn("Finish the alpha migration.", (self.workspace / "TODO.md").read_text(encoding="utf-8"))
-        self.assertEqual(packet["format"], "aham-brahmasmi-startup-packet")
+        self.assertEqual(packet["format"], "atman-startup-packet")
         self.assertEqual(packet["version"], 1)
         self.assertIs(packet["token_equivalence_claimed"], False)
 
@@ -154,14 +154,14 @@ class StartupPacketTests(unittest.TestCase):
     def test_context_startup_command_prints_manifest_and_part(self) -> None:
         self.wrap("origin", facts=["Alpha is enabled."])
         packet = self.build("quick")
-        manifest = run(str(AHAM), "context", "--startup", "--workspace", str(self.workspace), "--mode", "quick")
+        manifest = run(str(ATMAN), "context", "--startup", "--workspace", str(self.workspace), "--mode", "quick")
         self.assertEqual(manifest.returncode, 0, manifest.stdout + manifest.stderr)
         listing = json.loads(manifest.stdout)
         self.assertEqual(listing["packet_sha256"], packet["packet_sha256"])
         self.assertEqual(len(listing["parts"]), len(packet["parts"]))
         self.assertNotIn("items", listing["parts"][0])
         self.assertIn("bytes", listing["parts"][0])
-        one = run(str(AHAM), "context", "--startup", "--workspace", str(self.workspace), "--mode", "quick",
+        one = run(str(ATMAN), "context", "--startup", "--workspace", str(self.workspace), "--mode", "quick",
                   "--part", "1")
         self.assertEqual(one.returncode, 0, one.stdout + one.stderr)
         self.assertEqual(json.loads(one.stdout), packet["parts"][0])

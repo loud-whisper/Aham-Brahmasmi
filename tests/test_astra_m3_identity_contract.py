@@ -66,7 +66,7 @@ class AstraM3IdentityContractTests(unittest.TestCase):
             self.assertEqual(first.returncode, 0, first.stderr + first.stdout)
             self.assertEqual(second.returncode, 0, second.stderr + second.stdout)
             pointer = workspace / "state" / "latest_checkpoint.json"
-            pointer.write_text(json.dumps({"format": "aham-brahmasmi-checkpoint", "version": 1, "id": "bogus", "file": "state/checkpoints/bogus.json", "revision": 1}), encoding="utf-8")
+            pointer.write_text(json.dumps({"format": "atman-checkpoint", "version": 1, "id": "bogus", "file": "state/checkpoints/bogus.json", "revision": 1}), encoding="utf-8")
 
             resumed = self.run_script(RESUME, "--workspace", str(workspace))
             self.assertEqual(resumed.returncode, 0, resumed.stderr + resumed.stdout)
@@ -94,7 +94,7 @@ class AstraM3IdentityContractTests(unittest.TestCase):
                 WRAP_UP,
                 "--workspace", str(workspace),
                 "--bundle", str(bundle),
-                env={"AHAM_BRAHMASMI_TEST_MODE": "1", "AHAM_BRAHMASMI_TEST_CRASH_POINT": "wrap_up_after_projection"},
+                env={"ATMAN_TEST_MODE": "1", "ATMAN_TEST_CRASH_POINT": "wrap_up_after_projection"},
             )
             self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)
             provisional = json.loads((workspace / "state" / "projects.json").read_text(encoding="utf-8"))["projects"]

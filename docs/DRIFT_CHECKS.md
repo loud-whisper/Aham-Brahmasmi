@@ -1,11 +1,11 @@
 # Workspace drift checks
 
-`scripts/verify_workspace.py`, `aham.py check`, and `aham.py start` reject
+`scripts/verify_workspace.py`, `atman.py check`, and `atman.py start` reject
 workspace inventory drift. New workspaces include `INDEX.json`:
 
 ```json
 {
-  "format": "aham-brahmasmi-workspace-index",
+  "format": "atman-workspace-index",
   "version": 1,
   "files": ["BRAIN.json", "INDEX.json", "README.md", "MEMORY.md", "TODO.md", "LESSONS.md"],
   "projects": [],
