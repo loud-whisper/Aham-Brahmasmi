@@ -11,7 +11,7 @@ from typing import Any, Iterable
 from state_io import StateError, read_json, require_managed_path, require_workspace, utc_now
 from state_store import durable_write_json, validate_store
 
-SESSION_FORMAT = "aham-brahmasmi-session-authority"
+SESSION_FORMAT = "atman-session-authority"
 SESSION_VERSION = 1
 SESSION_ID = re.compile(r"^ses_[0-9a-f]{32}$")
 AUTHORITY_PATH = "state/session_authority.json"

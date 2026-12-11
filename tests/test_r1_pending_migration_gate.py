@@ -54,8 +54,8 @@ class R1PendingMigrationGateTests(unittest.TestCase):
                 "--workspace",
                 str(workspace),
                 env={
-                    "AHAM_BRAHMASMI_TEST_MODE": "1",
-                    "AHAM_BRAHMASMI_TEST_CRASH_POINT": "migration_after_schema_write",
+                    "ATMAN_TEST_MODE": "1",
+                    "ATMAN_TEST_CRASH_POINT": "migration_after_schema_write",
                 },
             )
             self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)

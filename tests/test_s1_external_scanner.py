@@ -32,10 +32,10 @@ class S1ExternalScannerTests(unittest.TestCase):
         report = scan_tree(tree)
         source = fixtures.R5PlatformGitHardeningTests().source_entry("1" * 40)
         source.update({"kind": "tool", "integration": "adapter", "activation": "manual",
-                       "scanner_adapter": {"protocol": "aham-json-v1", "version": "synthetic-1",
+                       "scanner_adapter": {"protocol": "atman-json-v1", "version": "synthetic-1",
                                            "executable": "synthetic-scanner", "version_args": ["--version"]}})
         executable = parent / "scanner"
-        payload = {"format": "aham-external-scan", "version": 1, "verdict": verdict,
+        payload = {"format": "atman-external-scan", "version": 1, "verdict": verdict,
                    "tree_digest": report["tree_digest"], "findings": []}
         executable.write_text("#!/usr/bin/env python3\nimport sys\n"
                               "if '--version' in sys.argv: print('synthetic-1')\n"
@@ -71,12 +71,12 @@ class S1ExternalScannerTests(unittest.TestCase):
                 tree, report, source, executable = self.fixture(Path(temporary))
                 actions = {
                     "not-json": "print('not JSON')",
-                    "wrong-tree": "print('{\"format\":\"aham-external-scan\",\"version\":1,\"verdict\":\"PASS\",\"tree_digest\":\"wrong\",\"findings\":[]}')",
+                    "wrong-tree": "print('{\"format\":\"atman-external-scan\",\"version\":1,\"verdict\":\"PASS\",\"tree_digest\":\"wrong\",\"findings\":[]}')",
                     "oversized": "print('x' * 200000)",
                     "timeout": "import time; time.sleep(2)",
                     "nonzero": "raise SystemExit(9)",
                     "wrong-version": "print('not the registered version')",
-                    "wrong-type": "print('{\"format\":\"aham-external-scan\",\"version\":1,\"verdict\":[],\"tree_digest\":\"" + report["tree_digest"] + "\",\"findings\":[]}')",
+                    "wrong-type": "print('{\"format\":\"atman-external-scan\",\"version\":1,\"verdict\":[],\"tree_digest\":\"" + report["tree_digest"] + "\",\"findings\":[]}')",
                 }
                 executable.write_text("#!/usr/bin/env python3\nimport sys\n"
                                       "if '--version' in sys.argv: print('" + ("wrong" if behavior == "wrong-version" else "synthetic-1") + "')\n"

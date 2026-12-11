@@ -1,4 +1,4 @@
-# Aham Brahmasmi project rules
+# Atman project rules
 
 These rules apply to any model, CLI, harness, contributor, or automation working in this repository.
 

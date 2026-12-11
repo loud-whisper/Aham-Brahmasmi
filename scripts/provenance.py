@@ -17,9 +17,12 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMAT = "aham-brahmasmi-provenance-commitment"
+FORMAT = "atman-provenance-commitment"
 VERSION = 1
-DOMAIN = b"aham-brahmasmi-provenance-v1\0"
+DOMAIN = b"atman-provenance-v1\0"
+LEGACY_FORMATS = {
+    "aham-brahmasmi-provenance-commitment": b"aham-brahmasmi-provenance-v1\0",
+}
 MIN_SECRET_BYTES = 32
 
 
@@ -28,7 +31,7 @@ class ProvenanceError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Create or verify an Aham Brahmasmi provenance commitment.")
+    parser = argparse.ArgumentParser(description="Create or verify an Atman provenance commitment.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     create = sub.add_parser("create", help="Bind an offline secret to the current Git tree")
@@ -89,8 +92,8 @@ def current_tree(repo_value: str) -> tuple[Path, str]:
     return top, tree.lower()
 
 
-def digest(secret: bytes, tree_sha: str) -> str:
-    payload = DOMAIN + tree_sha.encode("ascii") + b"\0" + secret
+def digest(secret: bytes, tree_sha: str, domain: bytes = DOMAIN) -> str:
+    payload = domain + tree_sha.encode("ascii") + b"\0" + secret
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -123,7 +126,7 @@ def create_commitment(secret_file: str, repo_value: str, output: str | None) -> 
     value = {
         "format": FORMAT,
         "version": VERSION,
-        "project": "Aham Brahmasmi",
+        "project": "Atman",
         "tree_sha": tree,
         "hash_algorithm": "SHA-256",
         "commitment": digest(secret, tree),
@@ -155,7 +158,8 @@ def read_commitment(path_value: str) -> dict[str, Any]:
         raise ProvenanceError(f"commitment file is not valid JSON: {exc}") from exc
     if not isinstance(value, dict):
         raise ProvenanceError("commitment file must contain a JSON object")
-    if value.get("format") != FORMAT or value.get("version") != VERSION:
+    fmt = value.get("format")
+    if (fmt != FORMAT and fmt not in LEGACY_FORMATS) or value.get("version") != VERSION:
         raise ProvenanceError("commitment format or version is not recognized")
     tree = value.get("tree_sha")
     commitment = value.get("commitment")
@@ -171,7 +175,9 @@ def verify_commitment(secret_file: str, commitment_file: str, repo_value: str | 
     value = read_commitment(commitment_file)
     tree = str(value["tree_sha"]).lower()
     expected = str(value["commitment"]).lower()
-    actual = digest(secret, tree)
+    fmt = str(value["format"])
+    domain = DOMAIN if fmt == FORMAT else LEGACY_FORMATS[fmt]
+    actual = digest(secret, tree, domain=domain)
     if not hmac.compare_digest(actual, expected):
         raise ProvenanceError("secret does not match the public provenance commitment")
     if repo_value:

@@ -1,1 +1,1 @@
-Read and follow .aham/runtime.md before substantial work in this repository.
+Read and follow .atman/runtime.md before substantial work in this repository.

@@ -1,4 +1,4 @@
-# How Aham Brahmasmi fits together
+# How Atman fits together
 
 This page shows the same project at two levels. The first view is for someone who only wants to understand what happens. The second view is for someone who wants to inspect how the pieces are separated.
 
@@ -7,7 +7,7 @@ This page shows the same project at two levels. The first view is for someone wh
 ```mermaid
 flowchart LR
     A[You] --> B[Your current model or tool]
-    B --> C[Aham Brahmasmi rules]
+    B --> C[Atman rules]
     C --> D[Your private Brain]
     D --> E[Memory]
     D --> F[Projects]

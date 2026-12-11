@@ -36,7 +36,7 @@ class ExternalSourceIntegrityTests(unittest.TestCase):
         repo.mkdir()
         self.assertEqual(self.run_command("git", "init", "--quiet", cwd=repo).returncode, 0)
         self.assertEqual(self.run_command("git", "config", "user.email", "test@example.invalid", cwd=repo).returncode, 0)
-        self.assertEqual(self.run_command("git", "config", "user.name", "Aham Test", cwd=repo).returncode, 0)
+        self.assertEqual(self.run_command("git", "config", "user.name", "Atman Test", cwd=repo).returncode, 0)
         (repo / "README.md").write_text("reviewed content\n", encoding="utf-8")
         self.assertEqual(self.run_command("git", "add", ".", cwd=repo).returncode, 0)
         commit = self.run_command("git", "commit", "--quiet", "-m", "fixture", cwd=repo)

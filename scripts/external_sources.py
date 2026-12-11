@@ -88,7 +88,7 @@ def verify_quarantine_integrity(quarantine: Path, source: dict) -> None:
         raise ThirdPartyError(f"quarantine provenance is unreadable: {exc}") from exc
 
     expected = {
-        "format": "aham-brahmasmi-quarantine",
+        "format": "atman-quarantine",
         "version": 1,
         "source_id": source["id"],
         "upstream_url": source["upstream_url"],

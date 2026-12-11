@@ -3,10 +3,10 @@
 You do not need to diagnose the architecture yourself. The quickest first check is:
 
 ```text
-PYTHON aham.py check --workspace <your-private-workspace>
+PYTHON atman.py check --workspace <your-private-workspace>
 ```
 
-If you are also working inside a project that has an Aham Brahmasmi bridge, add:
+If you are also working inside a project that has an Atman bridge, add:
 
 ```text
 --project <your-project-folder>
@@ -14,7 +14,7 @@ If you are also working inside a project that has an Aham Brahmasmi bridge, add:
 
 `PYTHON` means the interpreter actually available in your session. The doctor checks
 your chosen workspace without repairing it. Its readiness result is about durable
-state; `aham.py start` separately decides runtime write authority. The doctor
+state; `atman.py start` separately decides runtime write authority. The doctor
 separates required problems from optional features. Missing optional Git history, MemPalace or external skills does not make the basic Brain unusable.
 
 ## `WORKSPACE VERIFICATION FAILED`
@@ -23,7 +23,7 @@ What it means: the folder you pointed at is missing required Brain files, contai
 
 What to do:
 
-1. Confirm you selected the private Brain workspace rather than the public Aham Brahmasmi framework folder.
+1. Confirm you selected the private Brain workspace rather than the public Atman framework folder.
 2. Run:
 
 ```text
@@ -38,14 +38,14 @@ If you have never created a private workspace, go back to `START_HERE.md` and us
 
 The startup report prints the reason.
 
-A common reason is an unfinished checkpoint or wrap-up. `aham.py check` reports
-the appropriate recovery command. For a checkpoint use `aham.py save --recover-pending`
+A common reason is an unfinished checkpoint or wrap-up. `atman.py check` reports
+the appropriate recovery command. For a checkpoint use `atman.py save --recover-pending`
 with your current session ID. In that case, new unrelated work is intentionally blocked until the durable state is made consistent again.
 
 Run:
 
 ```text
-PYTHON aham.py wrap-up --workspace <your-private-workspace> --recover-pending --session-id SESSION_ID
+PYTHON atman.py wrap-up --workspace <your-private-workspace> --recover-pending --session-id SESSION_ID
 ```
 
 If the pending transaction recorded a project Git state, provide the same project with `--repo <project-folder>` so it can be verified.
@@ -56,8 +56,8 @@ Quick mode no longer blocks startup. It starts read-only; see the next section i
 
 Read the message; it names the cause.
 
-- **"Quick sessions are read-only"**: run `PYTHON aham.py start` again with `--mode regular`, then use the new session ID.
-- **"until the startup context is confirmed as read"**: the assistant has not confirmed its reading. It should run `PYTHON aham.py context --startup --workspace <your-private-workspace>`, read each part with `--part N`, then run `PYTHON aham.py confirm-context` with every part's `part_sha256` until it prints `CONTEXT CONFIRMED`.
+- **"Quick sessions are read-only"**: run `PYTHON atman.py start` again with `--mode regular`, then use the new session ID.
+- **"until the startup context is confirmed as read"**: the assistant has not confirmed its reading. It should run `PYTHON atman.py context --startup --workspace <your-private-workspace>`, read each part with `--part N`, then run `PYTHON atman.py confirm-context` with every part's `part_sha256` until it prints `CONTEXT CONFIRMED`.
 - **`CONTEXT CHECK COULD NOT RUN`**: the workspace or a standing file changed after the session started. Run `start` again and read the new packet.
 - **"is N bytes; the cap is M"**: one entry is too long. Shorten it or split it.
 - **"repeats active fact" or "repeats open task"**: that item is already recorded under the ID shown. Remove it from the bundle, or change the existing record through `lifecycle`.
@@ -80,7 +80,7 @@ A failed wrap-up preserves `state/pending_wrap_up.json` and reports the remainin
 Do not delete the pending file just to make the warning disappear. Correct the reported problem, then replay:
 
 ```text
-PYTHON aham.py wrap-up --workspace <your-private-workspace> --recover-pending --session-id SESSION_ID
+PYTHON atman.py wrap-up --workspace <your-private-workspace> --recover-pending --session-id SESSION_ID
 ```
 
 Already-routed entries use stable markers, so replaying the same transaction does not duplicate them.
@@ -90,13 +90,13 @@ Already-routed entries use stable markers, so replaying the same transaction doe
 Look for the latest durable checkpoint:
 
 ```text
-PYTHON aham.py resume --workspace <your-private-workspace>
+PYTHON atman.py resume --workspace <your-private-workspace>
 ```
 
 If the checkpoint recorded project Git state:
 
 ```text
-PYTHON aham.py resume \
+PYTHON atman.py resume \
   --workspace <your-private-workspace> \
   --repo <project-folder>
 ```
@@ -110,7 +110,7 @@ MemPalace is optional. The local Brain files remain the durable source of truth.
 Check the configured state with:
 
 ```text
-PYTHON aham.py memory status --workspace <your-private-workspace>
+PYTHON atman.py memory status --workspace <your-private-workspace>
 ```
 
 If MemPalace is unavailable, continue without semantic recall. Do not rebuild or delete the Brain because an optional memory service is offline.
@@ -131,7 +131,7 @@ python3 scripts/external_sources.py list
 
 ## Git history says no identity is configured
 
-Git needs a name and email to create a local commit. Aham Brahmasmi does not invent them.
+Git needs a name and email to create a local commit. Atman does not invent them.
 
 Either configure Git yourself or initialize the optional Brain history with values you choose:
 
@@ -146,13 +146,13 @@ This still creates local history only. It does not create a GitHub account, add 
 
 ## Git snapshot refuses because unrelated files are staged
 
-Aham Brahmasmi refuses to include unrelated staged files in a Brain snapshot.
+Atman refuses to include unrelated staged files in a Brain snapshot.
 
 Review what is staged in the private workspace and unstage anything that does not belong to the durable Brain snapshot. Do not force the snapshot to include third-party source trees or temporary quarantine data.
 
 ## Runtime bridge refuses an existing file
 
-The bridge installer will not overwrite an unmanaged `.aham/runtime.md`, write through symlinks, or repair malformed managed markers by guessing.
+The bridge installer will not overwrite an unmanaged `.atman/runtime.md`, write through symlinks, or repair malformed managed markers by guessing.
 
 Use:
 
@@ -160,7 +160,7 @@ Use:
 python3 scripts/runtime_bridge.py status --project <project-folder>
 ```
 
-If the existing `.aham/runtime.md` belongs to something else, keep it and choose how to reconcile that conflict manually. Do not delete unrelated project instructions automatically.
+If the existing `.atman/runtime.md` belongs to something else, keep it and choose how to reconcile that conflict manually. Do not delete unrelated project instructions automatically.
 
 ## My local or future model does not load the bridge automatically
 
@@ -169,7 +169,7 @@ There is no universal instruction filename for every local or future runtime.
 Tell it:
 
 ```text
-Read and follow .aham/runtime.md before substantial work in this repository.
+Read and follow .atman/runtime.md before substantial work in this repository.
 ```
 
 The model-neutral lifecycle still works as long as the runtime can read the file and perform the commands it claims to support.
@@ -190,7 +190,7 @@ until the actual workspace check succeeds.
 
 ## I do not know which folder is the Brain
 
-The public Aham Brahmasmi repository is the framework. Your private Brain workspace is a separate folder containing files such as:
+The public Atman repository is the framework. Your private Brain workspace is a separate folder containing files such as:
 
 ```text
 BRAIN.json
@@ -211,12 +211,12 @@ Do not guess around a safety warning. Keep the files as they are, run `scripts/d
 ## The writer says runtime trust is absent
 
 The assistant name does not grant writes. The owner chooses trust with
-`aham.py trust-runtime NAME --workspace WORKSPACE --confirm NAME`, then the
+`atman.py trust-runtime NAME --workspace WORKSPACE --confirm NAME`, then the
 assistant starts with verified capabilities and uses the returned session ID.
 See `docs/ASSISTANT_ACCESS.md`; never run owner controls without authorization.
 
 If legacy pending work prevents a trust change and no runtime can recover it,
-the owner can run `aham.py recover-access --workspace WORKSPACE --confirm WORKSPACE_ID`
+the owner can run `atman.py recover-access --workspace WORKSPACE --confirm WORKSPACE_ID`
 using the exact workspace_id in BRAIN.json. This returns a held session limited
 to recovery operations. Pass that `--session-id` to the reported recovery command.
 It does not grant new work or create trust. Recover first, then record the owner's
@@ -241,9 +241,9 @@ local active folder; custom roots may be missed. See `docs/BEFORE_YOU_START.md`.
 ## Committed state is corrupt
 
 Keep the failing command/output and preserve the workspace. Restore a verified
-portable backup into a separate empty folder using `aham.py restore --input BUNDLE
+portable backup into a separate empty folder using `atman.py restore --input BUNDLE
 --workspace DESTINATION`. Do not hand-edit operation records or delete pending
-metadata to manufacture readiness. Run `aham.py check` on the restored workspace.
+metadata to manufacture readiness. Run `atman.py check` on the restored workspace.
 
 ## Credential hygiene warning
 

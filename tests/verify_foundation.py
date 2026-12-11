@@ -83,7 +83,7 @@ def check_notice(errors: list[str]) -> None:
     if not path.is_file():
         return
     text = path.read_text(encoding="utf-8", errors="replace")
-    for required in ("Aham Brahmasmi", "Copyright 2026 loud-whisper", "Apache License, Version 2.0"):
+    for required in ("Atman", "Copyright 2026 loud-whisper", "Apache License, Version 2.0"):
         if required not in text:
             fail(f"NOTICE is missing required attribution text: {required}", errors)
 

@@ -8,7 +8,7 @@ on behalf of a workspace owner.
 - [ ] Read the license and attribution at that commit. Check compatibility with
   the intended use; retain notices. Do not infer a license from a repository name.
 - [ ] Check recent maintenance, unresolved compatibility issues and the commands
-  or file layout Aham relies on. Link the evidence and distinguish observations
+  or file layout Atman relies on. Link the evidence and distinguish observations
   from guarantees of future support.
 - [ ] Read the complete change from the prior reviewed commit, including scripts,
   hidden files, dependencies, hooks and permissions. Explain local adaptations

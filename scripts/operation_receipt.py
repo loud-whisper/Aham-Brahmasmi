@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Versioned structured receipts for committed and pending Aham Brahmasmi operations."""
+"""Versioned structured receipts for committed and pending Atman operations."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from state_io import StateError, read_json, require_managed_path, require_worksp
 from state_store import find_operation, reconcile_store
 
 
-RECEIPT_FORMAT = "aham-brahmasmi-operation-receipt"
+RECEIPT_FORMAT = "atman-operation-receipt"
 RECEIPT_VERSION = 1
 
 

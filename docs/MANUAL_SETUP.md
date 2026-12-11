@@ -4,7 +4,7 @@ This page is for people who prefer to inspect and create everything themselves.
 
 ## What gets created
 
-Aham Brahmasmi keeps the public framework separate from your private workspace.
+Atman keeps the public framework separate from your private workspace.
 
 A new private workspace contains:
 
@@ -30,7 +30,7 @@ state/
 
 ## Create it with the included setup tool
 
-From the Aham Brahmasmi repository, run:
+From the Atman repository, run:
 
 ```text
 python3 scripts/setup_workspace.py --workspace <path>
@@ -57,8 +57,8 @@ Then confirm:
 - `BRAIN.json` is valid JSON and has a unique `workspace_id`;
 - `MEMORY.md`, `TODO.md`, `LESSONS.md`, and `README.md` exist;
 - `external/`, `history/`, `projects/`, `state/checkpoints/`, `state/wrapups/`, `state/quarantine/`, `state/scan_reports/`, and `state/replaced_sources/` exist;
-- `state/installed_sources.json` uses the `aham-brahmasmi-installed-sources` format;
-- none of those private files were placed inside the public Aham Brahmasmi repository.
+- `state/installed_sources.json` uses the `atman-installed-sources` format;
+- none of those private files were placed inside the public Atman repository.
 
 ## Verify startup state
 

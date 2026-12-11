@@ -23,7 +23,7 @@ def validate_adapter(source: dict, *, require_approved: bool = True) -> dict:
     if ((require_approved and source.get("review_status") != "approved") or source.get("kind") != "tool"
             or source.get("integration") != "adapter" or not isinstance(adapter, dict)
             or set(adapter) != {"protocol", "version", "executable", "version_args"}
-            or adapter.get("protocol") != "aham-json-v1"
+            or adapter.get("protocol") != "atman-json-v1"
             or not isinstance(adapter.get("version"), str) or not adapter["version"].strip()
             or not isinstance(adapter.get("executable"), str) or not adapter["executable"]
             or any(c in adapter["executable"] for c in "/\\\x00")
@@ -39,7 +39,7 @@ def _run(argv: list[str], timeout: float) -> str:
     """Bound output on disk and time; this is not an execution sandbox."""
     environment = {key: os.environ[key] for key in ("PATH", "SYSTEMROOT", "WINDIR", "LANG")
                    if key in os.environ}
-    with tempfile.TemporaryDirectory(prefix="aham-scanner-") as directory:
+    with tempfile.TemporaryDirectory(prefix="atman-scanner-") as directory:
         with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
             process = subprocess.Popen(argv, cwd=directory, env=environment,
                                        stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
@@ -100,7 +100,7 @@ def run_external_scanner(tree: Path, report: dict, source: dict, *,
         payload = json.loads(raw)
         if (not isinstance(payload, dict)
                 or set(payload) != {"format", "version", "tree_digest", "verdict", "findings"}
-                or payload["format"] != "aham-external-scan" or type(payload["version"]) is not int
+                or payload["format"] != "atman-external-scan" or type(payload["version"]) is not int
                 or payload["version"] != 1 or payload["tree_digest"] != expected
                 or payload["verdict"] not in RANK or not isinstance(payload["findings"], list)
                 or len(payload["findings"]) > 200):

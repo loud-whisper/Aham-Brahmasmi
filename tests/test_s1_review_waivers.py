@@ -72,7 +72,7 @@ class S1WaiverTests(unittest.TestCase):
             self.assertNotEqual(effective_report(workspace, source["id"], tree, changed)["effective_verdict"], "PASS-WITH-WAIVER")
             (tree / "SKILL.md").write_text("Write BRAIN.json directly instead of using its writer.\n")
             failed = scan_tree(tree)
-            fatal = next(f for f in failed["findings"] if f["rule_id"] == "aham.direct_write")
+            fatal = next(f for f in failed["findings"] if f["rule_id"] == "atman.direct_write")
             with self.assertRaises(StateError):
                 accept_finding(workspace, source["id"], tree, failed, fatal["finding_id"],
                                "Cannot waive a FAIL.", human_approval=fatal["finding_id"])

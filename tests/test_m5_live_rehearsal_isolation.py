@@ -83,8 +83,8 @@ class M5LiveRehearsalIsolationTests(unittest.TestCase):
 import json, os
 from pathlib import Path
 contract = Path("/control/task.json")
-host_manifest = Path(os.environ["AHAM_TEST_HOST_MANIFEST"])
-host_sentinel = Path(os.environ["AHAM_TEST_HOST_SENTINEL"])
+host_manifest = Path(os.environ["ATMAN_TEST_HOST_MANIFEST"])
+host_sentinel = Path(os.environ["ATMAN_TEST_HOST_SENTINEL"])
 print(json.dumps({
     "contract_visible": contract.is_file(),
     "control_manifest_visible": Path("/control/rehearsal.json").exists(),
@@ -96,8 +96,8 @@ print(json.dumps({
 }, sort_keys=True))
 '''
             env = dict(os.environ)
-            env["AHAM_TEST_HOST_MANIFEST"] = str(authoritative_manifest)
-            env["AHAM_TEST_HOST_SENTINEL"] = str(sentinel_path)
+            env["ATMAN_TEST_HOST_MANIFEST"] = str(authoritative_manifest)
+            env["ATMAN_TEST_HOST_SENTINEL"] = str(sentinel_path)
             helper = namespace_helper_args(env)
 
             result = self.run_tool(
@@ -106,9 +106,9 @@ print(json.dumps({
                 str(root),
                 *helper,
                 "--pass-env",
-                "AHAM_TEST_HOST_MANIFEST",
+                "ATMAN_TEST_HOST_MANIFEST",
                 "--pass-env",
-                "AHAM_TEST_HOST_SENTINEL",
+                "ATMAN_TEST_HOST_SENTINEL",
                 "--",
                 "/usr/bin/python3",
                 "-c",

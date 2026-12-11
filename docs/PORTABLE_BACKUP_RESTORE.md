@@ -1,6 +1,6 @@
 # Portable export and restore
 
-R4 adds a provider-neutral portable export of authoritative Aham workspace state. The local user-owned workspace remains the source of truth.
+R4 adds a provider-neutral portable export of authoritative Atman workspace state. The local user-owned workspace remains the source of truth.
 
 ## What a portable export means
 
@@ -26,7 +26,7 @@ The portable bundle deliberately excludes restore-local or reproducible/transien
 
 Session authority is not portable authority. A restore issues a fresh local bootstrap session bound to the restored workspace and current committed revision instead of copying the source session token.
 
-If a supported Aham mutation or migration is still pending, export refuses to proceed. Resolve/recover the operation first so the export represents one committed durable revision.
+If a supported Atman mutation or migration is still pending, export refuses to proceed. Resolve/recover the operation first so the export represents one committed durable revision.
 
 ## Export
 
@@ -43,7 +43,7 @@ The output directory must not already exist and must be outside the source works
 <export>/payload/...
 ```
 
-Export acquires the same authoritative workspace writer lock used by durable mutations and keeps it while the manifest is built, files are copied, the bundle is verified, and the completed export is published. This prevents supported Aham writers from interleaving a mutation with the snapshot.
+Export acquires the same authoritative workspace writer lock used by durable mutations and keeps it while the manifest is built, files are copied, the bundle is verified, and the completed export is published. This prevents supported Atman writers from interleaving a mutation with the snapshot.
 
 It re-verifies every exported payload digest before publishing the bundle.
 

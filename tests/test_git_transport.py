@@ -43,7 +43,7 @@ class GitTransportTests(unittest.TestCase):
             "--workspace",
             str(workspace),
             "--author-name",
-            "Aham Test",
+            "Atman Test",
             "--author-email",
             "test@example.invalid",
         )

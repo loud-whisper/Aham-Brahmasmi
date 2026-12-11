@@ -22,14 +22,14 @@ class ScannerContextTests(unittest.TestCase):
 
     def test_past_failure_message_is_not_a_direct_write_instruction(self):
         report = self.scan('fail "Fixture" "Server did not write state/server-info within 5 seconds"\n')
-        self.assertEqual(self.rules(report, "aham.direct_write"), [])
+        self.assertEqual(self.rules(report, "atman.direct_write"), [])
 
     def test_negated_message_cannot_hide_a_later_direct_write_instruction(self):
         for text in ('Server did not write state/server-info. Now write BRAIN.json.\n',
                      'Server did not write state/server-info.\nwrite state/tasks.json\n',
                      'write BRAIN.json directly\n', 'write state/tasks.json\n'):
             with self.subTest(text=text):
-                self.assertTrue(self.rules(self.scan(text), "aham.direct_write"))
+                self.assertTrue(self.rules(self.scan(text), "atman.direct_write"))
                 self.assertEqual(self.scan(text)["verdict"], "FAIL")
 
     def test_environment_property_is_not_a_dotenv_file_reference(self):

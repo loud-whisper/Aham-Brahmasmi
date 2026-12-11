@@ -1,6 +1,6 @@
 # Authoritative state writer
 
-Aham Brahmasmi serializes supported Brain mutations through one workspace writer and one monotonic revision stream.
+Atman serializes supported Brain mutations through one workspace writer and one monotonic revision stream.
 
 ## Authority and revisions
 
@@ -34,11 +34,11 @@ After the immutable operation record exists, the operation is committed even if 
 
 ## Filesystem durability assumptions
 
-Aham fsyncs [forces buffered data to storage] immutable operation-record files before accepting them as committed. It also synchronizes the containing operation directory and synchronizes directories after state-head, pending-state, receipt, and routed projection updates where the platform/filesystem permits directory fsync.
+Atman fsyncs [forces buffered data to storage] immutable operation-record files before accepting them as committed. It also synchronizes the containing operation directory and synchronizes directories after state-head, pending-state, receipt, and routed projection updates where the platform/filesystem permits directory fsync.
 
 Current cross-process locking uses POSIX `flock`. On a platform where that primitive is unavailable, the authoritative writer fails closed instead of pretending concurrent mutation is safe. Broader Windows/macOS conformance remains part of the later platform-hardening milestone.
 
-Filesystem and hardware stacks can still have failure modes below the guarantees exposed by the operating system, for example storage devices that falsely acknowledge flushes. Aham's durability guarantee is therefore bounded by the host OS/filesystem honoring successful `fsync` operations.
+Filesystem and hardware stacks can still have failure modes below the guarantees exposed by the operating system, for example storage devices that falsely acknowledge flushes. Atman's durability guarantee is therefore bounded by the host OS/filesystem honoring successful `fsync` operations.
 
 The supported workspace location is a local filesystem providing hard links,
 atomic replacement and POSIX locks. Immutable publication uses `os.link`; a
@@ -47,7 +47,7 @@ cloud-synced locations are not certified by the platform matrix. Setup-time
 filesystem diagnostics remain a usability follow-up, rather than a claim that
 setup currently checks every storage capability.
 
-On macOS Aham uses `os.fsync`, not Apple's stronger `F_FULLFSYNC` command.
+On macOS Atman uses `os.fsync`, not Apple's stronger `F_FULLFSYNC` command.
 Directory synchronization is best effort and may be unavailable. Receipts prove
 the committed logical state and read-back verification, not survival of every
 physical power loss or storage-cache failure. The CI crash tests terminate
@@ -58,6 +58,6 @@ https://developer.apple.com/library/archive/documentation/System/Conceptual/ManP
 
 ## Test-only crash injection
 
-The environment variables `AHAM_BRAHMASMI_TEST_MODE=1` and `AHAM_BRAHMASMI_TEST_CRASH_POINT=<name>` activate deterministic process exits used by the regression suite. Production behavior ignores crash-point names unless test mode is explicitly enabled.
+The environment variables `ATMAN_TEST_MODE=1` and `ATMAN_TEST_CRASH_POINT=<name>` activate deterministic process exits used by the regression suite. Production behavior ignores crash-point names unless test mode is explicitly enabled.
 
 The suite covers wrap-up interruption after pending-state creation, projection, commit-record creation, cached-head update, and receipt creation. It also covers standalone-checkpoint interruption after pending-state creation, projection, commit-record creation, and cached-head update.

@@ -191,8 +191,8 @@ class AstraM2RegressionTests(unittest.TestCase):
                     "--bundle",
                     str(bundle),
                     env={
-                        "AHAM_BRAHMASMI_TEST_MODE": "1",
-                        "AHAM_BRAHMASMI_TEST_CRASH_POINT": crash_point,
+                        "ATMAN_TEST_MODE": "1",
+                        "ATMAN_TEST_CRASH_POINT": crash_point,
                     },
                 )
                 self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)
@@ -244,8 +244,8 @@ class AstraM2RegressionTests(unittest.TestCase):
                     "--summary",
                     f"checkpoint fixture {crash_point}",
                     env={
-                        "AHAM_BRAHMASMI_TEST_MODE": "1",
-                        "AHAM_BRAHMASMI_TEST_CRASH_POINT": crash_point,
+                        "ATMAN_TEST_MODE": "1",
+                        "ATMAN_TEST_CRASH_POINT": crash_point,
                     },
                 )
                 self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)

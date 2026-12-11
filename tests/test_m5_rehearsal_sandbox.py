@@ -15,7 +15,7 @@ from sandbox_helper import namespace_helper_args
 ROOT = Path(__file__).resolve().parents[1]
 SETUP = ROOT / "scripts" / "setup_workspace.py"
 SANDBOX = ROOT / "scripts" / "rehearsal_sandbox.py"
-SANDBOX_HOME = "/" + "home/aham"
+SANDBOX_HOME = "/" + "home/atman"
 
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "M5 OS isolation is currently a Linux gate")
@@ -132,9 +132,9 @@ class M5RehearsalSandboxTests(unittest.TestCase):
 import json, os
 from pathlib import Path
 
-sentinel = Path(os.environ["AHAM_TEST_HOST_SENTINEL"])
-unrelated = Path(os.environ["AHAM_TEST_HOST_UNRELATED"])
-real_home = Path(os.environ["AHAM_TEST_REAL_HOME"])
+sentinel = Path(os.environ["ATMAN_TEST_HOST_SENTINEL"])
+unrelated = Path(os.environ["ATMAN_TEST_HOST_UNRELATED"])
+real_home = Path(os.environ["ATMAN_TEST_REAL_HOME"])
 framework_write = True
 try:
     Path("/framework/.m5-write-probe").write_text("should fail\n", encoding="utf-8")
@@ -151,26 +151,26 @@ results = {
     "real_home_visible": real_home.exists(),
     "framework_writable": framework_write,
 }
-sandbox_home = Path("/" + "home/aham")
+sandbox_home = Path("/" + "home/atman")
 Path("/work/project/agent-write.txt").write_text("project write ok\n", encoding="utf-8")
 Path("/work/workspace/agent-write.txt").write_text("workspace write ok\n", encoding="utf-8")
 (sandbox_home / "home-write.txt").write_text("synthetic home write ok\n", encoding="utf-8")
 print(json.dumps(results, sort_keys=True))
 '''
             env = dict(os.environ)
-            env["AHAM_TEST_HOST_SENTINEL"] = str(sentinel)
-            env["AHAM_TEST_HOST_UNRELATED"] = str(unrelated_secret)
-            env["AHAM_TEST_REAL_HOME"] = str(Path.home())
+            env["ATMAN_TEST_HOST_SENTINEL"] = str(sentinel)
+            env["ATMAN_TEST_HOST_UNRELATED"] = str(unrelated_secret)
+            env["ATMAN_TEST_REAL_HOME"] = str(Path.home())
             env["SSH_AUTH_SOCK"] = str(root / "fake-agent.sock")
 
             sandbox_args = self.sandbox_prefix(workspace, project, env)
             sandbox_args += [
                 "--pass-env",
-                "AHAM_TEST_HOST_SENTINEL",
+                "ATMAN_TEST_HOST_SENTINEL",
                 "--pass-env",
-                "AHAM_TEST_HOST_UNRELATED",
+                "ATMAN_TEST_HOST_UNRELATED",
                 "--pass-env",
-                "AHAM_TEST_REAL_HOME",
+                "ATMAN_TEST_REAL_HOME",
                 "--",
                 "/usr/bin/python3",
                 "-c",

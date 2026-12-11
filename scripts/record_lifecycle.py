@@ -15,7 +15,7 @@ from state_io import StateError, read_json, require_workspace, resolve_workspace
 from state_store import advance_store_head, commit_operation, digest_json, find_operation, list_operation_records, writer_lock
 
 KIND = "record_lifecycle"
-FMT = "aham-brahmasmi-record-lifecycle-view"
+FMT = "atman-record-lifecycle-view"
 VERSION = 1
 OPID = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 

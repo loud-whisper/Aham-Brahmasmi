@@ -1,6 +1,6 @@
 # Optional recall
 
-Aham's committed records remain authoritative. Recall never grants permissions
+Atman's committed records remain authoritative. Recall never grants permissions
 or changes the status of a fact or task.
 
 ## Offline keyword recall
@@ -29,7 +29,7 @@ python3 scripts/semantic_memory.py search --workspace <workspace> --project-id <
 Setup detects the CLI on PATH and presents upstream installation options. The
 user chooses and performs an installation separately. The setup skill installed
 by `npx skills add` is not the CLI. A package version does not establish identity
-with the reviewed Git commit. Aham does not install packages, provider hooks,
+with the reviewed Git commit. Atman does not install packages, provider hooks,
 background miners or native loaders.
 
 Project wings default to stable project IDs. `connect-project --wing <wing>`
@@ -90,8 +90,8 @@ without deleting provider data.
 
 MemPalace documents its own [MCP integration](https://github.com/MemPalace/mempalace/blob/f8b9ed1507888cab47c7c7e1d90755f89e0353c4/README.md).
 A runtime may connect to it directly under the user's authorization. Its write
-tools write provider state; they cannot write Aham's canonical records or bypass
-Aham session authority. This milestone adds no MCP bridge.
+tools write provider state; they cannot write Atman's canonical records or bypass
+Atman session authority. This milestone adds no MCP bridge.
 
 See [source review](SOURCE_REVIEW.md) and [verification plan](TEST_PLAN.md).
 Whole-tree scanner FAIL remains a source activation block; CLI interface review

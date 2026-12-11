@@ -62,9 +62,9 @@ def release_writer_lock(descriptor: int) -> None:
         os.lseek(descriptor, 0, os.SEEK_SET)
         msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
 
-STORE_FORMAT = "aham-brahmasmi-state-store"
+STORE_FORMAT = "atman-state-store"
 STORE_VERSION = 1
-OPERATION_FORMAT = "aham-brahmasmi-operation"
+OPERATION_FORMAT = "atman-operation"
 OPERATION_VERSION = 1
 OPERATION_KINDS = {"wrap_up", "checkpoint", "record_lifecycle", "external_activation", "external_deactivation", "skill_review", "skills_control", "memory_control", "runtime_control", "phrase_control"}
 DIGEST = re.compile(r"^[0-9a-f]{64}$")
@@ -324,5 +324,5 @@ def advance_store_head(workspace: Path, record_path: Path, record: dict[str, Any
 
 
 def test_crash_point(name: str) -> None:
-    if os.environ.get("AHAM_BRAHMASMI_TEST_MODE") == "1" and os.environ.get("AHAM_BRAHMASMI_TEST_CRASH_POINT") == name:
+    if os.environ.get("ATMAN_TEST_MODE") == "1" and os.environ.get("ATMAN_TEST_CRASH_POINT") == name:
         raise SystemExit(86)

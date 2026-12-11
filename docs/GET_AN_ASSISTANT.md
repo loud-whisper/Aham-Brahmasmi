@@ -16,14 +16,14 @@ trust rule. See `docs/ASSISTANT_ACCESS.md`.
 ## Official setup pointers
 
 These are vendor instructions. Installation, accounts and tool
-permissions remain your choices; Aham installs none of these automatically.
+permissions remain your choices; Atman installs none of these automatically.
 
 | Tool family | Official guidance |
 | --- | --- |
 | Claude Code | [Anthropic setup instructions](https://code.claude.com/docs/en/setup), including terminal and desktop choices. |
 | Gemini CLI | [Google's installation guide](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx) and [quickstart](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/index.md). |
-| OpenAI tools | [OpenAI's current quickstart](https://learn.chatgpt.com/docs/quickstart). Verify local file and command access in the chosen interface; Aham retains its Codex-compatible instruction profile. |
-| Local or other assistants | Use the tool maintainer's own installation instructions, then verify local file/command tools. Aham needs no particular model size or serving stack. |
+| OpenAI tools | [OpenAI's current quickstart](https://learn.chatgpt.com/docs/quickstart). Verify local file and command access in the chosen interface; Atman retains its Codex-compatible instruction profile. |
+| Local or other assistants | Use the tool maintainer's own installation instructions, then verify local file/command tools. Atman needs no particular model size or serving stack. |
 
 If an installer asks for administrator rights or a permission window appears,
 read it yourself and decide whether to approve. Reopen the terminal after a new

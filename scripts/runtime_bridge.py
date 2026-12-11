@@ -20,14 +20,14 @@ from runtime_trust import runtime_name
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_DIR = ROOT / "templates" / "runtime-bridge"
 CONTRACT_PATH = ROOT / "core" / "runtime_adapter.json"
-BRIDGE_DIR = ".aham"
+BRIDGE_DIR = ".atman"
 BRIDGE_FILE = "runtime.md"
 CONFIG_FILE = "runtime.json"
 IGNORE_FILE = ".gitignore"
-BRIDGE_HEADER = "<!-- aham-brahmasmi:runtime-bridge -->"
-BLOCK_START = "<!-- aham-brahmasmi:runtime-instructions:start -->"
-BLOCK_END = "<!-- aham-brahmasmi:runtime-instructions:end -->"
-IGNORE_MARKER = "# aham-brahmasmi: local runtime configuration"
+BRIDGE_HEADER = "<!-- atman:runtime-bridge -->"
+BLOCK_START = "<!-- atman:runtime-instructions:start -->"
+BLOCK_END = "<!-- atman:runtime-instructions:end -->"
+IGNORE_MARKER = "# atman: local runtime configuration"
 SUPPORTED = {"claude", "gemini", "codex", "local", "unknown"}
 PRIVATE_LOCAL_PATHS = (f"{BRIDGE_DIR}/{CONFIG_FILE}",)
 
@@ -37,7 +37,7 @@ class RuntimeBridgeError(StateError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Install or inspect an Aham Brahmasmi runtime bridge.")
+    parser = argparse.ArgumentParser(description="Install or inspect an Atman runtime bridge.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     install = sub.add_parser("install", help="Install or refresh a runtime bridge")
@@ -50,7 +50,7 @@ def parse_args() -> argparse.Namespace:
     status.add_argument("--project", required=True)
     status.add_argument("--json", action="store_true")
 
-    remove = sub.add_parser("remove", help="Remove only Aham Brahmasmi managed bridge content")
+    remove = sub.add_parser("remove", help="Remove only Atman managed bridge content")
     remove.add_argument("--project", required=True)
 
     return parser.parse_args()
@@ -151,7 +151,7 @@ def update_managed_block(current: str, block_body: str) -> str:
     start_count = current.count(BLOCK_START)
     end_count = current.count(BLOCK_END)
     if start_count != end_count or start_count > 1:
-        raise RuntimeBridgeError("instruction file has malformed or duplicate Aham Brahmasmi markers")
+        raise RuntimeBridgeError("instruction file has malformed or duplicate Atman markers")
     managed = f"{BLOCK_START}\n{block_body.rstrip()}\n{BLOCK_END}"
     if start_count == 1:
         start = current.index(BLOCK_START)
@@ -169,7 +169,7 @@ def remove_managed_block(current: str) -> tuple[str, bool]:
     if start_count == 0 and end_count == 0:
         return current, False
     if start_count != 1 or end_count != 1:
-        raise RuntimeBridgeError("instruction file has malformed or duplicate Aham Brahmasmi markers")
+        raise RuntimeBridgeError("instruction file has malformed or duplicate Atman markers")
     start = current.index(BLOCK_START)
     end = current.index(BLOCK_END, start) + len(BLOCK_END)
     before = current[:start].rstrip()
@@ -213,7 +213,7 @@ def render_bridge(runtime: str) -> str:
 
 def config_payload(runtime: str, workspace: Path, project: Path, instruction_file: str | None) -> dict[str, Any]:
     return {
-        "format": "aham-brahmasmi-runtime-bridge",
+        "format": "atman-runtime-bridge",
         "version": 1,
         "runtime": runtime,
         "framework_root": str(ROOT),
@@ -227,7 +227,7 @@ def config_payload(runtime: str, workspace: Path, project: Path, instruction_fil
 def validate_configuration(config: Any) -> dict[str, Any]:
     fields = {"format", "version", "runtime", "framework_root", "workspace", "project", "instruction_file", "bridge_file"}
     if (not isinstance(config, dict) or set(config) != fields or type(config.get("version")) is not int
-            or config["version"] != 1 or config.get("format") != "aham-brahmasmi-runtime-bridge"):
+            or config["version"] != 1 or config.get("format") != "atman-runtime-bridge"):
         raise RuntimeBridgeError("runtime bridge configuration format or fields are not recognized")
     name = runtime_name(config["runtime"])
     if name != config["runtime"]:
@@ -266,7 +266,7 @@ def install(runtime: str, workspace_value: str, project_value: str, *, check=Fal
     rendered_bridge = render_bridge(runtime)
     native_block = runtime_native_block(runtime, spec)
 
-    # This preflight intentionally happens before creating .aham or editing ignore files.
+    # This preflight intentionally happens before creating .atman or editing ignore files.
     # A tracked runtime.json remains tracked even after an ignore rule is added.
     refuse_tracked_private_paths(project)
 
@@ -280,7 +280,7 @@ def install(runtime: str, workspace_value: str, project_value: str, *, check=Fal
         current_bridge = bridge_path.read_text(encoding="utf-8")
         if not current_bridge.startswith(BRIDGE_HEADER):
             raise RuntimeBridgeError(
-                f"refusing to overwrite unmanaged {BRIDGE_DIR}/{BRIDGE_FILE}; move it or add the Aham bridge deliberately"
+                f"refusing to overwrite unmanaged {BRIDGE_DIR}/{BRIDGE_FILE}; move it or add the Atman bridge deliberately"
             )
 
     instruction_file = spec.get("instruction_file")
@@ -365,7 +365,7 @@ def load_status(project: Path) -> dict[str, Any]:
         payload["configuration"] = config
         runtime = config["runtime"]
         if not bridge_path.is_file() or bridge_path.read_text(encoding="utf-8") != render_bridge(runtime):
-            payload["issues"].append(".aham/runtime.md is missing or differs from template")
+            payload["issues"].append(".atman/runtime.md is missing or differs from template")
         instruction_file = config.get("instruction_file")
         if isinstance(instruction_file, str):
             instruction_path = project / instruction_file
@@ -454,7 +454,7 @@ def remove(project_value: str) -> int:
     if config_path.exists() or config_path.is_symlink():
         require_regular_or_missing(config_path, "runtime bridge configuration")
         config_path.unlink()
-    # Keep .aham/.gitignore when it may contain unrelated user entries. Removing
+    # Keep .atman/.gitignore when it may contain unrelated user entries. Removing
     # the two managed runtime files is sufficient and never requires editing
     # arbitrary ignore content.
     try:
@@ -463,7 +463,7 @@ def remove(project_value: str) -> int:
         pass
 
     print("RUNTIME BRIDGE REMOVED")
-    print("Only Aham Brahmasmi managed bridge content was removed.")
+    print("Only Atman managed bridge content was removed.")
     return 0
 
 

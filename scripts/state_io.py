@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared state helpers for Aham Brahmasmi lifecycle scripts."""
+"""Shared state helpers for Atman lifecycle scripts."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from schema_compat import (
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_FORMAT = IDENTITY_FORMAT
-CHECKPOINT_FORMAT = "aham-brahmasmi-checkpoint"
+CHECKPOINT_FORMAT = "atman-checkpoint"
 WORKSPACE_ID = re.compile(r"^[0-9a-f]{32}$")
 GIT_TIMEOUT_SECONDS = 30
 REQUIRED_FILES = ("BRAIN.json", "MEMORY.md", "TODO.md", "LESSONS.md")
@@ -263,7 +263,7 @@ def atomic_write_json(path: Path, value: dict[str, Any]) -> None:
 
 def append_marked_block(path: Path, marker: str, body: str) -> bool:
     current = path.read_text(encoding="utf-8") if path.exists() else ""
-    marker_line = f"<!-- aham:{marker} -->"
+    marker_line = f"<!-- atman:{marker} -->"
     if marker_line in current:
         return False
     separator = "" if not current or current.endswith("\n\n") else "\n" if current.endswith("\n") else "\n\n"

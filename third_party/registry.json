@@ -44,7 +44,7 @@
       "default_offer": true,
       "activation": "workspace_external",
       "attribution": "Superpowers is an independent MIT-licensed project by Jesse Vincent and its contributors.",
-      "notes": "Fetched from the original upstream at the exact reviewed commit. No Superpowers skill tree is stored in the Aham Brahmasmi repository. Full-tree scan is REVIEW under the retained S3 rule pack; fetching is offered, but activation requires explicit acceptance of each current finding. Hooks remain inactive.",
+      "notes": "Fetched from the original upstream at the exact reviewed commit. No Superpowers skill tree is stored in the Atman repository. Full-tree scan is REVIEW under the retained S3 rule pack; fetching is offered, but activation requires explicit acceptance of each current finding. Hooks remain inactive.",
       "expected_scan": {
         "verdict": "REVIEW",
         "tree_digest": "2818b581e7b187d000c18d75c53ca392b1cd64c072bcff27edaf924110262789",
@@ -68,7 +68,7 @@
       "role": "optional native shell-command hook protocol",
       "default_offer": false,
       "activation": "runtime_adapter",
-      "attribution": "Claude Code is an independent Anthropic product. Its license and commercial terms are not replaced by Aham Brahmasmi's license.",
+      "attribution": "Claude Code is an independent Anthropic product. Its license and commercial terms are not replaced by Atman's license.",
       "notes": "Protocol-only integration for an independently installed runtime. No upstream code, documentation or binary is redistributed or installed. Official format and version limits: docs/COMMAND_GUARD_SOURCES.md. This approval covers the protocol adapter, not source-tree activation or a security endorsement."
     },
     {

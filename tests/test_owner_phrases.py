@@ -26,8 +26,8 @@ class OwnerPhraseTests(unittest.TestCase):
         _, workspace, _ = self.access.fixture(parent)
         return workspace
 
-    def run_aham(self, *args):
-        return subprocess.run([sys.executable, str(ROOT / "aham.py"), *args], cwd=ROOT,
+    def run_atman(self, *args):
+        return subprocess.run([sys.executable, str(ROOT / "atman.py"), *args], cwd=ROOT,
                               text=True, capture_output=True, check=False)
 
     def set_phrases(self, workspace, **phrases):
@@ -118,7 +118,7 @@ class OwnerPhraseTests(unittest.TestCase):
             report = self.access.startup(workspace)
             self.assertEqual(report["owner_phrases"]["phrases"]["wrap_up"], ["end of day"])
             self.assertEqual(report["session_authority"]["authority"], "read_only")
-            started = self.run_aham("start", "--workspace", str(workspace), "--runtime", "unlisted-assistant",
+            started = self.run_atman("start", "--workspace", str(workspace), "--runtime", "unlisted-assistant",
                                     "--compact")
             self.assertEqual(started.returncode, 0, started.stderr)
             self.assertEqual(json.loads(started.stdout)["owner_phrases"]["phrases"]["wrap_up"], ["end of day"])
@@ -142,16 +142,16 @@ class OwnerPhraseTests(unittest.TestCase):
     def test_cli_set_list_and_refusal(self):
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary))
-            listed = self.run_aham("phrases", "list", "--workspace", str(workspace))
+            listed = self.run_atman("phrases", "list", "--workspace", str(workspace))
             self.assertEqual(listed.returncode, 0, listed.stderr)
             self.assertEqual(json.loads(listed.stdout)["phrases"], DEFAULTS)
-            refused = self.run_aham("phrases", "set", "--workspace", str(workspace), "--wrap-up", "end of day")
+            refused = self.run_atman("phrases", "set", "--workspace", str(workspace), "--wrap-up", "end of day")
             self.assertNotEqual(refused.returncode, 0)
-            accepted = self.run_aham("phrases", "set", "--workspace", str(workspace), "--wrap-up", "wrap up",
+            accepted = self.run_atman("phrases", "set", "--workspace", str(workspace), "--wrap-up", "wrap up",
                                      "--wrap-up", "end of day", "--confirm", "set-phrases")
             self.assertEqual(accepted.returncode, 0, accepted.stderr)
             self.assertEqual(json.loads(accepted.stdout)["kind"], "phrase_control")
-            listed = self.run_aham("phrases", "list", "--workspace", str(workspace))
+            listed = self.run_atman("phrases", "list", "--workspace", str(workspace))
             self.assertEqual(json.loads(listed.stdout)["phrases"]["wrap_up"], ["wrap up", "end of day"])
 
     def test_bridge_names_owner_phrases_within_budget(self):
@@ -159,14 +159,14 @@ class OwnerPhraseTests(unittest.TestCase):
         from runtime_bridge import render_bridge
         bridge = render_bridge("unlisted-assistant")
         self.assertIn("owner_phrases", bridge)
-        self.assertIn("aham.py phrases list", bridge)
+        self.assertIn("atman.py phrases list", bridge)
         with tempfile.TemporaryDirectory() as temporary:
             workspace = self.workspace(Path(temporary))
             # Worst case: every procedure holds the maximum number of maximum-length phrases.
             phrases = {procedure: [f"{procedure[0]}{index}" + "x" * (MAX_LENGTH - 2) for index in range(MAX_PER_PROCEDURE)]
                        for procedure in DEFAULTS}
             self.set_phrases(workspace, **phrases)
-            started = self.run_aham("start", "--workspace", str(workspace), "--runtime", "unlisted-assistant",
+            started = self.run_atman("start", "--workspace", str(workspace), "--runtime", "unlisted-assistant",
                                     "--compact")
             self.assertEqual(started.returncode, 0, started.stderr)
             self.assertLessEqual(len(bridge.encode()) + len(started.stdout.encode()), 12 * 1024)
@@ -181,7 +181,7 @@ class OwnerPhraseTests(unittest.TestCase):
             result = backup_fixtures.R4PortableBackupRestoreTests().export(workspace, exported)
             self.assertEqual(result.returncode, 0, result.stderr)
             restored = Path(temporary) / "restored"
-            result = self.run_aham("restore", "--input", str(exported), "--workspace", str(restored))
+            result = self.run_atman("restore", "--input", str(exported), "--workspace", str(restored))
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(owner_phrases(restored)["phrases"]["wrap_up"], ["end of day"])
 

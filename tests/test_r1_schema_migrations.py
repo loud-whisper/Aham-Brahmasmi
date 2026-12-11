@@ -73,7 +73,7 @@ class R1SchemaMigrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             workspace = self.new_workspace(Path(temp))
             manifest = json.loads((workspace / SCHEMA_PATH).read_text(encoding="utf-8"))
-            self.assertEqual(manifest["format"], "aham-brahmasmi-workspace-schema")
+            self.assertEqual(manifest["format"], "atman-workspace-schema")
             self.assertEqual(manifest["version"], 1)
             verify = self.run_script(VERIFY, "--workspace", str(workspace))
             self.assertEqual(verify.returncode, 0, verify.stderr + verify.stdout)
@@ -87,7 +87,7 @@ class R1SchemaMigrationTests(unittest.TestCase):
                 "--workspace",
                 str(workspace),
                 "--author-name",
-                "Aham Test",
+                "Atman Test",
                 "--author-email",
                 "test@example.invalid",
             )
@@ -189,8 +189,8 @@ class R1SchemaMigrationTests(unittest.TestCase):
                 "--workspace",
                 str(workspace),
                 env={
-                    "AHAM_BRAHMASMI_TEST_MODE": "1",
-                    "AHAM_BRAHMASMI_TEST_CRASH_POINT": "migration_after_schema_write",
+                    "ATMAN_TEST_MODE": "1",
+                    "ATMAN_TEST_CRASH_POINT": "migration_after_schema_write",
                 },
             )
             self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)

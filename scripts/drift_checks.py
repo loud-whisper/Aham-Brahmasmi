@@ -9,7 +9,7 @@ import unicodedata
 from state_io import StateError, is_link_or_reparse, read_json, require_managed_path
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_FORMAT = "aham-brahmasmi-workspace-index"
+INDEX_FORMAT = "atman-workspace-index"
 VCS_FILES = {".gitignore", ".gitattributes", ".git"}
 
 
@@ -72,7 +72,7 @@ def fixed_startup_sources(workspace, index, runtime):
         if relative in index["files"] and path.is_file():
             sizes["workspace/" + relative] = path.stat().st_size
     selected = profiles[profile]
-    sizes["generated/.aham/runtime.md"] = len(render_bridge(runtime).replace("\n", os.linesep).encode("utf-8"))
+    sizes["generated/.atman/runtime.md"] = len(render_bridge(runtime).replace("\n", os.linesep).encode("utf-8"))
     native = runtime_native_block(runtime, selected)
     if native is not None:
         from runtime_bridge import update_managed_block

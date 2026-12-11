@@ -77,7 +77,7 @@ def run_git(workspace: Path, *args: str, check: bool = True) -> subprocess.Compl
 def run_commit_without_hooks(workspace: Path, message: str) -> None:
     """Create the transport commit without executing repository or configured Git hooks."""
     require_transport_repo(workspace)
-    with tempfile.TemporaryDirectory(prefix="aham-git-hooks-") as hooks_dir:
+    with tempfile.TemporaryDirectory(prefix="atman-git-hooks-") as hooks_dir:
         try:
             result = subprocess.run(
                 _git_command(
@@ -297,7 +297,7 @@ def init_transport(workspace: Path, author_name: str | None, author_email: str |
     if discovered is None:
         # An explicit empty template prevents user/system init.templateDir settings from
         # silently copying executable hooks into a Brain repository created by this tool.
-        with tempfile.TemporaryDirectory(prefix="aham-git-template-") as template_dir:
+        with tempfile.TemporaryDirectory(prefix="atman-git-template-") as template_dir:
             try:
                 result = subprocess.run(
                     [

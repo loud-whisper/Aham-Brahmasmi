@@ -120,7 +120,7 @@ def _next_action(next_steps: list[str], outcome: str, snapshot: dict[str, Any], 
         parts.append("The Git snapshot failed; check the Git transport status and take the snapshot again.")
     if replication["status"] == "ahead_of_upstream_ref":
         parts.append("The snapshot exists only on this machine; the owner may push the workspace repository. "
-                     "Aham never pushes.")
+                     "Atman never pushes.")
     return " ".join(parts)
 
 

@@ -1,4 +1,4 @@
-# Aham Brahmasmi
+# Atman
 
 Save useful context from your AI work in a private folder you own, then carry it
 into another assistant, model or session.
@@ -39,7 +39,7 @@ work. The defaults are:
 You can choose your own words instead, for example "end of day" or "done for the
 day" for wrap up, up to five phrases for each routine. They are saved in your private
 Brain, so a different assistant uses the same words tomorrow. To change them later,
-ask your assistant, or see `aham.py phrases --help`. Phrases only name these
+ask your assistant, or see `atman.py phrases --help`. Phrases only name these
 routines; they never grant an assistant extra permissions.
 
 Closing the window does not wrap up by itself. Say your wrap-up phrase first, or the
@@ -57,7 +57,7 @@ next session continues from the last saved recovery point.
 You decide which assistant names may write. A name, profile, skill or chat response
 does not grant tools or permissions. The assistant must still perform its own work;
 checkpoints do not prove that unsaved actions happened. Cloud recall is not the
-authoritative record, and Aham does not automatically upload or synchronize your Brain.
+authoritative record, and Atman does not automatically upload or synchronize your Brain.
 
 ## Supported systems
 
@@ -82,7 +82,7 @@ The idea is simple: the tool you are using can change. Your memory, projects, le
 
 ## Help and source
 
-The official repository is [loud-whisper/Aham-Brahmasmi](https://github.com/loud-whisper/Aham-Brahmasmi).
+The official repository is [loud-whisper/Atman](https://github.com/loud-whisper/Atman).
 Check that address when choosing a copy or a fork.
 
 Read `START_HERE.md` for setup, `docs/TROUBLESHOOTING.md` for a failing check,
@@ -96,11 +96,11 @@ and [changelog](CHANGELOG.md). Report vulnerabilities through the private route 
 
 ## Why the name?
 
-*Aham Brahmasmi* is a Sanskrit phrase commonly translated as “I am Brahman.” The name fits the central idea here: the underlying continuity remains even when the outward tool changes.
+*Atman* is a Sanskrit word commonly translated as "soul" or "the unchanging self." The name fits the central idea here: the underlying self and continuity remain even when the outward tool changes.
 
 ## License and support
 
-Aham Brahmasmi is licensed under the Apache License 2.0.
+Atman is licensed under the Apache License 2.0.
 
 If you are a regular non-business user, you are free to use it.
 

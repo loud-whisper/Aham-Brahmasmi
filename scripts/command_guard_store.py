@@ -13,7 +13,7 @@ from pathlib import Path
 from command_guard_policy import Limits
 from state_io import require_managed_path
 
-STATE = ".aham/command-guard"
+STATE = ".atman/command-guard"
 APPROVAL_TTL = 300
 
 

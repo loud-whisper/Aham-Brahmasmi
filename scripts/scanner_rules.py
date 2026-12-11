@@ -154,9 +154,9 @@ def scan_rule_findings(root: Path) -> list[dict[str, Any]]:
             matches = islice(pattern.finditer(searchable), 25)
             for match in matches:
                 prefix = searchable[max(0, match.start() - 40):match.start()]
-                if rule["id"].startswith("aham.") and re.search(r"(?:never|do not|don't|must not|cannot)\s*$", prefix, re.IGNORECASE):
+                if rule["id"].startswith("atman.") and re.search(r"(?:never|do not|don't|must not|cannot)\s*$", prefix, re.IGNORECASE):
                     continue
-                if rule["id"] == "aham.direct_write" and re.search(r"\bdid not\s*$", prefix, re.IGNORECASE):
+                if rule["id"] == "atman.direct_write" and re.search(r"\bdid not\s*$", prefix, re.IGNORECASE):
                     continue
                 number = normalized[:match.start()].count("\n") + 1
                 excerpt = "[redacted possible secret]" if rule["id"].startswith("secret.") else match.group()

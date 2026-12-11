@@ -49,8 +49,8 @@ class ActivationProcessCrashTests(unittest.TestCase):
                 candidate = fixture.quarantine(workspace, "new", "new candidate\n")
                 crashed = subprocess.run(
                     [sys.executable, "-c", CHILD, str(ROOT / "tests"), str(workspace), str(candidate)],
-                    env={**os.environ, "AHAM_BRAHMASMI_TEST_MODE": "1",
-                         "AHAM_BRAHMASMI_TEST_CRASH_POINT": point},
+                    env={**os.environ, "ATMAN_TEST_MODE": "1",
+                         "ATMAN_TEST_CRASH_POINT": point},
                     capture_output=True, text=True, timeout=30,
                 )
                 self.assertEqual(crashed.returncode, 86, crashed.stdout + crashed.stderr)

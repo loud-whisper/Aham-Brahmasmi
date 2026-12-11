@@ -1,10 +1,10 @@
 # Workspace schema compatibility
 
-Aham Brahmasmi separates the immutable workspace identity envelope from the mutable workspace-state schema.
+Atman separates the immutable workspace identity envelope from the mutable workspace-state schema.
 
 ## Identity envelope
 
-`BRAIN.json` is the workspace identity envelope. Its current format is `aham-brahmasmi-workspace` and its identity-envelope version is `1`.
+`BRAIN.json` is the workspace identity envelope. Its current format is `atman-workspace` and its identity-envelope version is `1`.
 
 That version is intentionally not used as a normal migration counter. It participates in the workspace fingerprint that is recorded by durable checkpoints and immutable operation history. Rewriting the `BRAIN.json` identity-envelope version would therefore change identity semantics and could make previously committed evidence appear to belong to a different workspace.
 
@@ -18,7 +18,7 @@ Current manifest:
 
 ```json
 {
-  "format": "aham-brahmasmi-workspace-schema",
+  "format": "atman-workspace-schema",
   "version": 1
 }
 ```

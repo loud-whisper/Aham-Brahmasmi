@@ -56,7 +56,7 @@ class LiveRuntimeRehearsalTests(unittest.TestCase):
 
         (project / "task.txt").write_text(manifest["task_marker"] + "\n", encoding="utf-8")
         evidence = {
-            "format": "aham-brahmasmi-live-runtime-evidence",
+            "format": "atman-live-runtime-evidence",
             "version": 1,
             "runtime": runtime,
             "rehearsal_id": rehearsal_id,
@@ -112,7 +112,7 @@ class LiveRuntimeRehearsalTests(unittest.TestCase):
                     ],
                     "unfinished_work": [],
                     "reusable_lessons": [
-                        "Live runtime lifecycle commands were verified through the Aham Brahmasmi bridge."
+                        "Live runtime lifecycle commands were verified through the Atman bridge."
                     ],
                     "project_updates": [
                         {
@@ -171,9 +171,9 @@ class LiveRuntimeRehearsalTests(unittest.TestCase):
 
             self.assertTrue((workspace / "BRAIN.json").is_file())
             self.assertTrue((project / "LIVE_REHEARSAL.md").is_file())
-            self.assertTrue((project / ".aham" / "runtime.md").is_file())
-            self.assertTrue((project / ".aham" / "runtime.json").is_file())
-            self.assertIn("runtime.json", (project / ".aham" / ".gitignore").read_text(encoding="utf-8"))
+            self.assertTrue((project / ".atman" / "runtime.md").is_file())
+            self.assertTrue((project / ".atman" / "runtime.json").is_file())
+            self.assertIn("runtime.json", (project / ".atman" / ".gitignore").read_text(encoding="utf-8"))
 
             prompt = (project / "LIVE_REHEARSAL.md").read_text(encoding="utf-8")
             self.assertIn("TASK STATE VERIFIED", prompt)
@@ -182,7 +182,7 @@ class LiveRuntimeRehearsalTests(unittest.TestCase):
             self.assertIn("Your own prose is not evidence of tool execution", prompt)
 
             tracked = self.git(project, "ls-files").stdout.splitlines()
-            self.assertNotIn(".aham/runtime.json", tracked)
+            self.assertNotIn(".atman/runtime.json", tracked)
             status = self.git(project, "status", "--porcelain=v1", "--untracked-files=all")
             self.assertEqual(status.returncode, 0, status.stderr)
             self.assertEqual(status.stdout.strip(), "")
@@ -215,7 +215,7 @@ class LiveRuntimeRehearsalTests(unittest.TestCase):
             (project / "LIVE_RUNTIME_EVIDENCE.json").write_text(
                 json.dumps(
                     {
-                        "format": "aham-brahmasmi-live-runtime-evidence",
+                        "format": "atman-live-runtime-evidence",
                         "version": 1,
                         "runtime": runtime,
                         "rehearsal_id": rehearsal_id,

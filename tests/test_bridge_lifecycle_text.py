@@ -65,7 +65,7 @@ class BridgeLifecycleTextTests(unittest.TestCase):
             workspace = Path(temp) / "workspace"
             subprocess.run([sys.executable, str(SCRIPTS / "setup_workspace.py"), "--workspace", str(workspace)],
                            capture_output=True, text=True, check=True)
-            result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "start", "--workspace", str(workspace),
+            result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "start", "--workspace", str(workspace),
                                      "--runtime", "unknown", "--mode", "quick", "--compact"],
                                     capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -232,7 +232,7 @@ def classify(command: str, cwd: Path, project: Path, *, limits: Limits = Limits(
             # The guard may not delete or rewrite its own control files or native
             # hook configuration under an ordinary small-change approval.
             relative = path.relative_to(project)
-            if any(part in {".aham", ".claude", ".codex", ".gemini", ".git", ".gitignore", ".gitattributes"} for part in relative.parts):
+            if any(part in {".atman", ".claude", ".codex", ".gemini", ".git", ".gitignore", ".gitattributes"} for part in relative.parts):
                 raise ValueError("guard, hook or repository control data requires the user")
         for index, path in enumerate(paths):
             if any(path == other or path in other.parents or other in path.parents for other in paths[:index]):

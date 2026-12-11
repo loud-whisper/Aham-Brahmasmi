@@ -42,7 +42,7 @@ from state_store import (
 )
 
 
-WRAP_FORMAT = "aham-brahmasmi-wrap-up"
+WRAP_FORMAT = "atman-wrap-up"
 WRAP_VERSION = 3
 # Version 4 adds the session inventory. A request without one is still stored as
 # version 3, so older bundles, digests and pending transactions are unchanged.
@@ -104,7 +104,7 @@ COMMITTED_ITEM_FIELDS = {"item_id", "kind", "index", "destination", "content_dig
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Persist an Aham Brahmasmi session safely.")
+    parser = argparse.ArgumentParser(description="Persist an Atman session safely.")
     parser.add_argument("--workspace", required=True, help="Path to the private workspace")
     parser.add_argument("--bundle", help="JSON bundle containing durable session items")
     parser.add_argument("--repo", help="Optional Git repository whose state should be captured and verified")
@@ -743,12 +743,12 @@ def ensure_heading(path: Path, heading: str) -> None:
 
 
 def escape_projection_content(value: str) -> str:
-    return value.replace("<!-- aham-op:", "&lt;!-- aham-op:").replace("<!-- /aham-op:", "&lt;!-- /aham-op:")
+    return value.replace("<!-- atman-op:", "&lt;!-- atman-op:").replace("<!-- /atman-op:", "&lt;!-- /atman-op:")
 
 
 def render_operation_block(operation_id: str, item_id: str, digest: str, body: str) -> str:
-    header = f"<!-- aham-op:v{CONTROL_VERSION} id={operation_id} item={item_id} sha256={digest} -->"
-    footer = f"<!-- /aham-op:v{CONTROL_VERSION} id={operation_id} item={item_id} -->"
+    header = f"<!-- atman-op:v{CONTROL_VERSION} id={operation_id} item={item_id} sha256={digest} -->"
+    footer = f"<!-- /atman-op:v{CONTROL_VERSION} id={operation_id} item={item_id} -->"
     return f"{header}\n{escape_projection_content(body).rstrip()}\n{footer}\n"
 
 

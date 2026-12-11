@@ -28,7 +28,7 @@ TARGETS = {
     "codex": (".codex/hooks.json", "PreToolUse"),
     "gemini": (".gemini/settings.json", "BeforeTool"),
 }
-MARKER = "aham-brahmasmi-command-guard"
+MARKER = "atman-command-guard"
 TEMPLATE_DIR = ROOT / "templates" / "command-guard"
 
 
@@ -164,7 +164,7 @@ def install(project, runtime, *, max_bytes=None, max_files=None, check=False):
         if not existing:
             settings.setdefault("hooks", {}).setdefault(event, []).append(group)
     # Preflight ignore-file shape before the first write.
-    dirs = [project / ".aham"] + ([settings_path.parent] if settings is not None else [])
+    dirs = [project / ".atman"] + ([settings_path.parent] if settings is not None else [])
     for directory in dirs:
         ignore = require_managed_path(project, directory / ".gitignore", label="guard ignore file")
         require_regular_or_missing(ignore, "guard ignore file")
@@ -173,7 +173,7 @@ def install(project, runtime, *, max_bytes=None, max_files=None, check=False):
     state_dir = require_managed_path(project, STATE, label="guard state directory")
     state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(state_dir, 0o700)
-    add_ignore(project, project / ".aham", "command-guard/")
+    add_ignore(project, project / ".atman", "command-guard/")
     if settings is not None:
         settings_path.parent.mkdir(mode=0o700, exist_ok=True)
         add_ignore(project, settings_path.parent, settings_path.name)

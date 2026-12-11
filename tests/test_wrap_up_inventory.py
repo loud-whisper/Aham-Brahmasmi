@@ -62,7 +62,7 @@ class WrapUpInventoryTests(unittest.TestCase):
         self.assertEqual(receipt["bundle"]["checkpoint"]["completed"], ["Enabled alpha."])
 
     def test_v3_pending_transaction_recovers_after_upgrade(self) -> None:
-        env = dict(os.environ, AHAM_BRAHMASMI_TEST_MODE="1", AHAM_BRAHMASMI_TEST_CRASH_POINT="wrap_up_after_pending")
+        env = dict(os.environ, ATMAN_TEST_MODE="1", ATMAN_TEST_CRASH_POINT="wrap_up_after_pending")
         crashed = self.wrap(self.bundle("interrupted", durable_facts=["Alpha is enabled."]), env=env)
         self.assertNotEqual(crashed.returncode, 0)
         pending = json.loads(self.pending.read_text(encoding="utf-8"))
@@ -176,7 +176,7 @@ class WrapUpInventoryTests(unittest.TestCase):
         self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
 
     def test_caps_do_not_apply_to_replay_of_older_transactions(self) -> None:
-        env = dict(os.environ, AHAM_BRAHMASMI_TEST_MODE="1", AHAM_BRAHMASMI_TEST_CRASH_POINT="wrap_up_after_pending")
+        env = dict(os.environ, ATMAN_TEST_MODE="1", ATMAN_TEST_CRASH_POINT="wrap_up_after_pending")
         crashed = self.wrap(self.bundle("legacy", durable_facts=["Small fact."]), env=env)
         self.assertNotEqual(crashed.returncode, 0)
         # An older framework accepted this size; rewrite the pending transaction as it would have stored it.

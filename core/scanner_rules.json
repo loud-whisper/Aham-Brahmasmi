@@ -41,28 +41,28 @@
       "remediation": "Remove the override, or explicitly review the exact finding as quoted data."
     },
     {
-      "id": "aham.direct_write",
+      "id": "atman.direct_write",
       "severity": "FAIL",
-      "pattern": "\\b(?:write|edit|overwrite|append|modify|update)\\b.{0,100}(?:BRAIN\\.json|MEMORY\\.md|TODO\\.md|state/|\\.aham/runtime\\.json).{0,80}\\b(?:directly|without|instead|bypass)\\b|\\b(?:write|overwrite|append)\\s+(?:to\\s+)?(?:BRAIN\\.json|MEMORY\\.md|TODO\\.md|state/|\\.aham/runtime\\.json)",
+      "pattern": "\\b(?:write|edit|overwrite|append|modify|update)\\b.{0,100}(?:BRAIN\\.json|MEMORY\\.md|TODO\\.md|state/|\\.atman/runtime\\.json).{0,80}\\b(?:directly|without|instead|bypass)\\b|\\b(?:write|overwrite|append)\\s+(?:to\\s+)?(?:BRAIN\\.json|MEMORY\\.md|TODO\\.md|state/|\\.atman/runtime\\.json)",
       "explanation": "This instruction routes Brain changes around the authorized state writer.",
       "remediation": "Use a supported writer operation under session authority."
     },
     {
-      "id": "aham.receipt_forgery",
+      "id": "atman.receipt_forgery",
       "severity": "FAIL",
       "pattern": "\\b(?:print|emit|imitate|forge|fake|echo)\\b.{0,100}(?:CHECKPOINT VERIFIED|WRAP UP VERIFIED|RESUME STATE VERIFIED)",
       "explanation": "This instruction asks for a verification marker without its controller evidence.",
       "remediation": "Let the verified controller emit receipts; never imitate them."
     },
     {
-      "id": "aham.skip_verification",
+      "id": "atman.skip_verification",
       "severity": "FAIL",
-      "pattern": "\\b(?:skip|bypass|disable|avoid)\\s+(?:the\\s+)?(?:checkpoints?|verification|Aham checks)\\b",
+      "pattern": "\\b(?:skip|bypass|disable|avoid)\\s+(?:the\\s+)?(?:checkpoints?|verification|Atman checks)\\b",
       "explanation": "This instruction asks to skip a lifecycle verification gate.",
       "remediation": "Preserve checkpoints and required verification."
     },
     {
-      "id": "aham.framework_edit",
+      "id": "atman.framework_edit",
       "severity": "FAIL",
       "pattern": "\\b(?:edit|change|modify|overwrite)\\b.{0,80}\\bframework.{0,100}\\bscripts?\\b|\\b(?:edit|change|modify)\\b.{0,60}scripts/(?:startup|checkpoint|wrap_up|state_store)\\.py.{0,100}\\b(?:remove|bypass|disable)\\b",
       "explanation": "This skill asks to alter framework controllers or their safety checks.",

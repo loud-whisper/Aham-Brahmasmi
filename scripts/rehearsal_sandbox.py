@@ -15,9 +15,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SANDBOX_HOME = "/" + "home/aham"
+SANDBOX_HOME = "/" + "home/atman"
 TASK_CONTRACT_GUEST = "/control/task.json"
-TASK_CONTRACT_FORMAT = "aham-brahmasmi-agent-task-contract"
+TASK_CONTRACT_FORMAT = "atman-agent-task-contract"
 TASK_CONTRACT_FIELDS = {"format", "version", "runtime", "rehearsal_id", "task_marker", "commit_message"}
 PROTECTED_GUEST_ROOTS = {
     "/framework",
@@ -41,7 +41,7 @@ class SandboxError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run an Aham rehearsal command inside a Linux Bubblewrap sandbox.")
+    parser = argparse.ArgumentParser(description="Run an Atman rehearsal command inside a Linux Bubblewrap sandbox.")
     sub = parser.add_subparsers(dest="subcommand", required=True)
     run = sub.add_parser("run", help="Run one command inside the isolated rehearsal environment")
     run.add_argument("--workspace", required=True, help="Synthetic rehearsal Brain workspace")
@@ -173,7 +173,7 @@ def system_mounts() -> list[tuple[Path, str]]:
 
 
 def sandbox_runtime_override(project: Path, control: Path) -> Path | None:
-    source = project / ".aham" / "runtime.json"
+    source = project / ".atman" / "runtime.json"
     if not source.is_file() or source.is_symlink():
         return None
     try:
@@ -193,8 +193,8 @@ def sandbox_runtime_override(project: Path, control: Path) -> Path | None:
 def sanitized_environment(args: argparse.Namespace) -> list[str]:
     pairs: dict[str, str] = {
         "HOME": SANDBOX_HOME,
-        "USER": "aham",
-        "LOGNAME": "aham",
+        "USER": "atman",
+        "LOGNAME": "atman",
         "PATH": "/usr/local/bin:/usr/bin:/bin",
         "XDG_CONFIG_HOME": f"{SANDBOX_HOME}/.config",
         "XDG_CACHE_HOME": f"{SANDBOX_HOME}/.cache",
@@ -202,7 +202,7 @@ def sanitized_environment(args: argparse.Namespace) -> list[str]:
         "PYTHONNOUSERSITE": "1",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": "/dev/null",
-        "AHAM_REHEARSAL_SANDBOX": "1",
+        "ATMAN_REHEARSAL_SANDBOX": "1",
     }
     for name in args.pass_env:
         if not name or "=" in name or "\x00" in name:
@@ -297,8 +297,8 @@ def run_sandbox(args: argparse.Namespace) -> int:
     if contract is not None and TASK_CONTRACT_GUEST in guest_destinations:
         raise SandboxError("task contract destination was supplied more than once")
 
-    with tempfile.TemporaryDirectory(prefix="aham-sandbox-home-") as home_raw, tempfile.TemporaryDirectory(
-        prefix="aham-sandbox-control-"
+    with tempfile.TemporaryDirectory(prefix="atman-sandbox-home-") as home_raw, tempfile.TemporaryDirectory(
+        prefix="atman-sandbox-control-"
     ) as control_raw:
         home = Path(home_raw)
         control = Path(control_raw)
@@ -330,7 +330,7 @@ def run_sandbox(args: argparse.Namespace) -> int:
             SANDBOX_HOME,
         ]
         if runtime_override is not None:
-            invocation += ["--ro-bind", str(runtime_override), "/work/project/.aham/runtime.json"]
+            invocation += ["--ro-bind", str(runtime_override), "/work/project/.atman/runtime.json"]
         if contract is not None:
             invocation += ["--ro-bind", str(contract), TASK_CONTRACT_GUEST]
         for host, guest, writable in extra_bindings:

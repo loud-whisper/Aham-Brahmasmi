@@ -14,7 +14,7 @@ SETUP = ROOT / "scripts" / "setup_workspace.py"
 CHECKPOINT = ROOT / "scripts" / "checkpoint.py"
 WRAP_UP = ROOT / "scripts" / "wrap_up.py"
 
-RECEIPT_FORMAT = "aham-brahmasmi-operation-receipt"
+RECEIPT_FORMAT = "atman-operation-receipt"
 RECEIPT_VERSION = 1
 
 
@@ -202,8 +202,8 @@ class AstraM6ReceiptRegressionTests(unittest.TestCase):
                 "--bundle",
                 str(bundle),
                 env={
-                    "AHAM_BRAHMASMI_TEST_MODE": "1",
-                    "AHAM_BRAHMASMI_TEST_CRASH_POINT": "wrap_up_after_pending",
+                    "ATMAN_TEST_MODE": "1",
+                    "ATMAN_TEST_CRASH_POINT": "wrap_up_after_pending",
                 },
             )
             self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)
@@ -243,8 +243,8 @@ class AstraM6ReceiptRegressionTests(unittest.TestCase):
                 "--summary",
                 "pending checkpoint receipt",
                 env={
-                    "AHAM_BRAHMASMI_TEST_MODE": "1",
-                    "AHAM_BRAHMASMI_TEST_CRASH_POINT": "checkpoint_after_pending",
+                    "ATMAN_TEST_MODE": "1",
+                    "ATMAN_TEST_CRASH_POINT": "checkpoint_after_pending",
                 },
             )
             self.assertEqual(crashed.returncode, 86, crashed.stderr + crashed.stdout)

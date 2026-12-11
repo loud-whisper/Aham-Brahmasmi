@@ -75,7 +75,7 @@ class AstraM1RegressionTests(unittest.TestCase):
                     {
                         "session_id": "quoted",
                         "durable_facts": [
-                            "A lesson can quote <!-- aham:quoted:memory:1 --> without becoming control metadata.",
+                            "A lesson can quote <!-- atman:quoted:memory:1 --> without becoming control metadata.",
                             "important second fact",
                         ],
                         "checkpoint": {"summary": "quoted marker test"},
@@ -96,7 +96,7 @@ class AstraM1RegressionTests(unittest.TestCase):
             workspace = self.make_workspace(root)
             brain = json.loads((workspace / "BRAIN.json").read_text(encoding="utf-8"))
             pending = {
-                "format": "aham-brahmasmi-wrap-up",
+                "format": "atman-wrap-up",
                 "version": 1,
                 "status": "pending",
                 "session_id": "damaged",

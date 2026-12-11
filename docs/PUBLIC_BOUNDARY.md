@@ -1,6 +1,6 @@
 # Public boundary
 
-Aham Brahmasmi must be usable by strangers without containing or depending on the maintainer's personal workspace.
+Atman must be usable by strangers without containing or depending on the maintainer's personal workspace.
 
 ## Allowed
 

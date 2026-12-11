@@ -19,8 +19,8 @@ def run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
                           capture_output=True, check=False)
 
 
-def aham(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, str(ROOT / "aham.py"), *args], cwd=ROOT, text=True,
+def atman(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([sys.executable, str(ROOT / "atman.py"), *args], cwd=ROOT, text=True,
                           capture_output=True, check=False)
 
 
@@ -60,7 +60,7 @@ class ContextConfirmationTests(unittest.TestCase):
         command = ["confirm-context", "--workspace", str(self.workspace), "--session-id", session]
         for digest in digests:
             command += ["--part-digest", digest]
-        return aham(*command)
+        return atman(*command)
 
     def save(self, session: str, summary: str = "milestone") -> subprocess.CompletedProcess[str]:
         return run("checkpoint.py", "--workspace", str(self.workspace), "--summary", summary,
@@ -173,7 +173,7 @@ class ContextConfirmationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         from project_state import project_id_by_name
         project = project_id_by_name(self.workspace, "Alpha")
-        exported = aham("context", "--workspace", str(self.workspace), "--project-id", project, "--for-chat")
+        exported = atman("context", "--workspace", str(self.workspace), "--project-id", project, "--for-chat")
         self.assertEqual(exported.returncode, 0, exported.stdout + exported.stderr)
         packet = json.loads(exported.stdout)
         template = packet["wrapup_template"]
@@ -186,13 +186,13 @@ class ContextConfirmationTests(unittest.TestCase):
         for name, response in (("without", without), ("wrong", wrong)):
             path = self.root / (name + ".json")
             path.write_text(json.dumps(response), encoding="utf-8")
-            refused = aham("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
+            refused = atman("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
             self.assertNotEqual(refused.returncode, 0, name)
             self.assertEqual(self.session_record()["context"]["status"], "pending", name)
 
         path = self.root / "good.json"
         path.write_text(json.dumps(template), encoding="utf-8")
-        accepted = aham("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
+        accepted = atman("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
         self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
 
     def test_chat_import_cannot_write_through_a_quick_session(self) -> None:
@@ -205,12 +205,12 @@ class ContextConfirmationTests(unittest.TestCase):
         self.assertEqual(run("wrap_up.py", "--workspace", str(self.workspace), "--bundle", str(bundle)).returncode, 0)
         from project_state import project_id_by_name
         project = project_id_by_name(self.workspace, "Alpha")
-        packet = json.loads(aham("context", "--workspace", str(self.workspace), "--project-id", project,
+        packet = json.loads(atman("context", "--workspace", str(self.workspace), "--project-id", project,
                                  "--for-chat").stdout)
         session = self.start("quick")["session_authority"]["session_id"]
         path = self.root / "good.json"
         path.write_text(json.dumps(packet["wrapup_template"]), encoding="utf-8")
-        refused = aham("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
+        refused = atman("import-wrapup", str(path), "--workspace", str(self.workspace), "--session-id", session)
         self.assertNotEqual(refused.returncode, 0)
         self.assertIn("start --mode regular", refused.stdout + refused.stderr)
 

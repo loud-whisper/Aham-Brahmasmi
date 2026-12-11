@@ -139,7 +139,7 @@ class CredentialProviderTests(unittest.TestCase):
             fake.chmod(0o700)
             program = "import os; assert os.environ['GH_TOKEN'] == 'gh' + 'p_' + 'A' * 36; print('consumer authenticated')"
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ.get("PATH", ""), GH_TOKEN="retired-key")
-            result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "integration", "run", "--platform", "github", "--",
+            result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "integration", "run", "--platform", "github", "--",
                                      sys.executable, "-c", program], env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(result.stdout.strip(), "consumer authenticated")
@@ -166,12 +166,12 @@ class ConfigurationHygieneTests(unittest.TestCase):
                    "AK" + "IA" + "D" * 16, "BEGIN " + "PRIVATE KEY", '"api_key": "' + "E" * 32 + '"']
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            config = root / ".aham/runtime.json"
+            config = root / ".atman/runtime.json"
             config.parent.mkdir()
             for value in samples:
                 with self.subTest(shape=value[:4]):
                     config.write_text("\n" + value, encoding="utf-8")
-                    findings = self.hygiene.scan_managed_configuration(root, [".aham/runtime.json"])
+                    findings = self.hygiene.scan_managed_configuration(root, [".atman/runtime.json"])
                     self.assertTrue(findings)
                     self.assertEqual(findings[0]["line"], 2)
                     self.assertNotIn(value, json.dumps(findings))
@@ -188,12 +188,12 @@ class ConfigurationHygieneTests(unittest.TestCase):
     def test_scanning_is_read_only_and_does_not_search_unrelated_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            config = root / ".aham/runtime.json"
+            config = root / ".atman/runtime.json"
             config.parent.mkdir()
             config.write_text('{"runtime": "codex", "token_env": "GH_TOKEN"}', encoding="utf-8")
             (root / "unrelated.txt").write_text(synthetic_token(), encoding="utf-8")
             before = config.read_bytes()
-            findings = self.hygiene.scan_managed_configuration(root, [".aham/runtime.json", ".codex/hooks.json"])
+            findings = self.hygiene.scan_managed_configuration(root, [".atman/runtime.json", ".codex/hooks.json"])
             self.assertEqual(findings, [])
             self.assertEqual(config.read_bytes(), before)
 
@@ -204,9 +204,9 @@ class ConfigurationHygieneTests(unittest.TestCase):
             outside = root / "outside"
             outside.write_text(synthetic_token(), encoding="utf-8")
             project = root / "project"
-            (project / ".aham").mkdir(parents=True)
-            (project / ".aham/runtime.json").symlink_to(outside)
-            findings = self.hygiene.scan_managed_configuration(project, [".aham/runtime.json"])
+            (project / ".atman").mkdir(parents=True)
+            (project / ".atman/runtime.json").symlink_to(outside)
+            findings = self.hygiene.scan_managed_configuration(project, [".atman/runtime.json"])
             self.assertEqual(findings[0]["kind"], "not_checked")
             self.assertNotIn(synthetic_token(), json.dumps(findings))
 
@@ -224,15 +224,15 @@ class ConfigurationHygieneTests(unittest.TestCase):
         import doctor
         with tempfile.TemporaryDirectory() as temp:
             project = Path(temp)
-            (project / ".aham").mkdir()
-            path = project / ".aham/runtime.json"
+            (project / ".atman").mkdir()
+            path = project / ".atman/runtime.json"
             path.write_text(json.dumps({"token": synthetic_token()}), encoding="utf-8")
             before = path.read_bytes()
             report, code = doctor.build_report(argparse.Namespace(workspace=None, project=str(project)))
             rendered = json.dumps(report)
             warnings = [item for item in report["findings"] if item["name"] == "Credential hygiene"]
             self.assertTrue(warnings)
-            self.assertIn(".aham/runtime.json", rendered)
+            self.assertIn(".atman/runtime.json", rendered)
             self.assertNotIn(synthetic_token(), rendered)
             self.assertIn("docs/CREDENTIAL_HYGIENE.md", warnings[0]["action"])
             self.assertEqual(path.read_bytes(), before)

@@ -21,7 +21,7 @@ from portable_backup import PortableError, ensure_portable_path_uniqueness
 class WindowsTests(unittest.TestCase):
     def workspace(self, root):
         workspace = root / "Brain space Ω"
-        result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "setup", "--workspace", str(workspace)],
+        result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "setup", "--workspace", str(workspace)],
                                 text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return workspace
@@ -44,9 +44,9 @@ class WindowsTests(unittest.TestCase):
 
     def test_windows_recovery_guidance_quotes_powershell_literal_paths(self):
         import recovery_commands
-        arguments = ["C:\\Program Files\\Python\\python.exe", "C:\\owner's folder\\aham.py", "save"]
+        arguments = ["C:\\Program Files\\Python\\python.exe", "C:\\owner's folder\\atman.py", "save"]
         command = recovery_commands.format_command(arguments, platform="win32")
-        self.assertEqual(command, "& 'C:\\Program Files\\Python\\python.exe' 'C:\\owner''s folder\\aham.py' 'save'")
+        self.assertEqual(command, "& 'C:\\Program Files\\Python\\python.exe' 'C:\\owner''s folder\\atman.py' 'save'")
 
     @unittest.skipUnless(os.name == "nt", "execute recovery guidance in real Windows PowerShell")
     def test_native_powershell_guidance_preserves_argument_bytes(self):
@@ -116,17 +116,17 @@ class WindowsTests(unittest.TestCase):
             root = Path(temporary); workspace = self.workspace(root)
             self.assertIsNone(permission_issue(workspace))
             project = root / "project"; project.mkdir()
-            connected = subprocess.run([sys.executable, str(ROOT / "aham.py"), "connect", "--workspace", str(workspace),
+            connected = subprocess.run([sys.executable, str(ROOT / "atman.py"), "connect", "--workspace", str(workspace),
                                        "--project", str(project), "--runtime", "local"], text=True, capture_output=True)
             self.assertEqual(connected.returncode, 0, connected.stdout + connected.stderr)
-            self.assertIsNone(permission_issue(project / ".aham"))
+            self.assertIsNone(permission_issue(project / ".atman"))
             export = root / "export"
-            exported = subprocess.run([sys.executable, str(ROOT / "aham.py"), "backup", "--workspace", str(workspace),
+            exported = subprocess.run([sys.executable, str(ROOT / "atman.py"), "backup", "--workspace", str(workspace),
                                        "--output", str(export)], text=True, capture_output=True)
             self.assertEqual(exported.returncode, 0, exported.stdout + exported.stderr)
             self.assertIsNone(permission_issue(export))
             restored = root / "restored"
-            restored_result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "restore", "--input", str(export),
+            restored_result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "restore", "--input", str(export),
                                               "--workspace", str(restored)], text=True, capture_output=True)
             self.assertEqual(restored_result.returncode, 0, restored_result.stdout + restored_result.stderr)
             self.assertIsNone(permission_issue(restored))
@@ -134,7 +134,7 @@ class WindowsTests(unittest.TestCase):
                                      text=True, errors="replace", capture_output=True)
             self.assertEqual(changed.returncode, 0, changed.stdout + changed.stderr)
             self.assertIsNotNone(permission_issue(workspace))
-            result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "check", "--workspace", str(workspace), "--json"],
+            result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "check", "--workspace", str(workspace), "--json"],
                                     text=True, capture_output=True)
             self.assertFalse(json.loads(result.stdout)["ready_for_new_work"])
 
@@ -144,7 +144,7 @@ class WindowsTests(unittest.TestCase):
             root = Path(temporary) / ("a" * 110) / ("b" * 110) / ("c" * 60)
             workspace = self.workspace(root)
             self.assertGreater(len(str(workspace)), 260)
-            result = subprocess.run([sys.executable, str(ROOT / "aham.py"), "save", "--workspace", str(workspace),
+            result = subprocess.run([sys.executable, str(ROOT / "atman.py"), "save", "--workspace", str(workspace),
                                      "--summary", "Synthetic long path checkpoint"], text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("CHECKPOINT VERIFIED", result.stdout)
@@ -168,7 +168,7 @@ class WindowsTests(unittest.TestCase):
         from runtime_bridge import safe_bridge_dir
         from external_identity import tree_digest
         with tempfile.TemporaryDirectory() as temporary:
-            project = Path(temporary); bridge = project / ".aham"; bridge.mkdir()
+            project = Path(temporary); bridge = project / ".atman"; bridge.mkdir()
             (bridge / "file.md").write_text("synthetic")
             real_lstat = Path.lstat
             def lstat(path, *args, **kwargs):

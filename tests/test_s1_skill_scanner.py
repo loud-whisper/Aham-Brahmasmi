@@ -38,7 +38,7 @@ class S1ScannerTests(unittest.TestCase):
 
     def cases(self):
         corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
-        self.assertEqual(corpus["format"], "aham-inert-scanner-fixtures")
+        self.assertEqual(corpus["format"], "atman-inert-scanner-fixtures")
         return corpus["cases"]
 
     def materialize(self, parent, case):

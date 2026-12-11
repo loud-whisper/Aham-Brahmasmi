@@ -1,6 +1,6 @@
 # Runtime portability
 
-Aham Brahmasmi is designed so the durable Brain belongs to the user rather than to one model or command-line tool.
+Atman is designed so the durable Brain belongs to the user rather than to one model or command-line tool.
 
 ## The important distinction
 
@@ -46,7 +46,7 @@ Quick mode is a light cold start. It verifies the workspace and serves a short p
 --mode quick
 ```
 
-A save or wrap-up needs `--mode regular` first. The earlier `--context-loaded` flag is still accepted and has no effect. In either mode the assistant reads the packet with `aham.py context --startup` and confirms it with `aham.py confirm-context`; see `docs/LIFECYCLE.md`.
+A save or wrap-up needs `--mode regular` first. The earlier `--context-loaded` flag is still accepted and has no effect. In either mode the assistant reads the packet with `atman.py context --startup` and confirms it with `atman.py confirm-context`; see `docs/LIFECYCLE.md`.
 
 ## Unknown runtimes
 
@@ -62,7 +62,7 @@ startup issues write authority. Degraded mode stays read-only. Trust is recorded
 through the writer ledger and can be revoked; profiles only select instructions.
 The probe verifies the controller backend, not model tools or instruction compliance.
 
-Use `aham.py start --compact` for compact metadata and `aham.py trust-runtime` for
+Use `atman.py start --compact` for compact metadata and `atman.py trust-runtime` for
 the owner's confirmed choice. See `docs/ASSISTANT_ACCESS.md` for trust, revocation,
 existing-workspace migration and chat paste mode. Never invoke owner controls
 without the owner's authorization. Existing scripts remain compatible.

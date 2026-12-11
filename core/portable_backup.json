@@ -44,7 +44,7 @@
     "The local user-owned workspace remains authoritative.",
     "Export and restore must not depend on any semantic-memory provider, Git remote, or hosting service.",
     "An export is a local portable copy, not evidence of replicated backup.",
-    "Pending Aham mutations, migrations, or external-source activations must be resolved before export.",
+    "Pending Atman mutations, migrations, or external-source activations must be resolved before export.",
     "Portable payload paths must not collide after Unicode normalization and case folding.",
     "Session authority is restore-local and must be freshly issued rather than copied.",
     "Restore must verify every manifest digest before creating the final destination.",

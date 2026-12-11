@@ -113,7 +113,7 @@ def set_phrases(workspace: Path, changes: dict, *, human_confirmation: str) -> d
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="aham phrases",
+        prog="atman phrases",
         description="List or set the phrases an owner says to request Regular start, Quick start or wrap up. "
                     "Phrases name existing procedures; they grant no permissions.")
     parser.add_argument("action", choices=("list", "set"))

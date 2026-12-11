@@ -136,7 +136,7 @@ class R3ContextConformanceTests(unittest.TestCase):
             self.assertLessEqual(len(result.stdout.encode("utf-8")), 8192)
             packet = json.loads(result.stdout)
 
-            self.assertEqual(packet["format"], "aham-brahmasmi-context-packet")
+            self.assertEqual(packet["format"], "atman-context-packet")
             self.assertEqual(packet["version"], 1)
             self.assertEqual(packet["source_revision"], 2)
             self.assertEqual(packet["project"]["project_id"], alpha_id)

@@ -1,6 +1,6 @@
 # Evidence semantics
 
-Aham Brahmasmi uses distinct evidence terms so a successful command does not imply more preservation or recovery than was actually proved.
+Atman uses distinct evidence terms so a successful command does not imply more preservation or recovery than was actually proved.
 
 ## Local durable persistence
 
@@ -28,7 +28,7 @@ Dirty tracked files, untracked files and unsaved editor buffers are outside this
 
 A wrap-up receipt's `summary.snapshot` says whether the durable workspace state is in a local Git commit. `committed` is local history only.
 
-`summary.replication` and the startup field `state_freshness` compare that history with the upstream-tracking ref stored on this machine. `contained_in_upstream_ref` and `matches_upstream_ref` describe that stored ref as of the owner's last fetch or push. They are not proof of the remote's current state and are not a replicated backup claim. Aham never fetches, never pushes and never contacts the remote to produce them. Without an upstream ref the values are `not_configured` and `verified_local`.
+`summary.replication` and the startup field `state_freshness` compare that history with the upstream-tracking ref stored on this machine. `contained_in_upstream_ref` and `matches_upstream_ref` describe that stored ref as of the owner's last fetch or push. They are not proof of the remote's current state and are not a replicated backup claim. Atman never fetches, never pushes and never contacts the remote to produce them. Without an upstream ref the values are `not_configured` and `verified_local`.
 
 ## Runtime instruction compliance
 
@@ -36,7 +36,7 @@ A wrap-up receipt's `summary.snapshot` says whether the durable workspace state 
 
 ## Reported reading coverage
 
-`CONTEXT CONFIRMED` from `aham.py confirm-context` means the assistant presented the
+`CONTEXT CONFIRMED` from `atman.py confirm-context` means the assistant presented the
 digest of every part of the startup packet that the controller issued for its
 session. The chat workflow has the same meaning when an imported response echoes the
 exported context digest. This shows each part was handled. It does not prove

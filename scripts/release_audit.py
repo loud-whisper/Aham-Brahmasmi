@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the documented Aham Brahmasmi lifecycle in an isolated temporary environment."""
+"""Exercise the documented Atman lifecycle in an isolated temporary environment."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class AuditError(RuntimeError):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run an isolated Aham Brahmasmi release rehearsal.")
+    parser = argparse.ArgumentParser(description="Run an isolated Atman release rehearsal.")
     parser.add_argument(
         "--live-upstream",
         action="store_true",
@@ -59,7 +59,7 @@ def make_project(root: Path) -> Path:
     project.mkdir()
     git(project, "init")
     git(project, "config", "user.email", "rehearsal@example.invalid")
-    git(project, "config", "user.name", "Aham Release Rehearsal")
+    git(project, "config", "user.name", "Atman Release Rehearsal")
     (project / "work.txt").write_text("release rehearsal\n", encoding="utf-8")
     git(project, "add", "work.txt")
     git(project, "commit", "-m", "initial rehearsal state")
@@ -146,9 +146,9 @@ def rehearse_runtime_bridges(workspace: Path, root: Path) -> None:
         status = run_script("runtime_bridge.py", "status", "--project", str(project), "--json")
         payload = json.loads(status.stdout)
         assert_true(payload.get("installed") is True, f"runtime bridge status failed for {runtime}")
-        bridge_text = (project / ".aham" / "runtime.md").read_text(encoding="utf-8")
+        bridge_text = (project / ".atman" / "runtime.md").read_text(encoding="utf-8")
         assert_true(str(workspace) not in bridge_text, f"runtime bridge leaked workspace path for {runtime}")
-        ignore_text = (project / ".aham" / ".gitignore").read_text(encoding="utf-8")
+        ignore_text = (project / ".atman" / ".gitignore").read_text(encoding="utf-8")
         assert_true("runtime.json" in ignore_text.splitlines(), f"runtime config is not ignored for {runtime}")
 
 
@@ -165,7 +165,7 @@ def rehearse_external_source(workspace: Path, *, session_id: str | None = None) 
         and source.get("review_status") == "approved"
         and source.get("integration") == "installer"
     }
-    evidence: dict[str, Any] = {"format": "aham-upstream-scanner-rehearsal", "version": 1, "sources": {}}
+    evidence: dict[str, Any] = {"format": "atman-upstream-scanner-rehearsal", "version": 1, "sources": {}}
     for source_id, source in expected.items():
         quarantine, head = fetch_exact_source(workspace, source)
         assert_true(head == source["source_ref"], f"upstream ref mismatch for {source_id}")
@@ -197,7 +197,7 @@ def main() -> int:
         foundation = run([sys.executable, str(ROOT / "tests" / "verify_foundation.py")])
         assert_true("FOUNDATION CHECKS PASSED" in foundation.stdout, "foundation verification did not pass")
 
-        with tempfile.TemporaryDirectory(prefix="aham-release-rehearsal-") as temp:
+        with tempfile.TemporaryDirectory(prefix="atman-release-rehearsal-") as temp:
             root = Path(temp)
             workspace = root / "workspace"
             project = make_project(root)
@@ -282,7 +282,7 @@ def main() -> int:
                 "--workspace",
                 str(workspace),
                 "--author-name",
-                "Aham Release Rehearsal",
+                "Atman Release Rehearsal",
                 "--author-email",
                 "rehearsal@example.invalid",
             )
